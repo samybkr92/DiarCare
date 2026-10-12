@@ -48,3 +48,15 @@ export const useAppStore = create<AppState>((set) => ({
   sidebarOpen: true,
   setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
 }));
+
+interface CurrencyStoreState {
+  currency: 'EUR' | 'DZD';
+  setCurrency: (currency: 'EUR' | 'DZD') => void;
+  toggleCurrency: () => void;
+}
+
+export const useCurrencyStore = create<CurrencyStoreState>((set) => ({
+  currency: 'EUR',
+  setCurrency: (currency) => set({ currency }),
+  toggleCurrency: () => set((state) => ({ currency: state.currency === 'EUR' ? 'DZD' : 'EUR' })),
+}));

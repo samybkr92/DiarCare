@@ -32,3 +32,10 @@ export function formatDzd(amount: number): string {
 export function formatDual(eur: number, rate = DEFAULT_RATE): string {
   return `${formatEur(eur)} / ${formatDzd(eurToDzd(eur, rate))}`;
 }
+
+export function formatCurrency(eur: number, currency: 'EUR' | 'DZD' | string = 'EUR', rate = DEFAULT_RATE): string {
+  if (currency === 'DZD') {
+    return formatDzd(eurToDzd(eur, rate));
+  }
+  return formatEur(eur);
+}

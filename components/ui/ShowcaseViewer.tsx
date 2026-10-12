@@ -153,22 +153,22 @@ export function ShowcaseViewer({
       <div className="absolute top-4 right-4 flex gap-2 z-10">
         <button
           onClick={(e) => { e.stopPropagation(); setIsPlaying((p) => !p); }}
-          className="p-2 bg-black/50 border border-zinc-700/50 text-zinc-300 hover:text-white backdrop-blur-sm transition-colors"
+          className="p-2.5 rounded-full bg-black/60 border border-white/15 text-zinc-200 hover:text-white backdrop-blur-md transition-all hover:scale-105"
         >
-          {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
-          className="p-2 bg-black/50 border border-zinc-700/50 text-zinc-300 hover:text-white backdrop-blur-sm transition-colors"
+          className="p-2.5 rounded-full bg-black/60 border border-white/15 text-zinc-200 hover:text-white backdrop-blur-md transition-all hover:scale-105"
         >
-          <Expand className="w-4 h-4" />
+          <Expand className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Frame label */}
       {current.label && (
         <div className="absolute bottom-4 left-4 z-10">
-          <span className="text-xs font-medium text-zinc-300 bg-black/50 px-3 py-1.5 backdrop-blur-sm border border-zinc-700/30">
+          <span className="text-xs font-semibold text-white bg-black/70 px-4 py-2 rounded-full backdrop-blur-md border border-white/15 shadow-lg">
             {current.label}
           </span>
         </div>

@@ -33,32 +33,36 @@
   .border-gold { border-color: #D4AF37; }
 
   .glass {
-    @apply bg-zinc-900/80 backdrop-blur-sm border border-zinc-800;
+    @apply bg-zinc-900/70 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] rounded-3xl shadow-2xl;
   }
 
   .card {
-    @apply bg-zinc-900 border border-zinc-800 rounded-none;
+    @apply bg-zinc-900/90 border border-zinc-800/90 rounded-2xl;
   }
 
   .input-base {
-    @apply bg-zinc-900 border border-zinc-800 text-zinc-100
-           placeholder:text-zinc-600 focus:border-zinc-600 focus:outline-none
-           px-4 py-2.5 w-full transition-colors;
+    @apply bg-zinc-900/90 border border-zinc-800 text-zinc-100 rounded-full
+           placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none
+           px-5 py-3 w-full transition-all;
   }
 
   .btn-primary {
-    @apply bg-white text-black font-medium px-6 py-2.5
-           hover:bg-zinc-200 transition-colors;
+    @apply bg-white text-black font-semibold px-6 py-3 rounded-full
+           hover:bg-zinc-200 transition-all shadow-lg hover:shadow-white/10 active:scale-[0.98];
   }
 
   .btn-secondary {
-    @apply border border-zinc-700 text-zinc-300 font-medium px-6 py-2.5
-           hover:bg-zinc-800 hover:text-white transition-colors;
+    @apply bg-zinc-900/80 border border-white/10 text-zinc-200 font-medium px-6 py-3 rounded-full
+           hover:bg-zinc-800 hover:text-white transition-all active:scale-[0.98];
   }
 
   .btn-gold {
-    @apply bg-gold text-black font-medium px-6 py-2.5
-           hover:bg-gold/90 transition-colors;
+    @apply bg-gold text-black font-semibold px-6 py-3 rounded-full
+           hover:bg-gold-light transition-all shadow-lg active:scale-[0.98];
   }
 
   .section-label {
