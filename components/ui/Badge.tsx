@@ -1,4 +1,3 @@
-'use client';
 // components/ui/Badge.tsx — Status badge component
 import { cn, getStatusLabel, getStatusColor } from '@/lib/utils';
 

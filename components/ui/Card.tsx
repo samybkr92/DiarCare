@@ -1,4 +1,3 @@
-'use client';
 // components/ui/Card.tsx
 import { cn } from '@/lib/utils';
 

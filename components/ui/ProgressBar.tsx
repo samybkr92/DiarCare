@@ -1,4 +1,3 @@
-'use client';
 // components/ui/ProgressBar.tsx
 import { cn } from '@/lib/utils';
 

@@ -1,4 +1,3 @@
-'use client';
 // components/ui/StatCard.tsx — Dashboard KPI card
 import { cn } from '@/lib/utils';
 import { LucideIcon } from 'lucide-react';
