@@ -1,0 +1,92 @@
+// app/globals.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --border: #27272a;
+    --gold: #D4AF37;
+  }
+
+  * {
+    border-color: #27272a;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-50 antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #09090b; }
+  ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+}
+
+@layer utilities {
+  .text-gold { color: #D4AF37; }
+  .bg-gold { background-color: #D4AF37; }
+  .border-gold { border-color: #D4AF37; }
+
+  .glass {
+    @apply bg-zinc-900/80 backdrop-blur-sm border border-zinc-800;
+  }
+
+  .card {
+    @apply bg-zinc-900 border border-zinc-800 rounded-none;
+  }
+
+  .input-base {
+    @apply bg-zinc-900 border border-zinc-800 text-zinc-100
+           placeholder:text-zinc-600 focus:border-zinc-600 focus:outline-none
+           px-4 py-2.5 w-full transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-white text-black font-medium px-6 py-2.5
+           hover:bg-zinc-200 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply border border-zinc-700 text-zinc-300 font-medium px-6 py-2.5
+           hover:bg-zinc-800 hover:text-white transition-colors;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-black font-medium px-6 py-2.5
+           hover:bg-gold/90 transition-colors;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-zinc-500;
+  }
+
+  .heading-xl {
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight;
+  }
+
+  .heading-lg {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+  }
+}
+
+/* 360° showcase animation */
+@keyframes pan-right {
+  0% { transform: translateX(0) scale(1.05); }
+  50% { transform: translateX(-3%) scale(1.08); }
+  100% { transform: translateX(0) scale(1.05); }
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1) translateX(0) translateY(0); }
+  33% { transform: scale(1.06) translateX(-1.5%) translateY(-1%); }
+  66% { transform: scale(1.04) translateX(1%) translateY(0.5%); }
+  100% { transform: scale(1) translateX(0) translateY(0); }
+}
+
+.ken-burns { animation: ken-burns 12s ease-in-out infinite; }
+.pan-right { animation: pan-right 8s ease-in-out infinite; }
