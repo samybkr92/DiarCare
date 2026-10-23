@@ -16,7 +16,7 @@ export function useAccountHome() {
   return useContext(HomeContext);
 }
 
-/** "Demander un devis gratuit": sign-up for visitors, the request form for signed-in clients */
+/** "Faire une demande": sign-up for visitors, the request form for signed-in clients */
 export function StartLink({
   className,
   signedInClassName,

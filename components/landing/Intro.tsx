@@ -5,7 +5,6 @@ const SENTENCE =
 // what the service is, not made-up numbers
 const FIGURES = [
   { value: '3', label: 'wilayas : Alger, Tizi Ouzou, Béjaïa' },
-  { value: '0 €', label: 'pour demander un devis' },
   { value: '1', label: 'espace en ligne pour tout suivre' },
 ];
 
@@ -20,7 +19,7 @@ export function Intro() {
           </span>
         ))}
       </p>
-      <dl className="relative mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-2.5 sm:mt-14 sm:gap-3 lg:mx-0">
+      <dl className="relative mx-auto mt-12 grid max-w-xl grid-cols-2 gap-2.5 sm:mt-14 sm:gap-3 lg:mx-0">
         {FIGURES.map((f) => (
           <div key={f.label} data-rise className="rounded-3xl bg-zinc-900 p-4 text-center ring-1 ring-white/[0.06] sm:p-6 lg:text-left">
             <dt className="font-wide text-2xl tabular-nums sm:text-4xl">{f.value}</dt>

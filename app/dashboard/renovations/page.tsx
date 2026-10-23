@@ -27,7 +27,7 @@ type Renovation = {
 };
 
 const HOW = [
-  { icon: ClipboardList, title: '1. Devis gratuit', text: 'Un chef de chantier visite le bien et vous envoie un devis détaillé, poste par poste.' },
+  { icon: ClipboardList, title: '1. Devis détaillé', text: 'Un chef de chantier visite le bien et vous envoie un devis détaillé, poste par poste.' },
   { icon: Camera, title: '2. Chantier en photos', text: 'À chaque étape, vous recevez photos et vidéos, ici même, avec le commentaire du chef de chantier.' },
   { icon: ShieldCheck, title: '3. Vous payez étape par étape', text: 'L’argent reste bloqué. Il n’est versé à l’artisan que lorsque vous validez l’étape.' },
 ];
@@ -73,7 +73,7 @@ export default async function RenovationsPage() {
             <div>
               <h2 className="font-wide text-2xl leading-tight text-paper sm:text-3xl">Aucun chantier en cours</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-                Rénovation complète, salle de bain, peinture, étanchéité… Décrivez votre projet : le devis est gratuit.
+                Rénovation complète, salle de bain, peinture, étanchéité… Décrivez votre projet : nous venons voir et vous envoyons un devis.
               </p>
             </div>
             <ul className="flex flex-col gap-4">

@@ -74,7 +74,7 @@ export function AppShell({
 
   useEffect(() => setMoreOpen(false), [pathname]);
 
-  // "Demander un devis gratuit" on the public site lands here with ?devis=1: open the form right away
+  // "Faire une demande" on the public site lands here with ?devis=1: open the form right away
   useEffect(() => {
     if (area !== 'client') return;
     const params = new URLSearchParams(window.location.search);
@@ -135,11 +135,11 @@ export function AppShell({
             <button
               type="button"
               onClick={() => openRequest()}
-              title={collapsed ? 'Demander un devis gratuit' : undefined}
+              title={collapsed ? 'Faire une demande' : undefined}
               className={cn('btn-primary w-full shadow-glow', collapsed ? '!px-0 !py-3' : '!px-3 !py-3.5 !text-[14px]')}
             >
               <Plus className="h-5 w-5" />
-              {!collapsed && 'Demander un devis gratuit'}
+              {!collapsed && 'Faire une demande'}
             </button>
           </div>
         )}
@@ -310,7 +310,7 @@ export function AppShell({
           className="btn-primary fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 !py-3.5 !text-[15px] shadow-glow-lg sm:right-6 lg:hidden"
         >
           <Plus className="h-5 w-5" />
-          Devis gratuit
+          Nouvelle demande
         </button>
       )}
 

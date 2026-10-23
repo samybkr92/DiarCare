@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 const HELP = [
   { icon: Eye, title: 'Des visites régulières', text: 'Un agent passe, vérifie l’eau, l’électricité, les fenêtres, et vous envoie des photos.', preset: 'security_inspection' },
-  { icon: Hammer, title: 'Des travaux suivis', text: 'Devis gratuit, chantier en photos, vous payez chaque étape quand elle est validée.', preset: 'renovation_quote' },
+  { icon: Hammer, title: 'Des travaux suivis', text: 'Devis détaillé, chantier en photos, vous payez chaque étape quand elle est validée.', preset: 'renovation_quote' },
   { icon: KeyRound, title: 'Louer ou vendre', text: 'Nous trouvons les locataires ou les acheteurs et gérons tout sur place.', preset: 'rental_management' },
 ];
 

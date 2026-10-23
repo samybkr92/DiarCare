@@ -52,7 +52,7 @@ export function StickyNav() {
             className="inline-flex h-11 items-center gap-2.5 rounded-full bg-paper pl-5 pr-1.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white"
             signedInClassName="hidden h-11 items-center gap-2.5 rounded-full bg-white/10 pl-5 pr-1.5 text-[15px] font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink sm:inline-flex"
           >
-            Devis gratuit
+            Faire une demande
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper">
               <ArrowUpRight className="h-4 w-4" />
             </span>

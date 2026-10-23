@@ -34,7 +34,7 @@ const OFFERS = [
     title: 'Vendre mon bien',
     cta: 'Mettre en vente',
     setting: 'mountain' as const,
-    points: ['Avis de prix gratuit, basé sur le quartier', 'Photos et annonces sur les bons sites', 'Visites faites par l’équipe', 'Accompagnement jusqu’au notaire'],
+    points: ['Avis de prix basé sur le quartier', 'Photos et annonces sur les bons sites', 'Visites faites par l’équipe', 'Accompagnement jusqu’au notaire'],
   },
 ];
 

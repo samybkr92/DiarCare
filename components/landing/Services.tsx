@@ -25,7 +25,7 @@ export function Services() {
             <p className="eyebrow text-accent-300">Services</p>
             <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">TOUT, SUR PLACE.</h2>
           </div>
-          <p className="max-w-xs text-sm text-white/55">Une intervention ponctuelle ou un suivi toute l’année. Le devis est gratuit.</p>
+          <p className="max-w-xs text-sm text-white/55">Une intervention ponctuelle ou un suivi toute l’année, sur devis.</p>
         </div>
       </div>
 
@@ -42,7 +42,7 @@ export function Services() {
               <h3 className="font-wide mt-auto text-2xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/55 group-hover:text-white/80">{s.desc}</p>
               <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-                <span className="text-sm font-medium">Devis gratuit</span>
+                <span className="text-sm font-medium">Sur devis</span>
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:border-transparent group-hover:bg-white group-hover:text-ink">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
@@ -52,7 +52,7 @@ export function Services() {
           <StartLink className={`justify-between bg-paper text-ink transition-colors hover:bg-white ${card}`}>
             <p className="font-wide text-[1.7rem] leading-tight sm:text-3xl">UN BESOIN QUI N’EST PAS DANS LA LISTE&nbsp;?</p>
             <span className="inline-flex items-center gap-2 text-[15px] font-medium">
-              Décrivez-le, nous vous envoyons un devis gratuit
+              Décrivez-le, nous vous envoyons un devis
               <ArrowRight className="h-4 w-4 shrink-0" />
             </span>
           </StartLink>

@@ -1,7 +1,7 @@
 // components/landing/Process.tsx — how a project runs; a line draws through the steps on scroll
 // (across the page on computers, down the left side on phones and tablets)
 const STEPS = [
-  { title: 'Devis gratuit', desc: 'Vous décrivez votre besoin en ligne, nous vous envoyons un devis.' },
+  { title: 'Votre demande', desc: 'Vous décrivez votre besoin en ligne, nous vous envoyons un devis.' },
   { title: 'Visite sur place', desc: 'Nous passons voir le bien et précisons le devis si besoin.' },
   { title: 'Vous validez', desc: 'Chaque étape n’est payée qu’après votre accord.' },
   { title: 'Suivi en ligne', desc: 'Photos, vidéos et documents arrivent dans votre espace client.' },

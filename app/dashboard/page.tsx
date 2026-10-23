@@ -70,7 +70,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <RequestButton className="btn-lg shadow-glow">Demander un devis gratuit</RequestButton>
+            <RequestButton className="btn-lg shadow-glow">Faire une demande</RequestButton>
             {props.length === 0 ? (
               <AddPropertyButton variant="ghost" className="btn-lg" label="Ajouter mon bien" />
             ) : (
@@ -81,7 +81,7 @@ export default async function HomePage() {
           </div>
           <ul className="grid gap-3 text-sm text-white/65 sm:grid-cols-3">
             {[
-              { icon: Clock, text: 'Devis gratuit, sans engagement' },
+              { icon: Clock, text: 'Un devis avant chaque intervention' },
               { icon: Camera, text: 'Photos à chaque passage' },
               { icon: ShieldCheck, text: 'Vous payez à la validation' },
             ].map(({ icon: Icon, text }) => (
@@ -130,7 +130,7 @@ export default async function HomePage() {
               <div className="mt-auto pt-6">
                 <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-white/55">Besoin d’autre chose pour votre maison ?</p>
-                  <RequestButton className="!px-5 !py-2.5">Demander un devis gratuit</RequestButton>
+                  <RequestButton className="!px-5 !py-2.5">Faire une demande</RequestButton>
                 </div>
               </div>
             </>
@@ -138,9 +138,9 @@ export default async function HomePage() {
             <EmptyState
               icon={Inbox}
               title="Aucune demande pour l’instant"
-              text="Une visite, un ménage, un devis de travaux ? Décrivez votre besoin, l’équipe vous envoie un devis gratuit."
+              text="Une visite, un ménage, un devis de travaux ? Décrivez votre besoin, l’équipe vous envoie un devis."
             >
-              <RequestButton className="btn-lg">Demander un devis gratuit</RequestButton>
+              <RequestButton className="btn-lg">Faire une demande</RequestButton>
             </EmptyState>
           )}
         </Panel>
@@ -152,7 +152,7 @@ export default async function HomePage() {
                 Une question sur un devis, une photo ou un papier ? Écrivez-nous ou parlons-en en vidéo.
               </p>
               <ul className="flex flex-col gap-2 text-sm text-white/65">
-                <li className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-accent-300" /> Devis gratuit, sans engagement</li>
+                <li className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-accent-300" /> Un devis avant chaque intervention</li>
                 <li className="flex items-center gap-2.5"><CalendarClock className="h-4 w-4 text-accent-300" /> Appel vidéo sur rendez-vous</li>
               </ul>
               <div className="mt-auto flex flex-col gap-2">

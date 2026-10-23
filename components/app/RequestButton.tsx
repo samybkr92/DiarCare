@@ -1,5 +1,5 @@
 'use client';
-// components/app/RequestButton.tsx — opens the "Demander un devis gratuit" form, optionally on a given need
+// components/app/RequestButton.tsx — opens the "Faire une demande" form, optionally on a given need
 import { useShellStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 

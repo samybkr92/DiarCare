@@ -1,5 +1,5 @@
 'use client';
-// components/app/RequestSheet.tsx — "Demander un devis gratuit": one short form for any request.
+// components/app/RequestSheet.tsx — "Faire une demande": one short form for any request.
 // A client with no property yet describes it here, so a first request never hits a dead end.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -106,12 +106,12 @@ export function RequestSheet() {
   }
 
   return (
-    <Sheet open={requestOpen} onClose={closeRequest} title={sent ? 'Demande envoyée' : 'Demander un devis gratuit'}>
+    <Sheet open={requestOpen} onClose={closeRequest} title={sent ? 'Demande envoyée' : 'Faire une demande'}>
       {sent ? (
         <div className="flex flex-col items-center gap-5 py-4 text-center">
           <CheckCircle2 className="h-14 w-14 text-emerald-300" />
           <p className="max-w-sm text-[15px] text-white/70">
-            C’est noté. L’équipe vous répond avec un <strong className="text-paper">devis gratuit</strong>, sans engagement.
+            C’est noté. L’équipe vous répond avec un <strong className="text-paper">devis détaillé</strong>, à valider avant toute intervention.
           </p>
           <div className="flex w-full flex-col gap-2 sm:flex-row">
             <Link href="/dashboard/services#mes-demandes" onClick={closeRequest} className="btn-primary flex-1 !py-3.5">
@@ -124,7 +124,7 @@ export function RequestSheet() {
         </div>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-5">
-          <p className="-mt-2 text-sm text-white/55">Gratuit et sans engagement.</p>
+          <p className="-mt-2 text-sm text-white/55">Vous recevez un devis avant toute intervention.</p>
 
           <Field label="De quoi avez-vous besoin ?">
             <SelectInput value={category} onChange={(e) => setCategory(e.target.value)} options={REQUEST_OPTIONS} />
