@@ -28,18 +28,18 @@ export function StickyNav() {
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       )}
     >
-      <nav className="mx-auto flex max-w-[1600px] items-center justify-between rounded-full bg-white/85 py-2 pl-6 pr-2 shadow-sm backdrop-blur-md">
-        <a href="#" className="font-wide text-lg text-ink">
+      <nav className="mx-auto flex max-w-[1600px] items-center justify-between rounded-full bg-zinc-950/75 py-2 pl-6 pr-2 ring-1 ring-white/10 backdrop-blur-md">
+        <a href="#" className="font-wide text-lg text-paper">
           DIARCARE
         </a>
-        <div className="hidden items-center gap-7 text-[13px] text-ink/70 md:flex">
+        <div className="hidden items-center gap-7 text-[13px] text-white/65 md:flex">
           {LINKS.map((l) => (
-            <a key={l.label} href={l.href} className="transition-colors hover:text-ink">
+            <a key={l.label} href={l.href} className="transition-colors hover:text-white">
               {l.label}
             </a>
           ))}
         </div>
-        <Link href="/auth/register" className="btn-ink !px-5 !py-2 !text-[13px]">
+        <Link href="/auth/register" className="btn-primary !px-5 !py-2 !text-[13px]">
           Estimation
         </Link>
       </nav>

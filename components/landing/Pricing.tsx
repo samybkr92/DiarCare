@@ -60,11 +60,11 @@ export function Pricing() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-accent-600">Tarifs</p>
+            <p className="eyebrow text-accent-300">Tarifs</p>
             <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">SANS ENGAGEMENT.</h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Facturation" className="inline-flex rounded-full bg-white p-1 shadow-sm">
+            <div role="group" aria-label="Facturation" className="inline-flex rounded-full bg-zinc-900 p-1 ring-1 ring-white/10">
               {[
                 { value: false, label: 'Mensuel' },
                 { value: true, label: 'Annuel −15 %' },
@@ -76,7 +76,7 @@ export function Pricing() {
                   aria-pressed={annual === opt.value}
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                    annual === opt.value ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
+                    annual === opt.value ? 'bg-paper text-ink' : 'text-white/60 hover:text-white'
                   )}
                 >
                   {opt.label}
@@ -96,27 +96,27 @@ export function Pricing() {
               <article
                 className={cn(
                   'flex h-full flex-col rounded-[28px] p-7 sm:p-8',
-                  plan.featured ? 'bg-night text-white' : 'bg-white'
+                  plan.featured ? 'bg-accent-700 text-white' : 'bg-zinc-900 ring-1 ring-white/[0.06]'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-wide text-2xl">{plan.name}</h3>
-                  {plan.featured && <span className="rounded-full bg-accent-500 px-3 py-1 text-xs font-medium text-white">Le plus choisi</span>}
+                  {plan.featured && <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink">Le plus choisi</span>}
                 </div>
-                <p className={cn('mt-2 text-sm', plan.featured ? 'text-white/65' : 'text-ink/60')}>{plan.desc}</p>
+                <p className={cn('mt-2 text-sm', plan.featured ? 'text-white/75' : 'text-white/55')}>{plan.desc}</p>
                 <p className="mt-8 flex items-baseline gap-2">
                   <span className="font-wide text-5xl tabular-nums">{formatCurrency(price, currency)}</span>
-                  <span className={cn('text-sm', plan.featured ? 'text-white/60' : 'text-ink/50')}>/ mois</span>
+                  <span className={cn('text-sm', plan.featured ? 'text-white/70' : 'text-white/50')}>/ mois</span>
                 </p>
                 <ul className="mt-7 flex-1 space-y-3">
                   {plan.features.map((f) => (
                     <li key={f} className="flex gap-3 text-sm">
-                      <Check className={cn('mt-0.5 h-4 w-4 shrink-0', plan.featured ? 'text-accent-400' : 'text-accent-600')} />
+                      <Check className={cn('mt-0.5 h-4 w-4 shrink-0', plan.featured ? 'text-white' : 'text-accent-300')} />
                       {f}
                     </li>
                   ))}
                 </ul>
-                <Link href="/auth/register" className={cn('mt-8 w-full', plan.featured ? 'btn-primary' : 'btn-ink')}>
+                <Link href="/auth/register" className={cn('mt-8 w-full', plan.featured ? 'btn-light' : 'btn-primary')}>
                   Choisir {plan.name}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -126,10 +126,10 @@ export function Pricing() {
         })}
 
         <Reveal className="lg:col-span-4">
-          <article className="h-full rounded-[28px] bg-white p-7 sm:p-8">
+          <article className="h-full rounded-[28px] bg-zinc-900 p-7 ring-1 ring-white/[0.06] sm:p-8">
             <h3 className="font-wide text-2xl">À la carte</h3>
-            <p className="mt-2 text-sm text-ink/60">Sans abonnement, devis ferme sous 2 h.</p>
-            <ul className="mt-6 divide-y divide-ink/10">
+            <p className="mt-2 text-sm text-white/55">Sans abonnement, devis ferme sous 2 h.</p>
+            <ul className="mt-6 divide-y divide-white/10">
               {ON_DEMAND.map((item) => (
                 <li key={item.service} className="flex items-baseline justify-between gap-4 py-3 text-sm">
                   <span>{item.service}</span>

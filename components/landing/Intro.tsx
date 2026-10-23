@@ -18,9 +18,9 @@ export function Intro() {
           </p>
           <dl className="grid grid-cols-3 gap-4 lg:col-span-5">
             {FIGURES.map((f) => (
-              <div key={f.label} className="rounded-3xl bg-white p-4 sm:p-5">
+              <div key={f.label} className="rounded-3xl bg-zinc-900 p-4 ring-1 ring-white/[0.06] sm:p-5">
                 <dt className="font-wide whitespace-nowrap text-xl tabular-nums sm:text-4xl">{f.value}</dt>
-                <dd className="mt-2 text-xs leading-snug text-ink/60 sm:text-[13px]">{f.label}</dd>
+                <dd className="mt-2 text-xs leading-snug text-white/55 sm:text-[13px]">{f.label}</dd>
               </div>
             ))}
           </dl>
