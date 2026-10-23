@@ -12,7 +12,7 @@ export function CurrencyToggle() {
       onClick={toggleCurrency}
       className={cn(
         'flex items-center gap-2 text-xs font-medium px-3 py-1.5',
-        'border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors'
+        'border border-crimson-900/30 text-zinc-400 hover:text-white hover:border-crimson-500/60 transition-colors'
       )}
     >
       <span className={cn(!showDzd && 'text-white')}>EUR</span>

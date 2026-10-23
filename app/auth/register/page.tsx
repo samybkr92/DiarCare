@@ -70,13 +70,13 @@ export default function RegisterPage() {
         </Link>
 
         <div className="flex items-center gap-2.5 mb-8">
-          <div className="w-7 h-7 bg-white flex items-center justify-center">
-            <span className="text-black text-xs font-black">DC</span>
+          <div className="w-8 h-8 rounded-full bg-crimson-700 shadow-glow flex items-center justify-center">
+            <span className="text-white text-sm font-display leading-none">D</span>
           </div>
-          <span className="font-semibold text-white">DiarCare</span>
+          <span className="font-display text-bone text-2xl leading-none">DiarCare</span>
         </div>
 
-        <h1 className="text-2xl font-semibold text-white mb-1">Créer votre espace</h1>
+        <h1 className="font-display text-5xl leading-none text-bone mb-3">Créer votre espace</h1>
         <p className="text-sm text-zinc-500 mb-8">
           Déjà inscrit ?{' '}
           <Link href="/auth/login" className="text-white hover:text-gold transition-colors">Se connecter</Link>

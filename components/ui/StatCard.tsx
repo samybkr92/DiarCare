@@ -24,8 +24,8 @@ export function StatCard({
   return (
     <div
       className={cn(
-        'bg-zinc-900 border border-zinc-800 p-5 flex flex-col gap-4',
-        accent && 'border-gold/30',
+        'bg-zinc-900 border border-crimson-900/30 rounded-2xl p-5 flex flex-col gap-4 transition-colors hover:border-crimson-700/50',
+        accent && 'border-crimson-600/50 shadow-glow',
         className
       )}
     >
@@ -34,7 +34,7 @@ export function StatCard({
         <div
           className={cn(
             'p-2 border',
-            accent ? 'border-gold/30 text-gold' : 'border-zinc-800 text-zinc-500'
+            accent ? 'border-crimson-600/50 text-crimson-400' : 'border-crimson-900/30 text-zinc-500'
           )}
         >
           <Icon className="w-4 h-4" />
@@ -42,7 +42,7 @@ export function StatCard({
       </div>
 
       <div>
-        <p className={cn('text-2xl font-semibold tracking-tight', accent && 'text-gold')}>{value}</p>
+        <p className={cn('font-display text-4xl leading-none tabular-nums', accent && 'text-gold')}>{value}</p>
         {subValue && <p className="text-xs text-zinc-600 mt-0.5">{subValue}</p>}
       </div>
 
