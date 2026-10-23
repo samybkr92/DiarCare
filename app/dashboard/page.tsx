@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { ArrowRight, Building2, CalendarClock, Check, Clock, Hammer, Inbox, Camera, ShieldCheck } from 'lucide-react';
 import { getSession, firstName } from '@/lib/session';
-import { HouseScene } from '@/components/landing/HouseScene';
+import { LiveScene } from '@/components/landing/LiveScene';
 import { Panel, StatTile, EmptyState } from '@/components/app/ui';
 import { RequestButton } from '@/components/app/RequestButton';
 import { AddPropertyButton } from '@/components/app/AddPropertyButton';
@@ -93,7 +93,7 @@ export default async function HomePage() {
           </ul>
         </div>
         <div className="relative h-56 sm:h-72 lg:h-auto lg:min-h-[380px]">
-          <HouseScene uid="home-hero" palette="dusk" viewBox="260 180 1200 820" />
+          <LiveScene uid="home-hero" viewBox="260 180 1200 820" />
           <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-zinc-900 to-transparent lg:block" />
         </div>
       </section>
@@ -164,7 +164,7 @@ export default async function HomePage() {
         ) : (
         <Panel title="Pour bien démarrer" action={<span className="text-sm text-white/50">{doneCount}/{steps.length}</span>}>
           <div className="mb-5 h-2 overflow-hidden rounded-full bg-white/[0.06]">
-            <div className="h-full rounded-full bg-accent-500" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-paper" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
           </div>
           <ol className="flex flex-col gap-2">
             {steps.map((s) => {

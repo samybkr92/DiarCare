@@ -6,7 +6,7 @@ import { EmptyState, PageHeader, Panel } from '@/components/app/ui';
 import { RequestButton } from '@/components/app/RequestButton';
 import { RequestList, type RequestRow } from '@/components/app/RequestList';
 import { Money } from '@/components/app/Money';
-import { HouseScene } from '@/components/landing/HouseScene';
+import { LiveScene } from '@/components/landing/LiveScene';
 
 type Listing = {
   id: string;
@@ -25,7 +25,7 @@ const OFFERS = [
     icon: KeyRound,
     title: 'Louer mon bien',
     cta: 'Mettre en location',
-    scene: { palette: 'night' as const, setting: 'city' as const },
+    setting: 'city' as const,
     points: ['Locataires sérieux, dossiers vérifiés', 'Contrat, état des lieux et remise des clés', 'Loyers encaissés et reversés chaque mois', 'Petites réparations gérées sur place'],
   },
   {
@@ -33,7 +33,7 @@ const OFFERS = [
     icon: Tag,
     title: 'Vendre mon bien',
     cta: 'Mettre en vente',
-    scene: { palette: 'sunset' as const, setting: 'coast' as const },
+    setting: 'mountain' as const,
     points: ['Avis de prix gratuit, basé sur le quartier', 'Photos et annonces sur les bons sites', 'Visites faites par l’équipe', 'Accompagnement jusqu’au notaire'],
   },
 ];
@@ -64,7 +64,7 @@ export default async function RealEstatePage() {
         {OFFERS.map((o) => (
           <article key={o.preset} className="flex flex-col overflow-hidden rounded-[2rem] bg-zinc-900 ring-1 ring-white/[0.06]">
             <div className="relative h-44 sm:h-52">
-              <HouseScene uid={`offer-${o.preset}`} palette={o.scene.palette} setting={o.scene.setting} viewBox="250 250 1150 650" />
+              <LiveScene uid={`offer-${o.preset}`} setting={o.setting} viewBox="250 250 1150 650" />
             </div>
             <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
               <div className="flex items-center gap-3">

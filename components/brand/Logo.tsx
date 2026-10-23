@@ -1,5 +1,5 @@
 'use client';
-// components/brand/Logo.tsx — the DiarCare mark: a house at dusk (violet roof, lit window,
+// components/brand/Logo.tsx — the DiarCare mark: a house at dusk (stone roof, lit window,
 // teal arched door) and the DIARCARE wordmark
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
@@ -14,20 +14,20 @@ export function LogoMark({ size = 32, className }: { size?: number; className?: 
     <svg width={size} height={size} viewBox="1 1 46 46" className={cn('shrink-0', className)} aria-hidden="true">
       <defs>
         <linearGradient id={`${uid}-roof`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#b3a6ff" />
-          <stop offset="1" stopColor="#5f4dcf" />
+          <stop offset="0" stopColor="#f5f5f4" />
+          <stop offset="1" stopColor="#a8a29e" />
         </linearGradient>
         <linearGradient id={`${uid}-window`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffd27a" />
           <stop offset="1" stopColor="#f2943c" />
         </linearGradient>
       </defs>
-      <path d={WALLS} fill="#262a6b" />
+      <path d={WALLS} fill="#2e2e2e" />
       <path d={ROOF} fill={`url(#${uid}-roof)`} />
       <rect x="13" y="27" width="10" height="9" rx="1.2" fill={`url(#${uid}-window)`} />
-      <path d="M17.6 27V36M13 31.3H23" stroke="#262a6b" strokeWidth="1.2" />
+      <path d="M17.6 27V36M13 31.3H23" stroke="#2e2e2e" strokeWidth="1.2" />
       <path d={DOOR} fill="#3cc2d3" />
-      <rect x="31" y="9" width="4" height="8" fill="#8b7cf6" />
+      <rect x="31" y="9" width="4" height="8" fill="#d6d3d1" />
     </svg>
   );
 }

@@ -6,9 +6,9 @@
 @layer base {
   :root {
     --paper: #f3f1ec;
-    --ink: #151a24;
-    --night: #1b2160;
-    --accent: #8b7cf6;
+    --ink: #0b0b0b;
+    --night: #0b0b0b;
+    --accent: #d6d3d1;
   }
 
   * {
@@ -89,8 +89,8 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-accent-600 text-white text-sm font-medium
-           px-6 py-3 rounded-full hover:bg-accent-500 transition-colors active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 bg-paper text-ink text-sm font-semibold
+           px-6 py-3 rounded-full hover:bg-white transition-colors active:scale-[0.98];
   }
 
   .btn-secondary {
@@ -101,6 +101,11 @@
   .btn-light {
     @apply inline-flex items-center justify-center gap-2 bg-paper text-ink text-sm font-medium
            px-6 py-3 rounded-full hover:bg-white transition-colors active:scale-[0.98];
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper text-sm font-semibold
+           px-6 py-3 rounded-full hover:bg-zinc-800 transition-colors active:scale-[0.98];
   }
 
   .btn-ghost {
@@ -132,7 +137,7 @@
   }
 
   .glow-accent {
-    background: radial-gradient(ellipse at center, rgba(139, 124, 246, 0.35) 0%, transparent 70%);
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.07) 0%, transparent 70%);
   }
 }
 

@@ -77,7 +77,7 @@ export default async function LedgerPage() {
                       <StatusPill status={w.escrow_status} />
                     </div>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div className="h-full rounded-full bg-accent-500" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-paper" style={{ width: `${pct}%` }} />
                     </div>
                     <p className="mt-2 text-[13px] text-white/55">
                       <Money eur={w.spent_eur} className="text-paper" /> versés sur <Money eur={w.total_budget_eur} />

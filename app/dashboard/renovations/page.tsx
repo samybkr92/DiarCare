@@ -9,7 +9,7 @@ import { RequestList, type RequestRow } from '@/components/app/RequestList';
 import { Money } from '@/components/app/Money';
 import { PhaseSteps } from '@/components/app/PhaseSteps';
 import { ApproveStepButton } from '@/components/app/ApproveStepButton';
-import { HouseScene } from '@/components/landing/HouseScene';
+import { LiveScene } from '@/components/landing/LiveScene';
 
 type Update = { id: string; media_url: string; media_type: string; notes: string | null; field_manager_name: string | null; created_at: string };
 type Renovation = {
@@ -67,7 +67,7 @@ export default async function RenovationsPage() {
       {list.length === 0 && (
         <section className="grid overflow-hidden rounded-[2rem] bg-zinc-900 ring-1 ring-white/[0.06] lg:grid-cols-[1fr_1.1fr]">
           <div className="relative h-56 sm:h-72 lg:h-auto lg:min-h-[360px]">
-            <HouseScene uid="reno-empty" palette="sunset" setting="mountain" viewBox="200 150 1200 850" />
+            <LiveScene uid="reno-empty" setting="mountain" viewBox="200 150 1200 850" />
           </div>
           <div className="flex flex-col justify-center gap-6 p-6 sm:p-10">
             <div>
@@ -117,7 +117,7 @@ export default async function RenovationsPage() {
                     <span className="font-wide text-lg text-paper">{r.progress_percent}%</span>
                   </div>
                   <div className="mb-4 h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
-                    <div className="h-full rounded-full bg-gradient-to-r from-accent-600 to-accent-400" style={{ width: `${r.progress_percent}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-accent-400 to-paper" style={{ width: `${r.progress_percent}%` }} />
                   </div>
                   <PhaseSteps phase={r.current_phase} done={done} />
                 </div>
