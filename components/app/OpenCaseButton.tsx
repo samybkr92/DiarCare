@@ -81,7 +81,7 @@ export function OpenCaseButton({
           <div className="flex flex-col items-center gap-5 py-4 text-center">
             <CheckCircle2 className="h-14 w-14 text-emerald-300" />
             <p className="max-w-sm text-[15px] text-white/70">
-              Votre dossier est ouvert. Un juriste vous contacte sous 48 heures pour vous dire quels documents réunir.
+              Votre dossier est ouvert. Nous vous recontactons pour vous dire quels documents réunir.
             </p>
             <button type="button" onClick={() => setOpen(false)} className="btn-primary btn-lg w-full">
               Fermer

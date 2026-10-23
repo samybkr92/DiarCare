@@ -1,84 +1,65 @@
-'use client';
-// components/landing/Services.tsx — on wide screens the section pins and the
-// cards travel sideways as you scroll (see ScrollExperience); a grid on phones
+// components/landing/Services.tsx — the section pins and the cards travel sideways
+// as you scroll, on every screen size (see ScrollExperience)
+import { ArrowRight, ArrowUpRight, FileText, Hammer, KeyRound, Sparkles, Sun, Trees, Video, Wrench } from 'lucide-react';
 import { StartLink } from '@/components/landing/AuthLinks';
-import { ArrowRight, ArrowUpRight, Hammer, KeyRound, FileText, Sun, Sparkles, Wrench, Trees, Video } from 'lucide-react';
-import { useCurrencyStore } from '@/lib/store';
-import { formatCurrency } from '@/lib/currency';
-import { CurrencySwitch } from '@/components/landing/CurrencySwitch';
 
 const SERVICES = [
-  { icon: Hammer, title: 'Rénovation', desc: 'Chantier suivi par un ingénieur agréé, paiements sous séquestre.', fromEur: 450 },
-  { icon: KeyRound, title: 'Clés & rondes', desc: 'Clés sous scellé, inspections régulières, intervention sous 24 h.', fromEur: 89 },
-  { icon: FileText, title: 'Livret foncier', desc: 'Actes, cadastre, successions, représentation par procuration.', fromEur: 290 },
-  { icon: Sun, title: 'Arrivée estivale', desc: 'Clim révisée, eau et gaz rétablis, ménage fait, frigo rempli.', fromEur: 140 },
-  { icon: Sparkles, title: 'Ménage', desc: 'Après travaux ou saisonnier, contrôlé par un superviseur.', fromEur: 75 },
-  { icon: Wrench, title: 'Dépannage', desc: 'Plomberie, électricité, climatisation, mises aux normes.', fromEur: 65 },
-  { icon: Trees, title: 'Extérieurs', desc: 'Jardin, oliviers, façade anti-humidité, entretien de piscine.', fromEur: 95 },
-  { icon: Video, title: 'Visio conseil', desc: 'Un échange avec votre chef de projet ou un juriste.', fromEur: 0 },
+  { icon: Hammer, title: 'Rénovation', desc: 'Salle de bain, cuisine, peinture ou rénovation complète, suivie en photos.' },
+  { icon: KeyRound, title: 'Clés & visites', desc: 'Nous gardons vos clés et passons vérifier la maison quand vous le souhaitez.' },
+  { icon: FileText, title: 'Papiers', desc: 'Livret foncier, actes, successions : nous suivons vos démarches sur place.' },
+  { icon: Sun, title: 'Arrivée estivale', desc: 'Clim, eau, gaz et ménage : tout est prêt avant votre arrivée.' },
+  { icon: Sparkles, title: 'Ménage', desc: 'Ménage complet, après travaux ou avant votre séjour.' },
+  { icon: Wrench, title: 'Dépannage', desc: 'Plomberie, électricité, climatisation.' },
+  { icon: Trees, title: 'Extérieurs', desc: 'Jardin, oliviers, façade et piscine.' },
+  { icon: Video, title: 'Appel vidéo', desc: 'Parlez de votre projet avec l’équipe, sans vous déplacer.' },
 ];
 
-export function Services() {
-  const { currency } = useCurrencyStore();
+const card = 'flex h-[min(58svh,460px)] w-[78vw] max-w-[360px] shrink-0 flex-col rounded-[28px] p-6 sm:h-[min(54svh,600px)] sm:w-[380px] sm:max-w-none sm:p-8 lg:h-[min(58svh,460px)] lg:w-[360px] lg:p-7';
 
+export function Services() {
   return (
-    <section id="services" data-hscroll className="relative overflow-hidden py-12 md:flex md:h-screen md:flex-col md:justify-center md:py-0">
-      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+    <section id="services" data-hscroll className="relative flex h-[100svh] flex-col justify-center overflow-hidden">
+      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+        <div className="flex flex-col items-center gap-3 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
           <div>
             <p className="eyebrow text-accent-300">Services</p>
             <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">TOUT, SUR PLACE.</h2>
           </div>
-          <div className="flex items-center gap-4">
-            <p className="hidden max-w-xs text-sm text-white/55 lg:block">
-              Intervention ponctuelle ou suivi à l’année. Devis ferme sous deux heures ouvrées.
-            </p>
-            <CurrencySwitch />
-          </div>
+          <p className="max-w-xs text-sm text-white/55">Une intervention ponctuelle ou un suivi toute l’année. Le devis est gratuit.</p>
         </div>
       </div>
 
-      <div className="mt-10 px-4 sm:px-8 md:mt-12">
-        <div data-hscroll-track className="grid gap-3 sm:grid-cols-2 md:flex md:w-max md:gap-4 md:pr-8">
-          {SERVICES.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <StartLink
-                key={s.title}
-                className="group relative flex flex-col overflow-hidden rounded-[28px] bg-zinc-900 p-7 ring-1 ring-white/[0.06] transition-colors hover:bg-accent-700 md:h-[440px] md:w-[360px] md:shrink-0"
-              >
-                <span className="absolute right-6 top-5 font-wide text-6xl text-white/[0.05] tabular-nums transition-colors group-hover:text-white/10">
-                  {String(i + 1).padStart(2, '0')}
+      <div className="mt-8 sm:mt-10">
+        <div data-hscroll-track className="flex w-max gap-3 px-5 sm:gap-4 sm:px-8">
+          {SERVICES.map((s, i) => (
+            <StartLink key={s.title} className={`group relative overflow-hidden bg-zinc-900 ring-1 ring-white/[0.06] transition-colors hover:bg-accent-700 ${card}`}>
+              <span className="absolute right-6 top-5 font-wide text-6xl text-white/[0.05] tabular-nums transition-colors group-hover:text-white/10">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-accent-300 transition-colors group-hover:bg-white/15 group-hover:text-white">
+                <s.icon className="h-5 w-5" />
+              </span>
+              <h3 className="font-wide mt-auto text-2xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/55 group-hover:text-white/80">{s.desc}</p>
+              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+                <span className="text-sm font-medium">Devis gratuit</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:border-transparent group-hover:bg-white group-hover:text-ink">
+                  <ArrowUpRight className="h-4 w-4" />
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-accent-300 transition-colors group-hover:bg-white/15 group-hover:text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-wide mt-auto pt-16 text-2xl">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/55 group-hover:text-white/80">{s.desc}</p>
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="text-sm font-medium tabular-nums">
-                    {s.fromEur === 0 ? 'Offert' : `dès ${formatCurrency(s.fromEur, currency)}`}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:border-transparent group-hover:bg-white group-hover:text-ink">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-              </StartLink>
-            );
-          })}
-          <StartLink
-            className="flex flex-col justify-between rounded-[28px] bg-accent-600 p-7 transition-colors hover:bg-accent-500 md:h-[440px] md:w-[360px] md:shrink-0"
-          >
-            <p className="font-wide text-3xl leading-tight">UN BESOIN QUI N’EST PAS DANS LA LISTE&nbsp;?</p>
-            <span className="mt-10 inline-flex items-center gap-2 text-sm font-medium">
-              Décrivez-le, on vous répond sous 2 h
-              <ArrowRight className="h-4 w-4" />
+              </div>
+            </StartLink>
+          ))}
+          <StartLink className={`justify-between bg-accent-600 transition-colors hover:bg-accent-500 ${card}`}>
+            <p className="font-wide text-[1.7rem] leading-tight sm:text-3xl">UN BESOIN QUI N’EST PAS DANS LA LISTE&nbsp;?</p>
+            <span className="inline-flex items-center gap-2 text-[15px] font-medium">
+              Décrivez-le, nous vous envoyons un devis gratuit
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </span>
           </StartLink>
         </div>
       </div>
 
-      <div className="mx-auto mt-8 hidden w-full max-w-[1600px] px-8 md:block">
+      <div className="mx-auto mt-8 w-full max-w-[1600px] px-5 sm:px-8">
         <div className="h-px w-full bg-white/10">
           <div data-hscroll-progress className="h-px w-full origin-left scale-x-0 bg-accent-400" />
         </div>

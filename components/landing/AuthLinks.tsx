@@ -17,10 +17,11 @@ export function StartLink(props: Omit<React.ComponentProps<typeof Link>, 'href'>
 }
 
 /** "Se connecter" for visitors, "Mon espace" once signed in */
-export function AccountLink({ className, guestLabel = 'Se connecter' }: { className?: string; guestLabel?: string }) {
+export function AccountLink({ className, guestLabel = 'Se connecter', children }: { className?: string; guestLabel?: string; children?: React.ReactNode }) {
   const home = useContext(HomeContext);
   return (
     <Link href={home ?? '/auth/login'} className={className}>
+      {children}
       {home ? 'Mon espace' : guestLabel}
     </Link>
   );

@@ -5,7 +5,6 @@ import { SERVICES } from '@/lib/labels';
 import { EmptyState, PageHeader, Panel } from '@/components/app/ui';
 import { RequestButton } from '@/components/app/RequestButton';
 import { RequestList, type RequestRow } from '@/components/app/RequestList';
-import { Money } from '@/components/app/Money';
 import { SERVICE_ICONS } from '@/components/app/serviceIcons';
 
 export default async function ServicesPage() {
@@ -21,7 +20,7 @@ export default async function ServicesPage() {
     <div className="flex flex-col gap-6 lg:gap-8">
       <PageHeader
         title="Services"
-        subtitle="Choisissez ce dont votre maison a besoin. Nous vous envoyons un prix clair sous 2 heures, sans engagement."
+        subtitle="Choisissez ce dont votre maison a besoin. Nous vous envoyons un devis gratuit, sans engagement."
         actions={<RequestButton className="btn-lg shadow-glow">Demander un devis gratuit</RequestButton>}
       />
 
@@ -38,15 +37,7 @@ export default async function ServicesPage() {
                 <p className="mt-1.5 text-sm leading-relaxed text-white/55">{s.desc}</p>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm text-white/60">
-                  {s.fromEur > 0 ? (
-                    <>
-                      dès <Money eur={s.fromEur} className="font-semibold text-paper" />
-                    </>
-                  ) : (
-                    'Sur devis'
-                  )}
-                </span>
+                <span className="text-sm text-white/60">Devis gratuit</span>
                 <RequestButton preset={s.value} className="!px-5 !py-2.5">
                   Demander
                 </RequestButton>
