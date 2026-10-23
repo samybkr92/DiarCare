@@ -1,7 +1,7 @@
 'use client';
 // components/landing/MobileMenu.tsx — full-screen menu for phones and tablets
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, UserRound, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { LANDING_LINKS } from '@/components/landing/links';
@@ -73,12 +73,16 @@ export function MobileMenu({ className }: { className?: string }) {
         </nav>
 
         <div className="flex flex-col gap-3">
-          <StartLink onClick={() => setOpen(false)} className="btn-primary btn-lg w-full shadow-glow">
+          <AccountLink
+            guestLabel="Espace client"
+            signedInLabel="Retour au tableau de bord"
+            icon="md"
+            className="btn-ghost btn-lg order-2 w-full"
+            signedInClassName="btn-primary btn-lg w-full shadow-glow"
+          />
+          <StartLink onClick={() => setOpen(false)} className="btn-primary btn-lg w-full shadow-glow" signedInClassName="btn-ghost btn-lg w-full">
             Demander un devis gratuit
           </StartLink>
-          <AccountLink guestLabel="Espace client" className="btn-ghost btn-lg w-full">
-            <UserRound className="h-5 w-5" />
-          </AccountLink>
         </div>
       </div>
     </>

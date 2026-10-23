@@ -1,7 +1,7 @@
 'use client';
 // components/landing/StickyNav.tsx — compact bar that takes over once the hero scrolls away
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, UserRound } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Logo, LogoMark } from '@/components/brand/Logo';
 import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { MobileMenu } from '@/components/landing/MobileMenu';
@@ -43,10 +43,15 @@ export function StickyNav() {
           ))}
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <AccountLink className="hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] text-white/75 transition-colors hover:bg-white/10 hover:text-white md:inline-flex">
-            <UserRound className="h-4 w-4" />
-          </AccountLink>
-          <StartLink className="inline-flex h-11 items-center gap-2.5 rounded-full bg-paper pl-5 pr-1.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white">
+          <AccountLink
+            icon="sm"
+            className="hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] text-white/75 transition-colors hover:bg-white/10 hover:text-white md:inline-flex"
+            signedInClassName="inline-flex h-11 items-center gap-2 rounded-full bg-paper px-4 text-[14px] font-semibold text-ink transition-colors hover:bg-white"
+          />
+          <StartLink
+            className="inline-flex h-11 items-center gap-2.5 rounded-full bg-paper pl-5 pr-1.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white"
+            signedInClassName="hidden h-11 items-center gap-2.5 rounded-full bg-white/10 pl-5 pr-1.5 text-[15px] font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink sm:inline-flex"
+          >
             Devis gratuit
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper">
               <ArrowUpRight className="h-4 w-4" />

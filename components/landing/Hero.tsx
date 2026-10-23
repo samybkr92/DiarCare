@@ -2,7 +2,7 @@
 // Algiers (lib/sky.ts): black and starry at night, orange at sunrise, blue by day, red at sunset.
 // On scroll the sky, hills, DIARCARE wordmark and house move at different speeds (see ScrollExperience).
 import type { CSSProperties } from 'react';
-import { ArrowRight, ArrowUpRight, FileText, Hammer, KeyRound, UserRound } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, Hammer, KeyRound } from 'lucide-react';
 import { LogoMark } from '@/components/brand/Logo';
 import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { HouseScene } from '@/components/landing/HouseScene';
@@ -80,14 +80,14 @@ export function Hero({ heure }: { heure?: string }) {
 
         {/* top bar */}
         <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-3 sm:p-5 lg:p-6">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <a href="#" aria-label="DiarCare — haut de page" className={`flex h-12 w-12 items-center justify-center rounded-full ${glass}`}>
               <LogoMark size={30} />
             </a>
             <SkySwitcher
               initialClock={algiersClock(moment)}
               initialPhase={sky.phase}
-              className={`inline-flex h-12 items-center gap-2 rounded-full px-4 text-[13px] text-white sm:text-[14px] ${glass}`}
+              className={`inline-flex h-12 items-center gap-2 rounded-full px-3 text-[13px] text-white sm:px-4 sm:text-[14px] ${glass}`}
             />
           </div>
 
@@ -99,14 +99,17 @@ export function Hero({ heure }: { heure?: string }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <AccountLink
               guestLabel="Espace client"
+              icon="sm"
               className={`hidden h-12 items-center gap-2 rounded-full px-5 text-[14px] text-white transition-colors hover:bg-white hover:text-ink sm:inline-flex ${glass}`}
+              signedInClassName="inline-flex h-12 items-center gap-2 rounded-full bg-white px-3 text-[13px] font-semibold text-ink transition-colors hover:bg-accent-200 sm:px-5 sm:text-[14px]"
+            />
+            <StartLink
+              className="hidden h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent-200 lg:inline-flex"
+              signedInClassName={`hidden h-12 items-center gap-3 rounded-full pl-5 pr-1.5 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-ink lg:inline-flex ${glass}`}
             >
-              <UserRound className="h-4 w-4" />
-            </AccountLink>
-            <StartLink className="hidden h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent-200 lg:inline-flex">
               Devis gratuit
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper">
                 <ArrowUpRight className="h-4 w-4" />
