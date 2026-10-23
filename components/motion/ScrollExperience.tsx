@@ -46,8 +46,7 @@ export function ScrollExperience() {
           .to('[data-layer="hills"]', { yPercent: wide ? -9 : -6, ease: 'none' }, 0)
           .to('[data-layer="word"]', wide ? { yPercent: -22, scale: 1.05, ease: 'none' } : { y: -180, scale: 1.08, ease: 'none' }, 0)
           .to('[data-layer="house"]', { scale: wide ? 1.08 : 1.12, yPercent: 2, ease: 'none' }, 0)
-          .to('[data-hero-copy]', { opacity: 0, y: -30, ease: 'none' }, 0)
-          .to('[data-float]', { y: (i) => [-160, -240, -120][i] ?? -160, opacity: 0, ease: 'none', stagger: 0.04 }, 0);
+          .to('[data-hero-copy]', { opacity: 0, y: -30, ease: 'none' }, 0);
       });
 
       // ---- intro: the sentence lights up word by word
