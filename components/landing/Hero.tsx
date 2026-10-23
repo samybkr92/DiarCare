@@ -7,7 +7,7 @@ import { LogoMark } from '@/components/brand/Logo';
 import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { HouseScene } from '@/components/landing/HouseScene';
 import { MobileMenu } from '@/components/landing/MobileMenu';
-import { SkyClock } from '@/components/landing/SkyClock';
+import { SkySwitcher } from '@/components/landing/SkySwitcher';
 import { LANDING_LINKS } from '@/components/landing/links';
 import { algiersClock, momentFor, skyAt } from '@/lib/sky';
 
@@ -30,7 +30,7 @@ export function Hero({ heure }: { heure?: string }) {
     <section data-hero className="relative px-3 pt-3 sm:px-4 sm:pt-4">
       <h1 className="sr-only">DiarCare, la gestion de votre maison en Algérie depuis la France</h1>
       <div
-        data-hero-scene
+        data-sky-scene
         style={sky.vars as CSSProperties}
         className="grain relative mx-auto h-[calc(100svh-1.5rem)] min-h-[600px] max-w-[1600px] overflow-hidden rounded-[28px] bg-[var(--sky-0)] text-white ring-1 ring-white/[0.06] sm:h-[calc(100svh-2rem)] lg:h-[min(calc(100svh-2rem),62.5vw)]"
       >
@@ -84,8 +84,7 @@ export function Hero({ heure }: { heure?: string }) {
             <a href="#" aria-label="DiarCare — haut de page" className={`flex h-12 w-12 items-center justify-center rounded-full ${glass}`}>
               <LogoMark size={30} />
             </a>
-            <SkyClock
-              heure={heure}
+            <SkySwitcher
               initialClock={algiersClock(moment)}
               initialPhase={sky.phase}
               className={`inline-flex h-12 items-center gap-2 rounded-full px-4 text-[13px] text-white sm:text-[14px] ${glass}`}

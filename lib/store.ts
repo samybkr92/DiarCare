@@ -1,6 +1,7 @@
 // lib/store.ts — Zustand global state
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { SkyMode } from '@/lib/sky';
 import { User, Property, DashboardStats } from '@/types';
 
 interface AppState {
@@ -89,4 +90,14 @@ export const useShellStore = create<ShellState>()(
     }),
     { name: 'diarcare-shell', partialize: (s) => ({ collapsed: s.collapsed }), skipHydration: true }
   )
+);
+
+/** the sky ambiance chosen by the visitor ('auto' follows the real time in Algiers) */
+interface SkyState {
+  mode: SkyMode;
+  setMode: (mode: SkyMode) => void;
+}
+
+export const useSkyStore = create<SkyState>()(
+  persist((set) => ({ mode: 'auto', setMode: (mode) => set({ mode }) }), { name: 'diarcare-sky', skipHydration: true })
 );

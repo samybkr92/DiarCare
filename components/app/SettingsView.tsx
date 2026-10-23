@@ -7,6 +7,9 @@ import { Loader2, LogOut } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import type { Profile } from '@/lib/session';
 import { CurrencySwitch } from '@/components/landing/CurrencySwitch';
+import { SKY_MODES } from '@/components/landing/SkySwitcher';
+import { useSkyStore } from '@/lib/store';
+import { cn } from '@/lib/utils';
 import { Field, Notice, PageHeader, Panel, SelectInput, TextInput } from './ui';
 
 const COUNTRIES = ['France', 'Belgique', 'Suisse', 'Allemagne', 'Royaume-Uni', 'Espagne', 'Italie', 'Canada', 'États-Unis', 'Algérie', 'Autre'].map(
@@ -17,6 +20,7 @@ type Msg = { tone: 'success' | 'error'; text: string } | null;
 
 export function SettingsView({ profile, area }: { profile: Profile; area: 'client' | 'admin' }) {
   const router = useRouter();
+  const { mode: skyMode, setMode: setSkyMode } = useSkyStore();
 
   const [form, setForm] = useState({
     full_name: profile.full_name,
@@ -136,6 +140,27 @@ export function SettingsView({ profile, area }: { profile: Profile; area: 'clien
               <p className="text-sm font-medium text-white/80">Afficher les prix en</p>
               <p className="text-xs text-white/45">Euros ou dinars, sur tout le site.</p>
               <CurrencySwitch className="mt-2 self-start" />
+            </div>
+            <div className="mt-6 flex flex-col gap-2 border-t border-white/[0.06] pt-5">
+              <p className="text-sm font-medium text-white/80">Ambiance du ciel</p>
+              <p className="text-xs text-white/45">Le ciel des illustrations : l’heure réelle à Alger, ou celle que vous préférez.</p>
+              <div className="mt-2 grid grid-cols-1 gap-1.5">
+                {SKY_MODES.map((m) => (
+                  <button
+                    key={m.value}
+                    type="button"
+                    onClick={() => setSkyMode(m.value)}
+                    aria-pressed={skyMode === m.value}
+                    className={cn(
+                      'flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+                      skyMode === m.value ? 'bg-paper text-ink' : 'bg-white/[0.04] text-white/75 hover:bg-white/[0.08]'
+                    )}
+                  >
+                    <m.icon className="h-4 w-4" />
+                    {m.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </Panel>
 
