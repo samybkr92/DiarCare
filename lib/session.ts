@@ -2,6 +2,7 @@
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isAdminAccount } from '@/lib/admins';
 
 export type Profile = {
   id: string;
@@ -31,6 +32,8 @@ export const getSession = cache(async () => {
     phone: null,
     country_residence: 'France',
   };
+  // only the two owner accounts are ever treated as admins, whatever the row says
+  if (profile.role === 'admin' && !isAdminAccount(profile.role, user.email)) profile.role = 'client';
   return { supabase, user, profile };
 });
 
