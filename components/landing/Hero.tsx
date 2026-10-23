@@ -78,8 +78,8 @@ export function Hero({ heure }: { heure?: string }) {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[170px] sm:h-[202px] lg:hidden" style={{ background: 'var(--band)' }} />
 
-        {/* top bar */}
-        <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-3 sm:p-5 lg:p-6">
+        {/* top bar (fades as the page scrolls, the compact bar takes over) */}
+        <div data-hero-copy className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-3 sm:p-5 lg:p-6">
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a href="#" aria-label="DiarCare — haut de page" className={`flex h-12 w-12 items-center justify-center rounded-full ${glass}`}>
               <LogoMark size={30} />
