@@ -13,6 +13,15 @@ export const metadata: Metadata = {
   description:
     'Gérez, rénovez et valorisez votre patrimoine en Algérie depuis la France en toute sérénité. Alger, Tizi Ouzou, Béjaïa.',
   keywords: ['immobilier algérie', 'gestion patrimoine', 'rénovation algérie', 'diaspora algérienne'],
+  // new file names so browsers that remembered an older icon (Safari keeps them a long time) fetch this one
+  icons: {
+    icon: [
+      { url: '/brand/favicon-house.ico', sizes: 'any' },
+      { url: '/brand/icon-house.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: '/brand/favicon-house.ico',
+    apple: [{ url: '/brand/apple-icon-house.png', sizes: '180x180' }],
+  },
   openGraph: {
     title: 'DiarCare',
     description: 'Gestion premium de patrimoine immobilier algérien pour la diaspora en France.',
