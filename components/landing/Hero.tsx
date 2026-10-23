@@ -120,7 +120,7 @@ export function Hero({ heure }: { heure?: string }) {
         <p
           data-hero-copy
           className="absolute inset-x-0 top-[calc(14%+15vw)] z-10 mx-auto max-w-[20rem] px-6 text-center text-[15px] font-medium leading-snug sm:top-[calc(15%+15vw)] sm:max-w-md sm:text-lg lg:hidden"
-          style={{ color: 'var(--hero-ink)' }}
+          style={{ color: 'var(--hero-ink)', textShadow: '0 1px 14px rgba(0,0,0,0.5)' }}
         >
           Votre maison en Algérie, rénovée et entretenue pendant que vous vivez en France.
         </p>

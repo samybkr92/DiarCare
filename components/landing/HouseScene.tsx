@@ -88,7 +88,7 @@ const PALETTES: Record<Palette, Colors> = {
 const CLOUDS = [
   { x: 260, y: 150, s: 1.15 },
   { x: 1180, y: 105, s: 0.9 },
-  { x: 720, y: 330, s: 0.6 },
+  { x: 720, y: 400, s: 0.6 },
   { x: 1480, y: 260, s: 0.75 },
 ];
 
@@ -233,9 +233,16 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
             <circle cx="1270" cy="170" r="46" fill="#f4f1e6" mask={url('crescent')} />
           </g>
           {/* sun: rises on the left, sets on the right */}
-          <g style={{ transform: 'translate(var(--sun-x), var(--sun-y))', opacity: 'var(--sun-o)' }}>
-            <circle r="300" fill={url('sunlive')} />
-            <circle r="40" style={{ fill: 'var(--sun-core)' }} />
+          <g className="sky-sun" style={{ opacity: 'var(--sun-o)' }}>
+            <circle r="340" fill={url('sunlive')} />
+            {/* rays, only when the sun is high */}
+            <g style={{ opacity: 'var(--sun-rays)' }} fill="#fff6d6">
+              {Array.from({ length: 12 }, (_, i) => (
+                <path key={i} d="M-7 -78 L0 -128 L7 -78 Z" opacity="0.55" transform={`rotate(${i * 30})`} />
+              ))}
+              <circle r="66" fill="#fff6d6" opacity="0.35" />
+            </g>
+            <circle r="46" style={{ fill: 'var(--sun-core)' }} />
           </g>
           {/* clouds: white by day, pink at sunrise and sunset, barely there at night */}
           <g style={{ opacity: 'var(--hs-clouds)', fill: 'var(--hs-cloud)' }}>
