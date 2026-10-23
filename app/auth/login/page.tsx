@@ -1,10 +1,11 @@
 'use client';
 // app/auth/login/page.tsx
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { homeForUser } from '@/lib/auth';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { HouseScene } from '@/components/landing/HouseScene';
@@ -18,20 +19,30 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('error') === 'lien') {
+      setError('Ce lien a expiré ou a déjà servi. Connectez-vous ou demandez un nouveau lien.');
+    }
+  }, []);
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
-    if (authError) {
-      setError('Email ou mot de passe incorrect.');
+    if (authError || !data.user) {
+      setError(
+        authError?.message.toLowerCase().includes('not confirmed')
+          ? 'Confirmez d’abord votre email : ouvrez le lien que nous vous avons envoyé.'
+          : 'Email ou mot de passe incorrect.'
+      );
       setLoading(false);
       return;
     }
 
-    router.push('/dashboard');
+    router.push(await homeForUser(supabase, data.user.id));
     router.refresh();
   }
 
@@ -40,7 +51,7 @@ export default function LoginPage() {
     setLoading(true);
     const { error: mlError } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${window.location.origin}/dashboard` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
     setLoading(false);
     if (mlError) setError(mlError.message);
