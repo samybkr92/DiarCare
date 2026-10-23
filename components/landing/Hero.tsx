@@ -116,29 +116,6 @@ export function Hero({ heure }: { heure?: string }) {
           </div>
         </div>
 
-        {/* computers: three short lines above the wordmark, dark by day and light by night */}
-        <div
-          data-hero-copy
-          className="absolute inset-x-0 top-[15%] z-10 hidden grid-cols-3 px-10 text-[15px] font-medium leading-snug lg:top-[13%] lg:grid"
-          style={{ color: 'var(--hero-ink)' }}
-        >
-          <p>
-            Rénovez à distance,
-            <br />
-            vivez sereinement.
-          </p>
-          <p className="text-center">
-            Votre maison
-            <br />
-            en Algérie.
-          </p>
-          <p className="text-right">
-            Gérée depuis
-            <br />
-            la France.
-          </p>
-        </div>
-
         {/* phones and tablets: one centred line under the wordmark */}
         <p
           data-hero-copy

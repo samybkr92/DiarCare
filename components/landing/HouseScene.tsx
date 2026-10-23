@@ -184,6 +184,12 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <stop offset="1" stopColor={WARM_GLASS[1]} />
         </linearGradient>
         {live && (
+          <radialGradient id={id('moonglow')} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#f4f1e6" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#f4f1e6" stopOpacity="0" />
+          </radialGradient>
+        )}
+        {live && (
           <mask id={id('crescent')}>
             <circle cx="1270" cy="170" r="46" fill="#fff" />
             <circle cx="1290" cy="160" r="42" fill="#000" />
@@ -223,7 +229,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         <>
           {/* moon, high on the right at night */}
           <g style={{ opacity: 'var(--moon-o)' }}>
-            <circle cx="1270" cy="170" r="120" fill="#e4e5ea" opacity="0.08" />
+            <circle cx="1270" cy="170" r="150" fill={url('moonglow')} />
             <circle cx="1270" cy="170" r="46" fill="#f4f1e6" mask={url('crescent')} />
           </g>
           {/* sun: rises on the left, sets on the right */}
