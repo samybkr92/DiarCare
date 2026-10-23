@@ -74,7 +74,7 @@ export function AddPropertyButton({
               <TextInput
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="Ex. : Appartement de Hydra"
+                placeholder="Ex. : Maison familiale"
                 required
                 autoFocus
               />
@@ -91,7 +91,7 @@ export function AddPropertyButton({
               <TextInput
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                placeholder="Ex. : 12 rue des Pins, Hydra"
+                placeholder="Rue, quartier, commune"
                 required
               />
             </Field>

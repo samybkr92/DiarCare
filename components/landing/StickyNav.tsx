@@ -1,16 +1,12 @@
 'use client';
 // components/landing/StickyNav.tsx — compact bar that takes over once the hero scrolls away
-import { Logo } from '@/components/brand/Logo';
-import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { useEffect, useState } from 'react';
+import { ArrowUpRight, UserRound } from 'lucide-react';
+import { Logo, LogoMark } from '@/components/brand/Logo';
+import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
+import { MobileMenu } from '@/components/landing/MobileMenu';
+import { LANDING_LINKS } from '@/components/landing/links';
 import { cn } from '@/lib/utils';
-
-const LINKS = [
-  { href: '#services', label: 'Services' },
-  { href: '#wilayas', label: 'Wilayas' },
-  { href: '#tarifs', label: 'Tarifs' },
-  { href: '#contact', label: 'Contact' },
-];
 
 export function StickyNav() {
   const [shown, setShown] = useState(false);
@@ -30,20 +26,33 @@ export function StickyNav() {
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       )}
     >
-      <nav className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 rounded-full bg-zinc-950/95 py-2 pl-3 pr-2 ring-1 ring-white/10 sm:pl-4">
-        <a href="#" aria-label="DiarCare — haut de page">
-          <Logo size={32} />
+      <nav className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 rounded-full bg-zinc-950/95 p-1.5 ring-1 ring-white/10 sm:pl-3">
+        <a href="#" aria-label="DiarCare — haut de page" className="shrink-0">
+          <span className="sm:hidden">
+            <LogoMark size={40} />
+          </span>
+          <span className="hidden sm:block">
+            <Logo size={34} />
+          </span>
         </a>
-        <div className="hidden items-center gap-7 text-[13px] text-white/65 md:flex">
-          {LINKS.map((l) => (
-            <a key={l.label} href={l.href} className="transition-colors hover:text-white">
+        <div className="hidden items-center gap-1 lg:flex">
+          {LANDING_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="rounded-full px-4 py-2 text-[14px] text-white/70 transition-colors hover:bg-white/10 hover:text-white">
               {l.label}
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <AccountLink className="hidden rounded-full px-4 py-3 text-sm text-white/75 transition-colors hover:text-white sm:inline-flex" />
-          <StartLink className="btn-primary !px-6 !py-3 !text-[15px]">Devis gratuit</StartLink>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <AccountLink className="hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] text-white/75 transition-colors hover:bg-white/10 hover:text-white md:inline-flex">
+            <UserRound className="h-4 w-4" />
+          </AccountLink>
+          <StartLink className="inline-flex h-11 items-center gap-2.5 rounded-full bg-accent-600 pl-5 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-accent-500">
+            Devis gratuit
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </StartLink>
+          <MobileMenu className="!h-11 !w-11 lg:hidden" />
         </div>
       </nav>
     </div>

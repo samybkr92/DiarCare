@@ -117,7 +117,7 @@ export function BookCallButton({ className, variant = 'primary' }: { className?:
             )}
             <button type="submit" disabled={busy} className="btn-primary btn-lg w-full disabled:opacity-60 sm:col-span-2">
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              Confirmer · 30 minutes, gratuit
+              Confirmer le rendez-vous
             </button>
           </form>
         )}

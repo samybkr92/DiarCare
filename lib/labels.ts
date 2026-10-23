@@ -15,14 +15,14 @@ export const PROPERTY_TYPES = [
 
 /** services a client can book, in the order shown */
 export const SERVICES = [
-  { value: 'security_inspection', label: 'Visite de contrôle', desc: 'Un agent passe chez vous, vérifie tout et vous envoie des photos.', fromEur: 35 },
-  { value: 'cleaning', label: 'Ménage', desc: 'Ménage complet, après travaux ou avant votre arrivée.', fromEur: 45 },
-  { value: 'seasonal_prep', label: 'Préparer mon arrivée', desc: 'Clim, eau, gaz, ménage et frigo rempli pour vos vacances.', fromEur: 120 },
-  { value: 'plumbing', label: 'Plomberie', desc: 'Fuite, chauffe-eau, surpresseur : dépannage rapide.', fromEur: 65 },
-  { value: 'electrical', label: 'Électricité', desc: 'Panne, tableau électrique, mise aux normes.', fromEur: 65 },
-  { value: 'hvac', label: 'Climatisation', desc: 'Révision, nettoyage des filtres ou installation.', fromEur: 80 },
-  { value: 'gardening', label: 'Jardin et extérieurs', desc: 'Taille, arrosage, oliviers, entretien de la piscine.', fromEur: 35 },
-  { value: 'other', label: 'Autre besoin', desc: 'Décrivez-le, nous vous répondons sous 2 heures.', fromEur: 0 },
+  { value: 'security_inspection', label: 'Visite de contrôle', desc: 'Un agent passe chez vous, vérifie tout et vous envoie des photos.' },
+  { value: 'cleaning', label: 'Ménage', desc: 'Ménage complet, après travaux ou avant votre arrivée.' },
+  { value: 'seasonal_prep', label: 'Préparer mon arrivée', desc: 'Clim, eau, gaz, ménage et frigo rempli pour vos vacances.' },
+  { value: 'plumbing', label: 'Plomberie', desc: 'Fuite, chauffe-eau, surpresseur : dépannage rapide.' },
+  { value: 'electrical', label: 'Électricité', desc: 'Panne, tableau électrique, mise aux normes.' },
+  { value: 'hvac', label: 'Climatisation', desc: 'Révision, nettoyage des filtres ou installation.' },
+  { value: 'gardening', label: 'Jardin et extérieurs', desc: 'Taille, arrosage, oliviers, entretien de la piscine.' },
+  { value: 'other', label: 'Autre besoin', desc: 'Décrivez-le, nous vous envoyons un devis gratuit.' },
 ] as const;
 
 const CATEGORY_LABELS: Record<string, string> = {

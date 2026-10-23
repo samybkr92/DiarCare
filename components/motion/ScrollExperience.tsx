@@ -36,15 +36,16 @@ export function ScrollExperience() {
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // ---- hero: pin the scene and pull its layers apart
-      mm.add('(min-width: 640px)', () => {
+      // ---- hero: pin the scene and pull its layers apart (every screen size)
+      mm.add({ wide: '(min-width: 1024px)', narrow: '(max-width: 1023.98px)' }, (c) => {
+        const wide = Boolean(c.conditions?.wide);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 },
+          scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: wide ? '+=110%' : '+=90%', scrub: true, pin: true, anticipatePin: 1 },
         });
         tl.to('[data-layer="sky"]', { yPercent: -4, ease: 'none' }, 0)
-          .to('[data-layer="hills"]', { yPercent: -9, ease: 'none' }, 0)
-          .to('[data-layer="word"]', { yPercent: -22, scale: 1.05, ease: 'none' }, 0)
-          .to('[data-layer="house"]', { scale: 1.08, yPercent: 2, ease: 'none' }, 0)
+          .to('[data-layer="hills"]', { yPercent: wide ? -9 : -6, ease: 'none' }, 0)
+          .to('[data-layer="word"]', wide ? { yPercent: -22, scale: 1.05, ease: 'none' } : { y: -180, scale: 1.08, ease: 'none' }, 0)
+          .to('[data-layer="house"]', { scale: wide ? 1.08 : 1.12, yPercent: 2, ease: 'none' }, 0)
           .to('[data-hero-copy]', { opacity: 0, y: -30, ease: 'none' }, 0)
           .to('[data-float]', { y: (i) => [-160, -240, -120][i] ?? -160, opacity: 0, ease: 'none', stagger: 0.04 }, 0);
       });
@@ -75,11 +76,11 @@ export function ScrollExperience() {
         );
       });
 
-      // ---- services: pin and travel sideways on wide screens
-      mm.add('(min-width: 768px)', () => {
+      // ---- services: pin and travel sideways (every screen size)
+      mm.add('all', () => {
         const track = document.querySelector<HTMLElement>('[data-hscroll-track]');
         if (!track) return;
-        const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 64);
+        const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
         gsap.to(track, {
           x: () => -distance(),
           ease: 'none',
@@ -100,8 +101,8 @@ export function ScrollExperience() {
         });
       });
 
-      // ---- wilayas: each card shrinks back as the next slides over it
-      mm.add('(min-width: 768px)', () => {
+      // ---- wilayas: each card shrinks back as the next slides over it (every screen size)
+      mm.add('all', () => {
         const cards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
         cards.forEach((card, i) => {
           const next = cards[i + 1];
@@ -115,6 +116,11 @@ export function ScrollExperience() {
       // ---- process: the line draws, steps light up as it reaches them
       gsap.to('[data-process-line]', {
         scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '[data-process]', start: 'top 70%', end: 'bottom 70%', scrub: true },
+      });
+      gsap.to('[data-process-vline]', {
+        scaleY: 1,
         ease: 'none',
         scrollTrigger: { trigger: '[data-process]', start: 'top 70%', end: 'bottom 70%', scrub: true },
       });

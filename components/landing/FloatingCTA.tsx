@@ -32,7 +32,7 @@ export function FloatingCTA() {
   return (
     <div
       className={cn(
-        'fixed bottom-6 left-1/2 z-40 -translate-x-1/2 transition-[opacity,transform] duration-500',
+        'fixed bottom-6 left-1/2 z-40 hidden -translate-x-1/2 transition-[opacity,transform] duration-500 lg:block',
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-8 opacity-0'
       )}
     >

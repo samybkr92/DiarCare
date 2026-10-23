@@ -111,7 +111,7 @@ export function RequestSheet() {
         <div className="flex flex-col items-center gap-5 py-4 text-center">
           <CheckCircle2 className="h-14 w-14 text-emerald-300" />
           <p className="max-w-sm text-[15px] text-white/70">
-            C’est noté. Un membre de l’équipe vous répond <strong className="text-paper">sous 2 heures</strong> avec un prix clair, sans engagement.
+            C’est noté. L’équipe vous répond avec un <strong className="text-paper">devis gratuit</strong>, sans engagement.
           </p>
           <div className="flex w-full flex-col gap-2 sm:flex-row">
             <Link href="/dashboard/services#mes-demandes" onClick={closeRequest} className="btn-primary flex-1 !py-3.5">
@@ -124,7 +124,7 @@ export function RequestSheet() {
         </div>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-5">
-          <p className="-mt-2 text-sm text-white/55">Gratuit et sans engagement. Réponse en moins de 2 heures.</p>
+          <p className="-mt-2 text-sm text-white/55">Gratuit et sans engagement.</p>
 
           <Field label="De quoi avez-vous besoin ?">
             <SelectInput value={category} onChange={(e) => setCategory(e.target.value)} options={REQUEST_OPTIONS} />
@@ -174,7 +174,7 @@ export function RequestSheet() {
                   <TextInput
                     value={newProp.address}
                     onChange={(e) => setNewProp({ ...newProp, address: e.target.value })}
-                    placeholder="Ex. : Cité des Pins, Hydra"
+                    placeholder="Rue, quartier, commune"
                     required
                   />
                 </Field>

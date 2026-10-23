@@ -84,9 +84,11 @@ interface HouseSceneProps {
   title?: string;
   /** draw only these layers (transparent elsewhere), so they can move independently */
   layers?: SceneLayer[];
+  /** 'slice' fills the box and crops; 'bottom' shows the whole crop, sitting on the bottom edge */
+  fit?: 'slice' | 'bottom';
 }
 
-export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewBox = '0 0 1600 1000', uid, className, title, layers }: HouseSceneProps) {
+export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewBox = '0 0 1600 1000', uid, className, title, layers, fit = 'slice' }: HouseSceneProps) {
   const show = (layer: SceneLayer) => !layers || layers.includes(layer);
   const p = PALETTES[palette];
   const id = (name: string) => `${uid}-${name}`;
@@ -95,7 +97,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
   return (
     <svg
       viewBox={viewBox}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={fit === 'slice' ? 'xMidYMid slice' : 'xMidYMax meet'}
       className={cn('block h-full w-full', className)}
       role={layers && !layers.includes('house') ? 'presentation' : 'img'}
       aria-label={layers && !layers.includes('house') ? undefined : title ?? 'Illustration d’une villa moderne au crépuscule'}
