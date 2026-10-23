@@ -15,11 +15,21 @@ function targetFor(mode: SkyMode): SunState {
   return sunState(momentFor(heure));
 }
 
-function paint(sun: SunState) {
+/** relight the scenes; during a glide only the ones on screen, the rest once it lands */
+function paint(sun: SunState, onScreenOnly = false) {
   const { vars } = skyFor(sun);
-  document.querySelectorAll<HTMLElement>('[data-sky-scene]').forEach((el) => {
-    for (const k in vars) el.style.setProperty(k, vars[k]);
-  });
+  let scenes = Array.from(document.querySelectorAll<HTMLElement>('[data-sky-scene]'));
+  if (onScreenOnly) {
+    const h = window.innerHeight;
+    scenes = scenes.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < h;
+    });
+  }
+  // only touch what changed, so unchanged scenes are not redrawn
+  for (const el of scenes) {
+    for (const k in vars) if (el.style.getPropertyValue(k) !== vars[k]) el.style.setProperty(k, vars[k]);
+  }
 }
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -49,7 +59,7 @@ export function SkyDirector() {
         hourAngle: from.hourAngle + (to.hourAngle - from.hourAngle) * t,
       };
       current.current = sun;
-      paint(sun);
+      paint(sun, t < 1);
       if (t < 1) frame.current = requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);

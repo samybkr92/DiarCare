@@ -180,3 +180,27 @@ export function Notice({ tone, children }: { tone: 'success' | 'error'; children
 }
 
 export { Sheet } from './Sheet';
+
+/* ---------- loading ---------- */
+
+/** shown the moment a menu item is clicked, while the page's data is on its way */
+export function PageSkeleton() {
+  const block = 'animate-pulse rounded-3xl bg-zinc-900 ring-1 ring-white/[0.06]';
+  return (
+    <div className="flex flex-col gap-6 lg:gap-8" aria-busy="true" aria-label="Chargement">
+      <div className="flex flex-col gap-3">
+        <div className="h-8 w-56 animate-pulse rounded-xl bg-white/[0.07] sm:h-9" />
+        <div className="h-4 w-80 max-w-full animate-pulse rounded-lg bg-white/[0.05]" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={cn(block, 'h-28')} />
+        ))}
+      </div>
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className={cn(block, 'h-72 xl:col-span-2')} />
+        <div className={cn(block, 'h-72')} />
+      </div>
+    </div>
+  );
+}
