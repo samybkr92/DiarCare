@@ -22,7 +22,7 @@ export const SERVICES = [
   { value: 'electrical', label: 'Électricité', desc: 'Panne, tableau électrique, mise aux normes.' },
   { value: 'hvac', label: 'Climatisation', desc: 'Révision, nettoyage des filtres ou installation.' },
   { value: 'gardening', label: 'Jardin et extérieurs', desc: 'Taille, arrosage, oliviers, entretien de la piscine.' },
-  { value: 'other', label: 'Autre besoin', desc: 'Décrivez-le, nous vous envoyons un devis gratuit.' },
+  { value: 'other', label: 'Autre besoin', desc: 'Décrivez-le, nous vous envoyons un devis.' },
 ] as const;
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -33,7 +33,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 export const categoryLabel = (c: string) => CATEGORY_LABELS[c] ?? c;
 
-/** everything a client can ask for from the "Demander un devis gratuit" button */
+/** everything a client can ask for from the "Faire une demande" button */
 export const REQUEST_OPTIONS = [
   ...SERVICES.filter((s) => s.value !== 'other').map((s) => ({ value: s.value, label: s.label })),
   { value: 'renovation_quote', label: 'Travaux ou rénovation' },

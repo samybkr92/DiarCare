@@ -43,7 +43,7 @@ export function FloatingCTA() {
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink">
           <ArrowRight className="h-5 w-5" />
         </span>
-        Demander un devis gratuit
+        Faire une demande
       </StartLink>
     </div>
   );

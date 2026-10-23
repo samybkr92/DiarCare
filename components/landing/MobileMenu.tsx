@@ -81,7 +81,7 @@ export function MobileMenu({ className }: { className?: string }) {
             signedInClassName="btn-primary btn-lg w-full shadow-glow"
           />
           <StartLink onClick={() => setOpen(false)} className="btn-primary btn-lg w-full shadow-glow" signedInClassName="btn-ghost btn-lg w-full">
-            Demander un devis gratuit
+            Faire une demande
           </StartLink>
         </div>
       </div>

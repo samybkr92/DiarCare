@@ -61,7 +61,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: { s
             ))}
           </ul>
         ) : (
-          <EmptyState icon={Inbox} title="Aucune demande ici" text="Les demandes envoyées par les clients avec « Demander un devis gratuit » arrivent dans cette liste." />
+          <EmptyState icon={Inbox} title="Aucune demande ici" text="Les demandes envoyées par les clients avec « Faire une demande » arrivent dans cette liste." />
         )}
       </Panel>
 
