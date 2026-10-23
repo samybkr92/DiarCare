@@ -10,7 +10,7 @@ export function Process() {
   return (
     <section data-process className="px-3 sm:px-4">
       <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-night px-6 py-16 text-white ring-1 ring-white/[0.06] sm:px-10 sm:py-20">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[640px] glow-accent opacity-60 blur-2xl" />
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[640px] glow-accent opacity-60" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-wide text-[clamp(2rem,4.5vw,3.75rem)] leading-none">COMMENT ÇA MARCHE.</h2>
           <p className="max-w-sm text-sm text-white/60">Quatre étapes, un seul interlocuteur du premier appel à la remise des clés.</p>
