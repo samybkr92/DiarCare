@@ -1,5 +1,6 @@
 // lib/store.ts — Zustand global state
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { User, Property, DashboardStats } from '@/types';
 
 interface AppState {
@@ -55,8 +56,37 @@ interface CurrencyStoreState {
   toggleCurrency: () => void;
 }
 
-export const useCurrencyStore = create<CurrencyStoreState>((set) => ({
-  currency: 'EUR',
-  setCurrency: (currency) => set({ currency }),
-  toggleCurrency: () => set((state) => ({ currency: state.currency === 'EUR' ? 'DZD' : 'EUR' })),
-}));
+export const useCurrencyStore = create<CurrencyStoreState>()(
+  persist(
+    (set) => ({
+      currency: 'EUR',
+      setCurrency: (currency) => set({ currency }),
+      toggleCurrency: () => set((state) => ({ currency: state.currency === 'EUR' ? 'DZD' : 'EUR' })),
+    }),
+    { name: 'diarcare-currency', skipHydration: true }
+  )
+);
+
+/** small per-device preferences for the app shell, kept in localStorage */
+interface ShellState {
+  collapsed: boolean;
+  toggleCollapsed: () => void;
+  requestOpen: boolean;
+  requestPreset: string | null;
+  openRequest: (preset?: string | null) => void;
+  closeRequest: () => void;
+}
+
+export const useShellStore = create<ShellState>()(
+  persist(
+    (set) => ({
+      collapsed: false,
+      toggleCollapsed: () => set((s) => ({ collapsed: !s.collapsed })),
+      requestOpen: false,
+      requestPreset: null,
+      openRequest: (preset = null) => set({ requestOpen: true, requestPreset: preset }),
+      closeRequest: () => set({ requestOpen: false }),
+    }),
+    { name: 'diarcare-shell', partialize: (s) => ({ collapsed: s.collapsed }), skipHydration: true }
+  )
+);

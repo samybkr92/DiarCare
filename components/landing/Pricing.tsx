@@ -1,7 +1,7 @@
 'use client';
 // components/landing/Pricing.tsx — two plans and an à-la-carte list
 import { useState } from 'react';
-import Link from 'next/link';
+import { StartLink } from '@/components/landing/AuthLinks';
 import { ArrowRight, Check } from 'lucide-react';
 import { useCurrencyStore } from '@/lib/store';
 import { formatCurrency } from '@/lib/currency';
@@ -115,10 +115,10 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/auth/register" className={cn('mt-8 w-full', plan.featured ? 'btn-light' : 'btn-primary')}>
+                <StartLink className={cn('mt-8 w-full', plan.featured ? 'btn-light' : 'btn-primary')}>
                   Choisir {plan.name}
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </StartLink>
               </article>
             </div>
           );

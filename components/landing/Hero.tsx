@@ -1,7 +1,8 @@
 // components/landing/Hero.tsx — pinned opening scene. On scroll the sky, hills,
 // DIARCARE wordmark and house move at different speeds (see ScrollExperience)
-import Link from 'next/link';
-import { ArrowRight, CalendarCheck, Camera, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { LogoMark } from '@/components/brand/Logo';
+import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
+import { ArrowRight, CalendarCheck, Camera, MessageCircle, ShieldCheck } from 'lucide-react';
 import { HouseScene } from '@/components/landing/HouseScene';
 
 const NAV = [
@@ -75,7 +76,7 @@ export function Hero() {
           {/* top bar */}
           <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
             <nav className="flex items-center gap-6 text-[13px]">
-              <span className="rounded-full bg-white px-4 py-1.5 font-medium text-ink">Accueil</span>
+              <LogoMark size={36} />
               {NAV.map((item) => (
                 <a key={item.label} href={item.href} className="hidden text-white/80 transition-colors hover:text-white md:inline">
                   {item.label}
@@ -83,10 +84,6 @@ export function Hero() {
               ))}
             </nav>
             <div className="flex items-center gap-2 sm:gap-3">
-              <span className="hidden items-center gap-2 text-[13px] tabular-nums text-white/85 lg:flex">
-                <Phone className="h-3.5 w-3.5" />
-                +33 1 89 70 00 00
-              </span>
               <a
                 href="#contact"
                 aria-label="Nous écrire"
@@ -94,12 +91,10 @@ export function Hero() {
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
-              <Link
-                href="/auth/login"
-                className="rounded-full border border-white/40 px-4 py-1.5 text-[13px] text-white transition-colors hover:bg-white hover:text-ink"
-              >
-                Espace client
-              </Link>
+              <AccountLink
+                guestLabel="Espace client"
+                className="rounded-full border border-white/40 px-5 py-2 text-sm text-white transition-colors hover:bg-white hover:text-ink"
+              />
             </div>
           </div>
 
@@ -147,10 +142,10 @@ export function Hero() {
                 </a>
               ))}
             </div>
-            <Link href="/auth/register" className="btn-primary !py-2.5 shadow-glow">
-              Demander une estimation
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <StartLink className="btn-primary btn-lg shadow-glow-lg">
+              Demander un devis gratuit
+              <ArrowRight className="h-5 w-5" />
+            </StartLink>
           </div>
         </div>
       </div>

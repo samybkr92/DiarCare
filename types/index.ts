@@ -23,7 +23,11 @@ export type ServiceCategory =
   | 'electrical'
   | 'hvac'
   | 'seasonal_prep'
-  | 'security_inspection';
+  | 'security_inspection'
+  | 'renovation_quote'
+  | 'rental_management'
+  | 'sale_support'
+  | 'other';
 
 export type BookingStatus = 'pending' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled';
 export type LegalCaseType = 'title_deed' | 'inheritance' | 'tax' | 'power_of_attorney' | 'notary';

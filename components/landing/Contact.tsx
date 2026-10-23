@@ -1,6 +1,6 @@
 // components/landing/Contact.tsx — closing call to action
-import Link from 'next/link';
-import { ArrowRight, Mail, Phone } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
+import { StartLink } from '@/components/landing/AuthLinks';
 import { HouseScene } from '@/components/landing/HouseScene';
 
 export function Contact() {
@@ -21,18 +21,13 @@ export function Contact() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link href="/auth/register" className="btn-primary">
-                Demander une estimation
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <div className="space-y-1 text-sm text-white/75">
-                <p className="flex items-center gap-2 select-all">
-                  <Phone className="h-3.5 w-3.5" /> +33 1 89 70 00 00
-                </p>
-                <p className="flex items-center gap-2 select-all">
-                  <Mail className="h-3.5 w-3.5" /> contact@diarcare.dz
-                </p>
-              </div>
+              <StartLink className="btn-primary btn-lg shadow-glow">
+                Demander un devis gratuit
+                <ArrowRight className="h-5 w-5" />
+              </StartLink>
+              <p className="flex items-center gap-2 text-sm text-white/75">
+                <Clock className="h-4 w-4 text-accent-300" /> Réponse sous 2 heures, sans engagement.
+              </p>
             </div>
           </div>
           <div className="grain relative min-h-[320px] overflow-hidden lg:min-h-[560px]">

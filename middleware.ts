@@ -32,7 +32,20 @@ export async function middleware(request: NextRequest) {
   );
 
   // Refresh session
-  await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // already signed in: skip the sign-in and sign-up forms and go straight to the right space
+  const { pathname } = request.nextUrl;
+  if (user && (pathname === '/auth/login' || pathname === '/auth/register')) {
+    const { data } = await supabase.from('users').select('role').eq('id', user.id).single();
+    const target = request.nextUrl.clone();
+    target.pathname = data?.role === 'admin' ? '/admin' : '/dashboard';
+    target.search = '';
+    const redirect = NextResponse.redirect(target);
+    response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+    return redirect;
+  }
+
   return response;
 }
 
