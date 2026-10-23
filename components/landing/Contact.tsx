@@ -1,5 +1,5 @@
 // components/landing/Contact.tsx — closing call to action
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { StartLink } from '@/components/landing/AuthLinks';
 import { LiveScene } from '@/components/landing/LiveScene';
 
@@ -17,17 +17,14 @@ export function Contact() {
                 LES CLÉS.
               </h2>
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/70">
-                Décrivez votre besoin en quelques minutes depuis votre espace. Le devis est gratuit et sans engagement.
+                Décrivez votre besoin en quelques minutes depuis votre espace. Vous recevez un devis clair avant toute intervention.
               </p>
             </div>
             <div className="flex w-full flex-col items-center gap-4 lg:items-start">
               <StartLink className="btn-primary btn-lg w-full max-w-sm shadow-glow sm:w-auto">
-                Demander un devis gratuit
+                Faire une demande
                 <ArrowRight className="h-5 w-5" />
               </StartLink>
-              <p className="flex items-center gap-2 text-sm text-white/70">
-                <CheckCircle2 className="h-4 w-4 text-accent-300" /> Gratuit, sans engagement.
-              </p>
             </div>
           </div>
           <div className="grain relative min-h-[300px] overflow-hidden sm:min-h-[420px] lg:min-h-[560px]">

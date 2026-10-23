@@ -18,7 +18,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
             <p className="font-wide max-w-md text-3xl leading-tight text-paper">Votre maison en Algérie, entre de bonnes mains.</p>
             <ul className="mt-8 flex flex-col gap-3 text-[15px] text-white/80">
               {[
-                { icon: Clock, text: 'Un devis gratuit et clair' },
+                { icon: Clock, text: 'Un devis clair avant chaque intervention' },
                 { icon: Camera, text: 'Des photos à chaque passage' },
                 { icon: ShieldCheck, text: 'Vous payez quand c’est fait' },
               ].map(({ icon: Icon, text }) => (

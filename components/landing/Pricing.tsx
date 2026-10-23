@@ -7,7 +7,7 @@ const PLANS = [
   {
     name: 'À la demande',
     desc: 'Une visite, un ménage, une réparation : vous demandez, nous vous envoyons un devis.',
-    features: ['Devis gratuit et sans engagement', 'Vous ne payez que ce que vous acceptez', 'Photos après chaque intervention'],
+    features: ['Un devis clair avant toute intervention', 'Vous ne payez que ce que vous acceptez', 'Photos après chaque intervention'],
     featured: false,
   },
   {
@@ -32,7 +32,7 @@ export function Pricing() {
           <p className="eyebrow text-accent-300">Formules</p>
           <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">SANS ENGAGEMENT.</h2>
         </div>
-        <p className="max-w-sm text-sm text-white/55">Chaque maison est différente : le prix est fixé avec vous, après un devis gratuit.</p>
+        <p className="max-w-sm text-sm text-white/55">Chaque maison est différente : le prix est fixé avec vous, sur devis.</p>
       </div>
 
       <div className="mx-auto mt-10 grid max-w-xl gap-3 lg:max-w-none lg:grid-cols-3">
@@ -55,7 +55,7 @@ export function Pricing() {
                 ))}
               </ul>
               <StartLink className={cn('btn-lg mt-8 w-full', plan.featured ? 'btn-dark' : 'btn-primary')}>
-                Demander un devis gratuit
+                Faire une demande
                 <ArrowRight className="h-5 w-5" />
               </StartLink>
             </article>

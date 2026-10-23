@@ -144,6 +144,15 @@
     .sky-sun {
       transform: translate(var(--sun-x), calc(var(--sun-y) + var(--sun-drop, 0px))) scale(0.8);
     }
+    /* the moon sits far right in the wide drawing; on narrower screens bring it into view, under the text */
+    .sky-moon {
+      transform: translate(-320px, 160px);
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .sky-moon {
+      transform: translate(-320px, 230px);
+    }
   }
 
   .glow-accent {

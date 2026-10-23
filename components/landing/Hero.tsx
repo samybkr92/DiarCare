@@ -110,7 +110,7 @@ export function Hero({ heure }: { heure?: string }) {
               className="hidden h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent-200 lg:inline-flex"
               signedInClassName={`hidden h-12 items-center gap-3 rounded-full pl-5 pr-1.5 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-ink lg:inline-flex ${glass}`}
             >
-              Devis gratuit
+              Faire une demande
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
@@ -150,7 +150,7 @@ export function Hero({ heure }: { heure?: string }) {
             ))}
           </div>
           <StartLink className="btn-primary btn-lg w-full max-w-sm shadow-glow-lg sm:w-auto">
-            Demander un devis gratuit
+            Faire une demande
             <ArrowRight className="h-5 w-5" />
           </StartLink>
         </div>

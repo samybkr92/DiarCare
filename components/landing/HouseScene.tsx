@@ -228,7 +228,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       {live ? (
         <>
           {/* moon, high on the right at night */}
-          <g style={{ opacity: 'var(--moon-o)' }}>
+          <g className="sky-moon" style={{ opacity: 'var(--moon-o)' }}>
             <circle cx="1270" cy="170" r="150" fill={url('moonglow')} />
             <circle cx="1270" cy="170" r="46" fill="#f4f1e6" mask={url('crescent')} />
           </g>

@@ -100,9 +100,9 @@ export default function RegisterPage() {
 
         <button type="submit" disabled={loading} className="btn-primary btn-lg w-full disabled:opacity-60">
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          Créer mon espace gratuitement
+          Créer mon espace
         </button>
-        <p className="text-center text-xs text-white/40">Gratuit, sans engagement. Vous ne payez que les services demandés.</p>
+        <p className="text-center text-xs text-white/40">Vous ne payez que les services que vous acceptez.</p>
       </form>
     </AuthFrame>
   );
