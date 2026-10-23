@@ -14,8 +14,9 @@ const LINKS = [
 export function StickyNav() {
   const [shown, setShown] = useState(false);
 
+  // reads only scrollY, which forces no layout; the pinned hero rules out an IntersectionObserver
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.7);
+    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.9);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -24,11 +25,11 @@ export function StickyNav() {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-all duration-300 sm:px-4',
+        'fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[opacity,transform] duration-300 sm:px-4',
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       )}
     >
-      <nav className="mx-auto flex max-w-[1600px] items-center justify-between rounded-full bg-zinc-950/75 py-2 pl-6 pr-2 ring-1 ring-white/10 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-[1600px] items-center justify-between rounded-full bg-zinc-950/95 py-2 pl-6 pr-2 ring-1 ring-white/10">
         <a href="#" className="font-wide text-lg text-paper">
           DIARCARE
         </a>

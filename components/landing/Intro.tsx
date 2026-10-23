@@ -11,7 +11,7 @@ const FIGURES = [
 export function Intro() {
   return (
     <section data-intro className="relative mx-auto max-w-[1600px] px-4 pb-10 pt-20 sm:px-8 sm:pt-28">
-      <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[620px] glow-accent opacity-40 blur-2xl" />
+      <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[620px] glow-accent opacity-40" />
       <p className="relative font-wide max-w-5xl text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.08]">
         {SENTENCE.split(' ').map((word, i) => (
           <span key={i} data-word className="inline-block">

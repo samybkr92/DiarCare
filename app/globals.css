@@ -105,6 +105,19 @@
            px-6 py-3 rounded-full hover:opacity-90 transition-opacity active:scale-[0.98];
   }
 
+  /* film grain painted once as an image, instead of a live SVG filter */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   .glow-accent {
     background: radial-gradient(ellipse at center, rgba(139, 124, 246, 0.35) 0%, transparent 70%);
   }
