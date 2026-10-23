@@ -93,30 +93,19 @@ Accédez ensuite à [http://localhost:3000](http://localhost:3000).
 ## Identité visuelle
 
 La landing page et l'application partagent un seul système, défini dans
-`app/globals.css` et `tailwind.config.ts` :
+`app/globals.css` et `tailwind.config.ts`.
 
 | Rôle | Valeur |
 | --- | --- |
-| Fond | `#050505` (noir) |
-| Texte | `#f4efea` (`bone`) |
-| Crimson | `#9E0B0F` / `#DC2626` |
-| Bronze | `#D4AF37` |
-| Titres | Instrument Serif (`font-display`), romain et italique |
-| Texte / UI | Manrope (`font-sans`) |
+| Police | Archivo (variable), une seule famille |
+| Titres | `.font-wide` : Archivo étiré à 125 %, graisse 600 |
+| Fond de la landing | `paper` `#f3f1ec`, texte `ink` `#151a24` |
+| Nuit (cartes, app) | `night` `#1b2160` et la gamme `zinc` bleu nuit |
+| Accent | `accent` orange coucher de soleil `#ef7f3a` |
 
-Classes partagées : `.btn-primary` (bouton crimson à halo), `.btn-glass` (bouton
-verre à bord rouge lumineux), `.glass-card`, `.media-frame`, `.arch` (masque en
-arche), `.section-label`, `.heading-lg`.
+### Illustrations
 
-### Images
-
-Toutes les images de la landing sont déclarées dans `lib/media.ts` et servies
-depuis `public/media/` en WebP :
-
-- `house-*` : les trois photographies de référence fournies par le client ;
-- `hero-*` et `chapter-*`, ainsi que `house-stairs` : générées avec Higgsfield
-  (Nano Banana Pro, 2K) en utilisant ces photographies comme références.
-
-Pour ajouter une vidéo Higgsfield au hero, déposer le fichier dans
-`public/media/hero.mp4` et renseigner `HERO_VIDEO` dans `lib/media.ts` ;
-l'image du hero reste utilisée comme poster.
+Les maisons sont dessinées en SVG dans `components/landing/HouseScene.tsx` :
+une villa moderne au crépuscule, en trois palettes (`dusk`, `sunset`, `night`)
+et trois décors (`city`, `mountain`, `coast`). Le mot DIARCARE du hero est tracé
+entre le ciel et la maison, pour que le bâtiment passe devant les lettres.

@@ -1,11 +1,10 @@
 // app/layout.tsx — Root layout
 import type { Metadata } from 'next';
-import { Manrope, JetBrains_Mono, Instrument_Serif } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const sans = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'DiarCare — Gestion de Patrimoine Algérien',
@@ -23,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr"
-      className={`${sans.variable} ${mono.variable} ${display.variable}`}
+      className={`${archivo.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-zinc-950 text-zinc-50 font-sans">
