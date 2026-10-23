@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { homeForUser } from '@/lib/auth';
 import { Button } from '@/components/ui/Button';
 import { Input, Select } from '@/components/ui/Input';
 
@@ -27,6 +28,7 @@ export default function RegisterPage() {
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [sentTo, setSentTo] = useState('');
 
   function set(field: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -41,7 +43,7 @@ export default function RegisterPage() {
     setLoading(true);
     setError('');
 
-    const { error: authError } = await supabase.auth.signUp({
+    const { data, error: authError } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
       options: {
@@ -49,7 +51,7 @@ export default function RegisterPage() {
           full_name: form.fullName,
           phone: form.phone,
         },
-        emailRedirectTo: `${window.location.origin}/dashboard`,
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
 
@@ -59,7 +61,32 @@ export default function RegisterPage() {
       return;
     }
 
-    router.push('/dashboard');
+    // Email confirmation is on: no session until the link in the email is opened
+    if (!data.session || !data.user) {
+      setSentTo(form.email);
+      setLoading(false);
+      return;
+    }
+
+    router.push(await homeForUser(supabase, data.user.id));
+    router.refresh();
+  }
+
+  if (sentTo) {
+    return (
+      <div className="min-h-screen bg-zinc-950 flex items-center justify-center p-8">
+        <div className="w-full max-w-md text-center">
+          <h1 className="font-wide text-3xl text-bone">VÉRIFIEZ VOS EMAILS</h1>
+          <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+            Nous avons envoyé un lien de confirmation à <span className="text-zinc-100">{sentTo}</span>.
+            Ouvrez-le pour activer votre espace client.
+          </p>
+          <Link href="/auth/login" className="btn-primary mt-8">
+            Aller à la connexion
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (

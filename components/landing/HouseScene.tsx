@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 
 type Palette = 'dusk' | 'sunset' | 'night';
 type Setting = 'city' | 'mountain' | 'coast';
+export type SceneLayer = 'sky' | 'hills' | 'wordmark' | 'house';
 
 const PALETTES: Record<Palette, { sky: string[]; stops: number[]; hills: [string, string]; lawn: [string, string]; tower: string; glow: string }> = {
   dusk: {
@@ -81,9 +82,12 @@ interface HouseSceneProps {
   uid: string;
   className?: string;
   title?: string;
+  /** draw only these layers (transparent elsewhere), so they can move independently */
+  layers?: SceneLayer[];
 }
 
-export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewBox = '0 0 1600 1000', uid, className, title }: HouseSceneProps) {
+export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewBox = '0 0 1600 1000', uid, className, title, layers }: HouseSceneProps) {
+  const show = (layer: SceneLayer) => !layers || layers.includes(layer);
   const p = PALETTES[palette];
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
@@ -93,8 +97,8 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       viewBox={viewBox}
       preserveAspectRatio="xMidYMid slice"
       className={cn('block h-full w-full', className)}
-      role="img"
-      aria-label={title ?? 'Illustration d’une villa moderne au crépuscule'}
+      role={layers && !layers.includes('house') ? 'presentation' : 'img'}
+      aria-label={layers && !layers.includes('house') ? undefined : title ?? 'Illustration d’une villa moderne au crépuscule'}
     >
       <defs>
         <linearGradient id={id('sky')} x1="0" y1="0" x2="0" y2="1">
@@ -133,6 +137,8 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       </defs>
 
       {/* ---------- backdrop ---------- */}
+      {show('sky') && (
+        <g>
       <rect width="1600" height="1000" fill={url('sky')} />
       <g>
         {STARS.map((s, i) => (
@@ -140,9 +146,14 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         ))}
       </g>
       <circle cx="1240" cy="640" r="330" fill={url('sun')} />
+        </g>
+      )}
+
+      {show('hills') && (
+        <g>
       {setting === 'mountain' ? (
         <>
-          <path d="M0 560 L170 410 L290 490 L450 300 L610 450 L760 360 L900 480 L1060 330 L1230 470 L1390 380 L1600 460 L1600 740 L0 740 Z" fill={p.hills[0]} />
+          <path d="M0 560 L170 410 L290 490 L450 300 L610 450 L760 360 L900 480 L1060 330 L1230 470 L1390 380 L1600 460 L1600 1000 L0 1000 Z" fill={p.hills[0]} />
           <g fill="#f3e9f2" opacity="0.55">
             <path d="M450 300 L410 348 L432 342 L452 356 L470 336 L490 344 Z" />
             <path d="M1060 330 L1022 374 L1044 368 L1062 382 L1080 364 L1098 372 Z" />
@@ -151,13 +162,13 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         </>
       ) : (
         <path
-          d="M0 600 C200 520 380 560 520 500 C680 430 820 520 980 470 C1150 410 1300 500 1600 430 L1600 740 L0 740 Z"
+          d="M0 600 C200 520 380 560 520 500 C680 430 820 520 980 470 C1150 410 1300 500 1600 430 L1600 1000 L0 1000 Z"
           fill={p.hills[0]}
         />
       )}
       {setting === 'coast' ? (
         <>
-          <rect x="0" y="610" width="1600" height="140" fill={p.hills[1]} />
+          <rect x="0" y="610" width="1600" height="390" fill={p.hills[1]} />
           <rect x="0" y="610" width="1600" height="3" fill={p.glow} opacity="0.35" />
           <circle cx="430" cy="290" r="36" fill="#f6efe3" opacity="0.9" />
           <g fill="#f6efe3" opacity="0.5">
@@ -168,7 +179,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         </>
       ) : (
         <path
-          d="M0 650 C220 600 420 640 640 595 C860 555 1040 630 1260 585 C1400 556 1500 595 1600 575 L1600 760 L0 760 Z"
+          d="M0 650 C220 600 420 640 640 595 C860 555 1040 630 1260 585 C1400 556 1500 595 1600 575 L1600 1000 L0 1000 Z"
           fill={p.hills[1]}
         />
       )}
@@ -178,9 +189,11 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <circle key={i} cx={v.x} cy={v.y} r={v.r} opacity={v.o} />
         ))}
       </g>
+        </g>
+      )}
 
       {/* ---------- wordmark, behind the house ---------- */}
-      {wordmark && (
+      {wordmark && show('wordmark') && (
         <text
           x="800"
           y="446"
@@ -194,6 +207,8 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         </text>
       )}
 
+      {show('house') && (
+        <g>
       {/* ---------- foreground ---------- */}
       {/* hedge line and lawn */}
       <g fill="#1a4134">
@@ -315,6 +330,8 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
 
       {/* painterly grain over everything */}
       <rect width="1600" height="1000" filter={url('grain')} opacity="0.13" style={{ mixBlendMode: 'overlay' }} />
+        </g>
+      )}
     </svg>
   );
 }

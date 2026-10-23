@@ -70,6 +70,8 @@ const config: Config = {
         'pulse-gold': 'pulseGold 2s ease-in-out infinite',
         'pulse-crimson': 'pulseCrimson 3s ease-in-out infinite',
         'ember': 'ember 9s ease-in-out infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
         orbit: {
@@ -91,6 +93,14 @@ const config: Config = {
         pulseCrimson: {
           '0%, 100%': { opacity: '0.45' },
           '50%': { opacity: '0.85' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -12px, 0)' },
+        },
+        marquee: {
+          '0%': { transform: 'translate3d(0, 0, 0)' },
+          '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
         ember: {
           '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)', opacity: '0.5' },
