@@ -44,11 +44,11 @@ export default async function RequestsPage({ searchParams }: { searchParams: { s
             aria-current={tab === t.key ? 'page' : undefined}
             className={cn(
               'inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium ring-1 transition-colors',
-              tab === t.key ? 'bg-accent-600 text-white ring-accent-500' : 'bg-zinc-900 text-white/65 ring-white/[0.08] hover:text-white'
+              tab === t.key ? 'bg-paper text-ink ring-paper' : 'bg-zinc-900 text-white/65 ring-white/[0.08] hover:text-white'
             )}
           >
             {t.label}
-            <span className={cn('rounded-full px-2 py-0.5 text-xs', tab === t.key ? 'bg-white/20' : 'bg-white/[0.07]')}>{count(t.key)}</span>
+            <span className={cn('rounded-full px-2 py-0.5 text-xs', tab === t.key ? 'bg-ink/10' : 'bg-white/[0.07]')}>{count(t.key)}</span>
           </Link>
         ))}
       </nav>

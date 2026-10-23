@@ -34,7 +34,7 @@ export default async function ClientsPage() {
   const card = (p: Person) => (
     <li key={p.id} className="flex flex-col gap-4 rounded-3xl bg-zinc-900 p-5 ring-1 ring-white/[0.06]">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-600 text-sm font-semibold text-white">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-paper ring-1 ring-white/10">
           {p.full_name.slice(0, 2).toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
@@ -99,7 +99,7 @@ export default async function ClientsPage() {
         <ul className="flex flex-col divide-y divide-white/[0.06]">
           {team.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-600 text-xs font-semibold text-white">{p.full_name.slice(0, 2).toUpperCase()}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-800 text-xs font-semibold text-paper ring-1 ring-white/10">{p.full_name.slice(0, 2).toUpperCase()}</span>
               <span className="text-[15px] text-paper">{p.full_name}</span>
               <a href={`mailto:${p.email}`} className="text-sm text-white/55 hover:text-white">
                 {p.email}

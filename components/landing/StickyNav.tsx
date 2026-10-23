@@ -46,9 +46,9 @@ export function StickyNav() {
           <AccountLink className="hidden h-11 items-center gap-2 rounded-full px-4 text-[14px] text-white/75 transition-colors hover:bg-white/10 hover:text-white md:inline-flex">
             <UserRound className="h-4 w-4" />
           </AccountLink>
-          <StartLink className="inline-flex h-11 items-center gap-2.5 rounded-full bg-accent-600 pl-5 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-accent-500">
+          <StartLink className="inline-flex h-11 items-center gap-2.5 rounded-full bg-paper pl-5 pr-1.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white">
             Devis gratuit
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </StartLink>

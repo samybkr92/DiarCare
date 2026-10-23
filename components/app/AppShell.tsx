@@ -100,7 +100,7 @@ export function AppShell({
             aria-current={area === a ? 'page' : undefined}
             className={cn(
               'rounded-full px-3 py-1.5 text-center text-[13px] font-medium transition-colors',
-              area === a ? 'bg-accent-600 text-white' : 'text-white/60 hover:text-white'
+              area === a ? 'bg-paper text-ink' : 'text-white/60 hover:text-white'
             )}
           >
             {a === 'admin' ? 'Admin' : 'Client'}
@@ -205,7 +205,7 @@ export function AppShell({
           </button>
 
           <div className={cn('mt-2 flex items-center gap-3 rounded-2xl bg-white/[0.04] p-2.5', collapsed && 'justify-center p-2')}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-600 text-sm font-semibold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-paper ring-1 ring-white/10">
               {initials(user.name)}
             </span>
             {!collapsed && (
@@ -244,7 +244,7 @@ export function AppShell({
           <Link
             href={settingsHref}
             aria-label="Paramètres"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-600 text-sm font-semibold text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-paper ring-1 ring-white/10"
           >
             {initials(user.name)}
           </Link>

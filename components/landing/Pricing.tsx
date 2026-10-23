@@ -41,20 +41,20 @@ export function Pricing() {
             <article
               className={cn(
                 'flex h-full flex-col items-center rounded-[28px] p-7 text-center sm:p-8 lg:items-start lg:text-left',
-                plan.featured ? 'bg-accent-700 text-white' : 'bg-zinc-900 ring-1 ring-white/[0.06]'
+                plan.featured ? 'bg-paper text-ink' : 'bg-zinc-900 ring-1 ring-white/[0.06]'
               )}
             >
               <h3 className="font-wide text-2xl">{plan.name}</h3>
-              <p className={cn('mt-3 text-sm leading-relaxed', plan.featured ? 'text-white/80' : 'text-white/55')}>{plan.desc}</p>
+              <p className={cn('mt-3 text-sm leading-relaxed', plan.featured ? 'text-ink/70' : 'text-white/55')}>{plan.desc}</p>
               <ul className="mt-7 flex-1 space-y-3 text-left">
                 {plan.features.map((f) => (
                   <li key={f} className="flex gap-3 text-sm">
-                    <Check className={cn('mt-0.5 h-4 w-4 shrink-0', plan.featured ? 'text-white' : 'text-accent-300')} />
+                    <Check className={cn('mt-0.5 h-4 w-4 shrink-0', plan.featured ? 'text-ink' : 'text-accent-300')} />
                     {f}
                   </li>
                 ))}
               </ul>
-              <StartLink className={cn('btn-lg mt-8 w-full', plan.featured ? 'btn-light' : 'btn-primary')}>
+              <StartLink className={cn('btn-lg mt-8 w-full', plan.featured ? 'btn-dark' : 'btn-primary')}>
                 Demander un devis gratuit
                 <ArrowRight className="h-5 w-5" />
               </StartLink>

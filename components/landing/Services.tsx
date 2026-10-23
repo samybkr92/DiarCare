@@ -32,7 +32,7 @@ export function Services() {
       <div className="mt-8 sm:mt-10">
         <div data-hscroll-track className="flex w-max gap-3 px-5 sm:gap-4 sm:px-8">
           {SERVICES.map((s, i) => (
-            <StartLink key={s.title} className={`group relative overflow-hidden bg-zinc-900 ring-1 ring-white/[0.06] transition-colors hover:bg-accent-700 ${card}`}>
+            <StartLink key={s.title} className={`group relative overflow-hidden bg-zinc-900 ring-1 ring-white/[0.06] transition-colors hover:bg-zinc-800 ${card}`}>
               <span className="absolute right-6 top-5 font-wide text-6xl text-white/[0.05] tabular-nums transition-colors group-hover:text-white/10">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -49,7 +49,7 @@ export function Services() {
               </div>
             </StartLink>
           ))}
-          <StartLink className={`justify-between bg-accent-600 transition-colors hover:bg-accent-500 ${card}`}>
+          <StartLink className={`justify-between bg-paper text-ink transition-colors hover:bg-white ${card}`}>
             <p className="font-wide text-[1.7rem] leading-tight sm:text-3xl">UN BESOIN QUI N’EST PAS DANS LA LISTE&nbsp;?</p>
             <span className="inline-flex items-center gap-2 text-[15px] font-medium">
               Décrivez-le, nous vous envoyons un devis gratuit
@@ -61,7 +61,7 @@ export function Services() {
 
       <div className="mx-auto mt-8 w-full max-w-[1600px] px-5 sm:px-8">
         <div className="h-px w-full bg-white/10">
-          <div data-hscroll-progress className="h-px w-full origin-left scale-x-0 bg-accent-400" />
+          <div data-hscroll-progress className="h-px w-full origin-left scale-x-0 bg-paper" />
         </div>
       </div>
     </section>
