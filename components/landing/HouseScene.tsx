@@ -236,11 +236,11 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <g className="sky-sun" style={{ opacity: 'var(--sun-o)' }}>
             <circle r="340" fill={url('sunlive')} />
             {/* rays, only when the sun is high */}
-            <g style={{ opacity: 'var(--sun-rays)' }} fill="#fff6d6">
+            <g style={{ opacity: 'var(--sun-rays)' }} fill="#ffd43b">
               {Array.from({ length: 12 }, (_, i) => (
-                <path key={i} d="M-7 -78 L0 -128 L7 -78 Z" opacity="0.55" transform={`rotate(${i * 30})`} />
+                <path key={i} d="M-7 -78 L0 -128 L7 -78 Z" opacity="0.8" transform={`rotate(${i * 30})`} />
               ))}
-              <circle r="66" fill="#fff6d6" opacity="0.35" />
+              <circle r="66" fill="#ffe066" opacity="0.4" />
             </g>
             <circle r="46" style={{ fill: 'var(--sun-core)' }} />
           </g>
