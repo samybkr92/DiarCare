@@ -21,7 +21,7 @@ export function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-4 sm:pt-4">
       <h1 className="sr-only">DiarCare, la gestion de votre maison en Algérie depuis la France</h1>
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-night text-white">
+      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-night text-white ring-1 ring-white/[0.06]">
         <div className="relative aspect-[3/4] sm:aspect-[16/11] lg:aspect-[16/10]">
           {/* phones get a tighter crop; wider screens draw the wordmark inside the scene */}
           <HouseScene uid="hero-sm" viewBox="460 120 680 907" className="absolute inset-0 sm:hidden" />

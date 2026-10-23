@@ -7,7 +7,7 @@ export function CurrencySwitch({ className }: { className?: string }) {
   const { currency, setCurrency } = useCurrencyStore();
 
   return (
-    <div role="group" aria-label="Devise" className={cn('inline-flex rounded-full bg-white p-1 shadow-sm', className)}>
+    <div role="group" aria-label="Devise" className={cn('inline-flex rounded-full bg-zinc-900 p-1 ring-1 ring-white/10', className)}>
       {(['EUR', 'DZD'] as const).map((c) => (
         <button
           key={c}
@@ -16,7 +16,7 @@ export function CurrencySwitch({ className }: { className?: string }) {
           aria-pressed={currency === c}
           className={cn(
             'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-            currency === c ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
+            currency === c ? 'bg-paper text-ink' : 'text-white/60 hover:text-white'
           )}
         >
           {c === 'EUR' ? '€ EUR' : 'DA DZD'}

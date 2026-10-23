@@ -19,19 +19,19 @@ const config: Config = {
           light: '#FFD700',
           dark: '#a88920',
         },
-        /* sunset orange, from the window light in the illustrations */
+        /* soft violet, from the dusk sky in the illustrations */
         accent: {
-          50:  '#fff6ee',
-          100: '#ffe9d6',
-          200: '#ffcfa8',
-          300: '#ffad6f',
-          400: '#f8924d',
-          500: '#ef7f3a',
-          600: '#d96a2a',
-          700: '#b55422',
-          800: '#8f4320',
-          900: '#73381d',
-          950: '#3e1a0c',
+          50:  '#f5f3ff',
+          100: '#ede9fe',
+          200: '#ddd6fe',
+          300: '#c4b8fd',
+          400: '#a99bfa',
+          500: '#8b7cf6',
+          600: '#7462e8',
+          700: '#5f4dcf',
+          800: '#4c3ea6',
+          900: '#3d3384',
+          950: '#241d52',
         },
         /* night-sky neutrals for the app interior */
         zinc: {
@@ -59,8 +59,8 @@ const config: Config = {
         DEFAULT: 'rgba(255,255,255,0.08)',
       },
       boxShadow: {
-        glow: '0 0 25px rgba(239,127,58,0.30)',
-        'glow-lg': '0 0 60px rgba(239,127,58,0.35)',
+        glow: '0 0 25px rgba(139,124,246,0.35)',
+        'glow-lg': '0 0 60px rgba(139,124,246,0.40)',
         'glow-gold': '0 0 30px rgba(212,175,55,0.25)',
       },
       animation: {

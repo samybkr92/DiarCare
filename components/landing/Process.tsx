@@ -11,7 +11,7 @@ const STEPS = [
 export function Process() {
   return (
     <section className="px-3 sm:px-4">
-      <div className="mx-auto max-w-[1600px] rounded-[28px] bg-night px-6 py-14 text-white sm:px-10 sm:py-16">
+      <div className="mx-auto max-w-[1600px] rounded-[28px] bg-night px-6 py-14 text-white ring-1 ring-white/[0.06] sm:px-10 sm:py-16">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="font-wide text-[clamp(2rem,4.5vw,3.75rem)] leading-none">COMMENT ÇA MARCHE.</h2>
@@ -21,7 +21,7 @@ export function Process() {
         <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li key={step.title} className="rounded-3xl bg-white/[0.06] p-6">
-              <span className="font-wide text-5xl text-accent-400 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-wide text-5xl text-accent-300 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="font-wide mt-6 text-xl">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/60">{step.desc}</p>
             </li>
