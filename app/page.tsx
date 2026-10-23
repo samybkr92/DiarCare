@@ -1,35 +1,28 @@
 // app/page.tsx — DiarCare landing page
-import { Navbar } from '@/components/landing/Navbar';
+import { StickyNav } from '@/components/landing/StickyNav';
 import { Hero } from '@/components/landing/Hero';
-import { Statement } from '@/components/landing/Statement';
-import { Chapters } from '@/components/landing/Chapters';
-import { StairDivider } from '@/components/landing/StairDivider';
-import { Houses } from '@/components/landing/Houses';
+import { Intro } from '@/components/landing/Intro';
 import { Services } from '@/components/landing/Services';
-import { Regions } from '@/components/landing/Regions';
+import { Wilayas } from '@/components/landing/Wilayas';
+import { Process } from '@/components/landing/Process';
 import { Pricing } from '@/components/landing/Pricing';
-import { Closing } from '@/components/landing/Closing';
+import { Contact } from '@/components/landing/Contact';
 import { Footer } from '@/components/landing/Footer';
-import { FloatingCTA } from '@/components/landing/FloatingCTA';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-zinc-950 text-zinc-100">
-      <Navbar />
+    <div className="min-h-screen bg-paper text-ink">
+      <StickyNav />
       <main>
         <Hero />
-        <Statement />
-        <Chapters />
-        <Houses />
-        <StairDivider />
+        <Intro />
         <Services />
-        <Regions />
-        <StairDivider />
+        <Wilayas />
+        <Process />
         <Pricing />
-        <Closing />
+        <Contact />
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 }

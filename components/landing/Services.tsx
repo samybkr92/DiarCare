@@ -1,59 +1,69 @@
 'use client';
-// components/landing/Services.tsx — the service menu as a clean priced list
+// components/landing/Services.tsx — every service, priced, four to a row
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Hammer, KeyRound, FileText, Sun, Sparkles, Wrench, Trees, Video } from 'lucide-react';
 import { useCurrencyStore } from '@/lib/store';
 import { formatCurrency } from '@/lib/currency';
 import { Reveal } from '@/components/motion/Reveal';
 import { CurrencySwitch } from '@/components/landing/CurrencySwitch';
 
 const SERVICES = [
-  { title: 'Rénovation & maîtrise d’œuvre', desc: 'Suivi de chantier par ingénieur agréé, paiements sous séquestre.', fromEur: 450 },
-  { title: 'DiarGuard™ clés & rondes', desc: 'Clés sous scellé, inspections régulières, intervention sous 24 h.', fromEur: 89 },
-  { title: 'Livret foncier & notaires', desc: 'Actes, cadastre, successions, représentation par procuration.', fromEur: 290 },
-  { title: 'Préparation de l’arrivée', desc: 'Clim révisée, eau et gaz rétablis, ménage fait, frigo rempli.', fromEur: 140 },
-  { title: 'Ménage grand confort', desc: 'Après travaux ou saisonnier, contrôlé par un superviseur.', fromEur: 75 },
-  { title: 'Plomberie, électricité, climatisation', desc: 'Dépannage d’urgence et mises aux normes.', fromEur: 65 },
-  { title: 'Jardins, façades & piscine', desc: 'Taille des oliviers, traitement anti-humidité, entretien du bassin.', fromEur: 95 },
-  { title: 'Consultation vidéo', desc: 'Un échange avec votre chef de projet ou un juriste.', fromEur: 0 },
+  { icon: Hammer, title: 'Rénovation', desc: 'Chantier suivi par un ingénieur agréé, paiements sous séquestre.', fromEur: 450 },
+  { icon: KeyRound, title: 'Clés & rondes', desc: 'Clés sous scellé, inspections régulières, intervention sous 24 h.', fromEur: 89 },
+  { icon: FileText, title: 'Livret foncier', desc: 'Actes, cadastre, successions, représentation par procuration.', fromEur: 290 },
+  { icon: Sun, title: 'Arrivée estivale', desc: 'Clim révisée, eau et gaz rétablis, ménage fait, frigo rempli.', fromEur: 140 },
+  { icon: Sparkles, title: 'Ménage', desc: 'Après travaux ou saisonnier, contrôlé par un superviseur.', fromEur: 75 },
+  { icon: Wrench, title: 'Dépannage', desc: 'Plomberie, électricité, climatisation, mises aux normes.', fromEur: 65 },
+  { icon: Trees, title: 'Extérieurs', desc: 'Jardin, oliviers, façade anti-humidité, entretien de piscine.', fromEur: 95 },
+  { icon: Video, title: 'Visio conseil', desc: 'Un échange avec votre chef de projet ou un juriste.', fromEur: 0 },
 ];
 
 export function Services() {
   const { currency } = useCurrencyStore();
 
   return (
-    <section id="services" className="mx-auto max-w-6xl px-6 py-28 sm:py-36">
-      <div className="grid gap-14 lg:grid-cols-12">
-        <Reveal className="lg:col-span-4">
-          <div className="lg:sticky lg:top-32">
-            <p className="section-label">Services</p>
-            <h2 className="heading-lg mt-5 text-bone">Tout ce dont votre bien a besoin.</h2>
-            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-zinc-400">
-              Une intervention ponctuelle ou un suivi à l’année. Devis ferme sous deux heures ouvrées.
-            </p>
-            <CurrencySwitch className="mt-8" />
+    <section id="services" className="mx-auto max-w-[1600px] px-4 py-12 sm:px-8 sm:py-14">
+      <Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow text-accent-600">Services</p>
+            <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">TOUT, SUR PLACE.</h2>
           </div>
-        </Reveal>
+          <div className="flex items-center gap-4">
+            <p className="hidden max-w-xs text-sm text-ink/60 md:block">
+              Intervention ponctuelle ou suivi à l’année. Devis ferme sous deux heures ouvrées.
+            </p>
+            <CurrencySwitch />
+          </div>
+        </div>
+      </Reveal>
 
-        <ul className="border-t border-white/10 lg:col-span-8">
-          {SERVICES.map((service) => (
-            <li key={service.title} className="border-b border-white/10">
+      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <Reveal key={s.title} delay={(i % 4) * 60}>
               <Link
                 href="/auth/register"
-                className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-2 py-7 transition-colors"
+                className="group flex h-full flex-col rounded-3xl bg-white p-6 transition-colors hover:bg-ink hover:text-paper"
               >
-                <h3 className="font-display text-[26px] leading-tight text-zinc-200 transition-colors group-hover:text-white sm:text-3xl">
-                  {service.title}
-                </h3>
-                <span className="flex items-center gap-2 text-sm tabular-nums text-zinc-300">
-                  {service.fromEur === 0 ? 'Offerte' : `dès ${formatCurrency(service.fromEur, currency)}`}
-                  <ArrowUpRight className="h-4 w-4 text-crimson-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                </span>
-                <p className="col-span-2 max-w-xl text-sm text-zinc-500">{service.desc}</p>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-ink transition-colors group-hover:bg-white/10 group-hover:text-paper">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 transition-colors group-hover:border-white/20 group-hover:bg-accent-500">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+                <h3 className="font-wide mt-8 text-xl">{s.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/60 group-hover:text-paper/70">{s.desc}</p>
+                <p className="mt-6 text-sm font-medium tabular-nums">
+                  {s.fromEur === 0 ? 'Offert' : `dès ${formatCurrency(s.fromEur, currency)}`}
+                </p>
               </Link>
-            </li>
-          ))}
-        </ul>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
