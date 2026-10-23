@@ -33,19 +33,21 @@ type Key = {
   cloud: string;
 };
 
-const NIGHT: Key = { e: -18, sky: ['#000000', '#020203', '#050608', '#0a0b0e', '#121418'], bright: 0.3, sat: 0.6, warm: 0, lit: 1, stars: 1, clouds: 0.08, cloud: '#1c1d22' };
-const NAUTICAL = (e: number): Key => ({ e, sky: ['#010103', '#04060d', '#0a0f1e', '#141b2e', '#20283d'], bright: 0.34, sat: 0.65, warm: 0, lit: 1, stars: 0.8, clouds: 0.1, cloud: '#25272e' });
-const MIDDAY: Key = { e: 55, sky: ['#1c6bd4', '#3a88e5', '#67a7ee', '#9cc8f4', '#d0e6f8'], bright: 1.03, sat: 1.06, warm: 0, lit: 0, stars: 0, clouds: 0.9, cloud: '#ffffff' };
-const MORNING_BLUE: Key = { e: 20, sky: ['#2c79d6', '#4c94e5', '#7ab3ef', '#acd1f5', '#dbebf8'], bright: 1, sat: 1.02, warm: 0, lit: 0, stars: 0, clouds: 0.9, cloud: '#ffffff' };
+// The site is black, so the sky is too: the top stays black at every hour and the
+// colour of the moment (blue by day, orange at sunrise and sunset) rises from the horizon.
+const NIGHT: Key = { e: -18, sky: ['#000000', '#010102', '#030406', '#07080c', '#0e1016'], bright: 0.3, sat: 0.6, warm: 0, lit: 1, stars: 1, clouds: 0.06, cloud: '#1c1d22' };
+const NAUTICAL = (e: number): Key => ({ e, sky: ['#000000', '#010204', '#04070f', '#0b1222', '#172238'], bright: 0.34, sat: 0.65, warm: 0, lit: 1, stars: 0.8, clouds: 0.08, cloud: '#22252d' });
+const MORNING_BLUE: Key = { e: 20, sky: ['#020409', '#0a1730', '#173a6e', '#3469a8', '#79a7d8'], bright: 0.8, sat: 0.95, warm: 0, lit: 0, stars: 0, clouds: 0.45, cloud: '#a9b8c8' };
+const MIDDAY: Key = { e: 55, sky: ['#020409', '#091833', '#143f7a', '#2d6cb3', '#6fa4dd'], bright: 0.84, sat: 0.95, warm: 0, lit: 0, stars: 0, clouds: 0.45, cloud: '#b4c3d3' };
 
 const MORNING: Key[] = [
   { ...NIGHT, e: -90 },
   NIGHT,
   NAUTICAL(-12),
-  { e: -6, sky: ['#0d1849', '#20337a', '#3e5592', '#877e8d', '#d9968a'], bright: 0.44, sat: 0.75, warm: 0.05, lit: 0.95, stars: 0.35, clouds: 0.35, cloud: '#726e7d' },
-  { e: -2, sky: ['#1e3a80', '#3f5fa9', '#8c9cbf', '#f0a07a', '#ffb46e'], bright: 0.55, sat: 0.85, warm: 0.15, lit: 0.8, stars: 0.08, clouds: 0.6, cloud: '#f2a98e' },
-  { e: 2, sky: ['#3b6cb8', '#6f97cf', '#e6b49a', '#ff9e5e', '#ffc777'], bright: 0.76, sat: 0.95, warm: 0.28, lit: 0.35, stars: 0, clouds: 0.75, cloud: '#ffd3b8' },
-  { e: 8, sky: ['#3f85d4', '#68a3e0', '#a9c7e6', '#f2cfae', '#ffe0b3'], bright: 0.92, sat: 1, warm: 0.12, lit: 0.05, stars: 0, clouds: 0.85, cloud: '#fff1e6' },
+  { e: -6, sky: ['#000000', '#020409', '#0a1226', '#1f2c4c', '#55596a'], bright: 0.42, sat: 0.75, warm: 0.04, lit: 0.95, stars: 0.45, clouds: 0.25, cloud: '#3a3d48' },
+  { e: -2, sky: ['#000000', '#05070d', '#131a2c', '#544238', '#c98a4a'], bright: 0.52, sat: 0.85, warm: 0.12, lit: 0.85, stars: 0.15, clouds: 0.3, cloud: '#8a7262' },
+  { e: 2, sky: ['#010102', '#0a0d16', '#1f2636', '#8f6044', '#f6b85e'], bright: 0.66, sat: 0.95, warm: 0.26, lit: 0.4, stars: 0.03, clouds: 0.35, cloud: '#d9b48e' },
+  { e: 8, sky: ['#020306', '#0b1424', '#23395a', '#7c6a62', '#e9a768'], bright: 0.76, sat: 0.95, warm: 0.15, lit: 0.08, stars: 0, clouds: 0.5, cloud: '#b8a79c' },
   MORNING_BLUE,
   MIDDAY,
   { ...MIDDAY, e: 90 },
@@ -55,10 +57,10 @@ const EVENING: Key[] = [
   { ...NIGHT, e: -90 },
   NIGHT,
   NAUTICAL(-12),
-  { e: -6, sky: ['#0b1340', '#1d2366', '#25306b', '#605364', '#a3566e'], bright: 0.44, sat: 0.75, warm: 0.08, lit: 1, stars: 0.4, clouds: 0.35, cloud: '#584f5e' },
-  { e: -2, sky: ['#1c2a6b', '#2d3d80', '#786577', '#e3735a', '#f29a5a'], bright: 0.56, sat: 0.85, warm: 0.25, lit: 0.85, stars: 0.1, clouds: 0.6, cloud: '#e98a78' },
-  { e: 2, sky: ['#2f4f9e', '#5d73a8', '#d77a85', '#ff7f4a', '#ffaa55'], bright: 0.72, sat: 0.95, warm: 0.38, lit: 0.4, stars: 0, clouds: 0.75, cloud: '#ffb59a' },
-  { e: 8, sky: ['#3a7bcc', '#6a96d6', '#cdbcb8', '#f7b48a', '#ffcf94'], bright: 0.9, sat: 1, warm: 0.18, lit: 0.06, stars: 0, clouds: 0.85, cloud: '#ffe6d2' },
+  { e: -6, sky: ['#000000', '#030409', '#0c1024', '#252a38', '#5e3a36'], bright: 0.42, sat: 0.75, warm: 0.06, lit: 1, stars: 0.45, clouds: 0.25, cloud: '#3d3536' },
+  { e: -2, sky: ['#000000', '#07070b', '#1d1418', '#6b2e26', '#cf5a33'], bright: 0.52, sat: 0.85, warm: 0.22, lit: 0.9, stars: 0.12, clouds: 0.3, cloud: '#9a5a4a' },
+  { e: 2, sky: ['#010101', '#0e0909', '#341310', '#b2361e', '#ee5f2e'], bright: 0.64, sat: 0.95, warm: 0.38, lit: 0.45, stars: 0.02, clouds: 0.35, cloud: '#e08a70' },
+  { e: 8, sky: ['#020305', '#0c1220', '#2a3550', '#8a5e4a', '#eb9a5e'], bright: 0.74, sat: 0.95, warm: 0.2, lit: 0.1, stars: 0, clouds: 0.5, cloud: '#b49482' },
   { ...MORNING_BLUE, e: 20 },
   MIDDAY,
   { ...MIDDAY, e: 90 },
@@ -77,9 +79,27 @@ function mixHex(a: string, b: string, t: number) {
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
-/** CSS custom properties for the hero scene at a given moment */
-export function skyAt(date: Date) {
-  const { elevation: e, morning, hourAngle } = sunPosition(date);
+/** where the sun is: elevation in degrees, hour angle in degrees (negative in the morning) */
+export type SunState = { elevation: number; hourAngle: number };
+export type SkyPhase = 'night' | 'dawn' | 'day' | 'dusk';
+
+/** the ambiances a visitor can pick; 'auto' follows the real time in Algiers */
+export type SkyMode = 'auto' | 'sunrise' | 'day' | 'sunset' | 'night';
+export const MODE_SUN: Record<Exclude<SkyMode, 'auto'>, SunState> = {
+  sunrise: { elevation: 2, hourAngle: -80 },
+  day: { elevation: 40, hourAngle: 20 },
+  sunset: { elevation: 1.5, hourAngle: 80 },
+  night: { elevation: -32, hourAngle: 150 },
+};
+
+export function sunState(date: Date): SunState {
+  const { elevation, hourAngle } = sunPosition(date);
+  return { elevation, hourAngle };
+}
+
+/** CSS custom properties for a scene lit by the sun at this position */
+export function skyFor({ elevation: e, hourAngle }: SunState) {
+  const morning = hourAngle < 0;
   const keys = morning ? MORNING : EVENING;
   let i = keys.findIndex((k) => k.e >= e);
   if (i <= 0) i = 1;
@@ -106,18 +126,24 @@ export function skyAt(date: Date) {
   vars['--sun-core'] = mixHex('#ffc777', '#fffbea', low);
   vars['--moon-o'] = clamp((-e - 4) / 6).toFixed(3);
 
-  // text over the sky: dark by day, light by night; the black wordmark gets a moonlit edge at night
+  // the sky is dark at the top in every mode, so text over it stays light;
+  // the black wordmark keeps a pale edge, a little stronger at night
   const day = clamp((e + 1) / 2);
-  vars['--hero-ink'] = mixHex('#f3f1ec', '#0b0b0b', day);
-  vars['--hero-ink-soft'] = mixHex('#cfcfcf', '#2a2a2a', day);
-  vars['--word-edge'] = `rgba(243,241,236,${(0.32 * (1 - day)).toFixed(3)})`;
+  vars['--hero-ink'] = '#f3f1ec';
+  vars['--hero-ink-soft'] = '#cfcfcf';
+  vars['--word-edge'] = `rgba(243,241,236,${(0.34 + 0.1 * (1 - day)).toFixed(3)})`;
 
   // street band under the house on phones: the street colour under the same light
   const street = hexToRgb('#47474a').map((v) => Math.round(v * mix(a.bright, b.bright, t)));
   vars['--band'] = `rgb(${street.join(',')})`;
 
-  const phase = e < -6 ? 'night' : e < 4 ? (morning ? 'dawn' : 'dusk') : 'day';
+  const phase: SkyPhase = e < -6 ? 'night' : e < 4 ? (morning ? 'dawn' : 'dusk') : 'day';
   return { vars, phase, elevation: e } as const;
+}
+
+/** the scene at a given moment, from the real sun over Algiers */
+export function skyAt(date: Date) {
+  return skyFor(sunState(date));
 }
 
 /** "HH:MM" in Algiers (UTC+1 all year) */

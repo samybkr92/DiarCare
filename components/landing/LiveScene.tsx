@@ -17,7 +17,7 @@ export function LiveScene({ uid, viewBox, setting = 'city', className }: { uid: 
     </div>
   );
   return (
-    <div className={cn('absolute inset-0 overflow-hidden bg-[var(--sky-0)]', className)} style={sky.vars as CSSProperties}>
+    <div data-sky-scene className={cn('absolute inset-0 overflow-hidden bg-[var(--sky-0)]', className)} style={sky.vars as CSSProperties}>
       {layer('sky')}
       {layer('hills', lightStyle)}
       {layer('village', litStyle)}
