@@ -2,12 +2,11 @@
 import Link from 'next/link';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { HouseScene } from '@/components/landing/HouseScene';
-import { Reveal } from '@/components/motion/Reveal';
 
 export function Contact() {
   return (
     <section id="contact" className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <Reveal>
+      <div data-rise>
         <div className="mx-auto grid max-w-[1600px] overflow-hidden rounded-[28px] bg-zinc-900 text-white ring-1 ring-white/[0.06] lg:grid-cols-2">
           <div className="flex flex-col justify-between gap-10 p-7 sm:p-12">
             <div>
@@ -36,11 +35,13 @@ export function Contact() {
               </div>
             </div>
           </div>
-          <div className="relative min-h-[320px] lg:min-h-[520px]">
-            <HouseScene uid="contact" palette="night" setting="coast" viewBox="300 160 1150 840" className="absolute inset-0" />
+          <div className="relative min-h-[320px] overflow-hidden lg:min-h-[560px]">
+            <div data-parallax className="absolute -inset-y-[12%] inset-x-0 will-change-transform">
+              <HouseScene uid="contact" palette="night" setting="coast" viewBox="300 160 1150 840" className="absolute inset-0" />
+            </div>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

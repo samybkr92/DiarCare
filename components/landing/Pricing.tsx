@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { useCurrencyStore } from '@/lib/store';
 import { formatCurrency } from '@/lib/currency';
-import { Reveal } from '@/components/motion/Reveal';
 import { CurrencySwitch } from '@/components/landing/CurrencySwitch';
 import { cn } from '@/lib/utils';
 
@@ -57,7 +56,7 @@ export function Pricing() {
 
   return (
     <section id="tarifs" className="mx-auto max-w-[1600px] px-4 py-14 sm:px-8 sm:py-16">
-      <Reveal>
+      <div>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow text-accent-300">Tarifs</p>
@@ -86,13 +85,13 @@ export function Pricing() {
             <CurrencySwitch />
           </div>
         </div>
-      </Reveal>
+      </div>
 
       <div className="mt-10 grid gap-3 lg:grid-cols-12">
         {PLANS.map((plan) => {
           const price = annual ? plan.annualEur : plan.monthlyEur;
           return (
-            <Reveal key={plan.id} className="lg:col-span-4">
+            <div key={plan.id} data-rise className="lg:col-span-4">
               <article
                 className={cn(
                   'flex h-full flex-col rounded-[28px] p-7 sm:p-8',
@@ -121,11 +120,11 @@ export function Pricing() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </article>
-            </Reveal>
+            </div>
           );
         })}
 
-        <Reveal className="lg:col-span-4">
+        <div data-rise className="lg:col-span-4">
           <article className="h-full rounded-[28px] bg-zinc-900 p-7 ring-1 ring-white/[0.06] sm:p-8">
             <h3 className="font-wide text-2xl">À la carte</h3>
             <p className="mt-2 text-sm text-white/55">Sans abonnement, devis ferme sous 2 h.</p>
@@ -138,7 +137,7 @@ export function Pricing() {
               ))}
             </ul>
           </article>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
