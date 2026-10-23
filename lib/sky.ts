@@ -37,8 +37,8 @@ type Key = {
 // colour of the moment (blue by day, orange at sunrise and sunset) rises from the horizon.
 const NIGHT: Key = { e: -18, sky: ['#000000', '#010102', '#030406', '#07080c', '#0e1016'], bright: 0.3, sat: 0.6, warm: 0, lit: 1, stars: 1, clouds: 0.06, cloud: '#1c1d22' };
 const NAUTICAL = (e: number): Key => ({ e, sky: ['#000000', '#010204', '#04070f', '#0b1222', '#172238'], bright: 0.34, sat: 0.65, warm: 0, lit: 1, stars: 0.8, clouds: 0.08, cloud: '#22252d' });
-const MORNING_BLUE: Key = { e: 20, sky: ['#020409', '#0a1730', '#173a6e', '#3469a8', '#79a7d8'], bright: 0.8, sat: 0.95, warm: 0, lit: 0, stars: 0, clouds: 0.45, cloud: '#a9b8c8' };
-const MIDDAY: Key = { e: 55, sky: ['#020409', '#091833', '#143f7a', '#2d6cb3', '#6fa4dd'], bright: 0.84, sat: 0.95, warm: 0, lit: 0, stars: 0, clouds: 0.45, cloud: '#b4c3d3' };
+const MORNING_BLUE: Key = { e: 20, sky: ['#030a16', '#0f3a72', '#2a70c4', '#5ea2e6', '#b3d7f5'], bright: 0.97, sat: 1.04, warm: 0, lit: 0, stars: 0, clouds: 0.85, cloud: '#ffffff' };
+const MIDDAY: Key = { e: 55, sky: ['#03101f', '#0d478f', '#2a80db', '#63b0f2', '#c2e2fa'], bright: 1.04, sat: 1.08, warm: 0, lit: 0, stars: 0, clouds: 0.9, cloud: '#ffffff' };
 
 const MORNING: Key[] = [
   { ...NIGHT, e: -90 },
@@ -87,7 +87,7 @@ export type SkyPhase = 'night' | 'dawn' | 'day' | 'dusk';
 export type SkyMode = 'auto' | 'sunrise' | 'day' | 'sunset' | 'night';
 export const MODE_SUN: Record<Exclude<SkyMode, 'auto'>, SunState> = {
   sunrise: { elevation: 2, hourAngle: -80 },
-  day: { elevation: 40, hourAngle: 20 },
+  day: { elevation: 52, hourAngle: 20 },
   sunset: { elevation: 1.5, hourAngle: 80 },
   night: { elevation: -32, hourAngle: 150 },
 };
@@ -125,6 +125,9 @@ export function skyFor({ elevation: e, hourAngle }: SunState) {
   vars['--sun-glow'] = mixHex('#ff8a3d', '#fff2c2', low);
   vars['--sun-core'] = mixHex('#ffc777', '#fffbea', low);
   vars['--moon-o'] = clamp((-e - 4) / 6).toFixed(3);
+  vars['--sun-rays'] = clamp((e - 12) / 20).toFixed(3);
+  // on narrow screens a high sun drops a little, below the text under the wordmark
+  vars['--sun-drop'] = `${Math.round(clamp((e - 20) / 30) * 170)}px`;
 
   // the sky is dark at the top in every mode, so text over it stays light;
   // the black wordmark keeps a pale edge, a little stronger at night
