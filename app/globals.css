@@ -1,21 +1,18 @@
-/* app/globals.css — DiarCare design system: black, crimson, bronze */
+/* app/globals.css — DiarCare: Archivo, night sky and sunset orange */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --ink: #050505;
-    --bone: #f4efea;
-    --muted: #a89f9b;
-    --line: rgba(255, 255, 255, 0.08);
-    --crimson: #9e0b0f;
-    --crimson-bright: #dc2626;
-    --bronze: #d4af37;
+    --paper: #f3f1ec;
+    --ink: #151a24;
+    --night: #1b2160;
+    --accent: #ef7f3a;
   }
 
   * {
-    border-color: var(--line);
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
   html {
@@ -24,57 +21,56 @@
 
   body {
     @apply bg-zinc-950 text-zinc-100 antialiased font-sans;
-    font-feature-settings: 'ss01' 1, 'cv11' 1;
   }
 
   h1, h2, h3 {
     text-wrap: balance;
   }
 
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #050505; }
-  ::-webkit-scrollbar-thumb { background: #2b2525; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #9e0b0f; }
-
-  ::selection { background: #9e0b0f; color: #fff; }
+  ::selection { background: #ef7f3a; color: #fff; }
 
   :focus-visible {
-    outline: 1px solid #dc2626;
+    outline: 2px solid #ef7f3a;
     outline-offset: 3px;
   }
 }
 
 @layer utilities {
-  /* ---- Accents ---- */
-  .text-gold { color: #d4af37; }
-  .bg-gold { background-color: #d4af37; }
-  .border-gold { border-color: #d4af37; }
-  .text-gilded { color: #d4af37; }
+  .text-gold { color: #ffb547; }
+  .bg-gold { background-color: #ffb547; }
+  .border-gold { border-color: #ffb547; }
+  .text-gilded { color: #ffb547; }
 
-  /* ---- Type ---- */
+  /* Archivo stretched wide: the MODUS-style display cut */
+  .font-wide {
+    font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
+    font-stretch: 125%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-zinc-400;
+    @apply text-xs font-medium uppercase tracking-[0.14em];
   }
 
   .section-label {
-    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-crimson-400;
+    @apply text-xs font-medium uppercase tracking-[0.14em] text-accent-400;
   }
 
   .heading-xl {
-    @apply font-display font-normal text-5xl md:text-7xl leading-[0.95] tracking-[-0.02em];
+    @apply font-wide text-4xl md:text-6xl leading-[1];
   }
 
   .heading-lg {
-    @apply font-display font-normal text-4xl md:text-6xl leading-[1] tracking-[-0.015em];
+    @apply font-wide text-3xl md:text-5xl leading-[1.02];
   }
 
-  /* ---- Surfaces ---- */
   .glass {
-    @apply bg-black/40 backdrop-blur-md border border-white/10;
+    @apply bg-black/30 backdrop-blur-md border border-white/10;
   }
 
   .glass-card {
-    @apply bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl;
+    @apply bg-zinc-900/70 backdrop-blur-md border border-white/10 rounded-2xl;
   }
 
   .card {
@@ -83,69 +79,42 @@
 
   .input-base {
     @apply bg-zinc-900 border border-white/10 text-zinc-100 rounded-full
-           placeholder:text-zinc-500 focus:border-crimson-500 focus:outline-none
+           placeholder:text-zinc-500 focus:border-accent-500 focus:outline-none
            px-5 py-3 w-full transition-colors;
   }
 
-  /* ---- Buttons ---- */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-crimson-700 text-white text-sm font-medium
-           px-6 py-3 rounded-full hover:bg-crimson-600 transition-all active:scale-[0.98];
-    box-shadow: 0 0 25px rgba(220, 38, 38, 0.3);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 0 40px rgba(220, 38, 38, 0.45);
+    @apply inline-flex items-center justify-center gap-2 bg-accent-500 text-white text-sm font-medium
+           px-6 py-3 rounded-full hover:bg-accent-600 transition-colors active:scale-[0.98];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border border-white/15 text-zinc-100 text-sm font-medium
-           px-6 py-3 rounded-full hover:border-white/40 hover:bg-white/5 transition-all active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 border border-current/20 text-sm font-medium
+           px-6 py-3 rounded-full hover:bg-black/5 transition-colors active:scale-[0.98];
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper text-sm font-medium
+           px-6 py-3 rounded-full hover:bg-black transition-colors active:scale-[0.98];
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 bg-gold text-black text-sm font-medium
-           px-6 py-3 rounded-full hover:bg-gold-light transition-all active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 bg-gold text-ink text-sm font-medium
+           px-6 py-3 rounded-full hover:opacity-90 transition-opacity active:scale-[0.98];
   }
 
-  /* Floating glass CTA with a red-glowing edge */
-  .btn-glass {
-    @apply inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-medium text-white
-           bg-black/40 backdrop-blur-md border border-crimson-500/50 transition-all;
-    box-shadow: 0 0 25px rgba(220, 38, 38, 0.3);
-  }
-  .btn-glass:hover {
-    @apply border-crimson-400 bg-black/60;
-    box-shadow: 0 0 40px rgba(220, 38, 38, 0.5);
+  .glow-accent {
+    background: radial-gradient(ellipse at center, rgba(239, 127, 58, 0.35) 0%, transparent 70%);
   }
 
-  .glow-crimson {
-    background: radial-gradient(ellipse at center, rgba(158, 11, 15, 0.4) 0%, transparent 70%);
-  }
-
-  /* ---- Media ---- */
-  .arch {
-    border-radius: 999px 999px 0.75rem 0.75rem;
-  }
-
-  .media-frame {
-    @apply relative overflow-hidden bg-zinc-900 border border-crimson-900/40;
-  }
-
-  .zoom img {
-    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .zoom:hover img {
-    transform: scale(1.05);
-  }
-
-  /* ---- Scroll reveal: only elements below the fold are ever hidden ---- */
+  /* scroll reveal: only blocks that start below the fold are ever hidden */
   .reveal {
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .reveal-pending {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
   }
 }
 
@@ -153,5 +122,4 @@
   html { scroll-behavior: auto; }
   .reveal-pending { opacity: 1; transform: none; }
   .reveal { transition: none; }
-  .zoom img { transition: none; }
 }
