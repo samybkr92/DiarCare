@@ -1,13 +1,34 @@
 // components/landing/HouseScene.tsx — flat illustration of a modernist villa at dusk.
 // Drawn as layered SVG so a wordmark can sit between the sky and the house,
 // the way the MODUS layout tucks its title behind the building.
+// The 'live' palette takes its sky from CSS variables (see lib/sky.ts) and is drawn
+// in daylight colours; the hero darkens it and switches the lights on as night falls.
 import { cn } from '@/lib/utils';
 
-type Palette = 'dusk' | 'sunset' | 'night';
+type Palette = 'dusk' | 'sunset' | 'night' | 'live';
 type Setting = 'city' | 'mountain' | 'coast';
-export type SceneLayer = 'sky' | 'hills' | 'wordmark' | 'house';
+/** 'village' and 'lights' are only drawn on request: the lit dots on the hills and the lit house */
+export type SceneLayer = 'sky' | 'hills' | 'village' | 'wordmark' | 'house' | 'lights';
 
-const PALETTES: Record<Palette, { sky: string[]; stops: number[]; hills: [string, string]; lawn: [string, string]; tower: string; glow: string }> = {
+type Colors = {
+  sky: string[];
+  stops: number[];
+  hills: [string, string];
+  lawn: [string, string];
+  tower: string;
+  glow: string;
+  /** big windows: warm when lit, sky reflection by day */
+  glass: [string, string];
+  panel: string;
+  upper: string;
+  street: string;
+  /** lit palettes draw lamps, window glow and village lights into the base layers */
+  lit: boolean;
+};
+
+const WARM_GLASS: [string, string] = ['#ffd27a', '#f2943c'];
+
+const PALETTES: Record<Palette, Colors> = {
   dusk: {
     sky: ['#18206b', '#2b2f8a', '#523a95', '#b9567f', '#f08f58'],
     stops: [0, 0.34, 0.56, 0.74, 0.86],
@@ -15,6 +36,11 @@ const PALETTES: Record<Palette, { sky: string[]; stops: number[]; hills: [string
     lawn: ['#1e4b3b', '#13322a'],
     tower: '#4a3b8c',
     glow: '#ffb24d',
+    glass: WARM_GLASS,
+    panel: '#f5b25c',
+    upper: '#272c6c',
+    street: '#1f2350',
+    lit: true,
   },
   sunset: {
     sky: ['#33307f', '#6e3d8b', '#c9566f', '#ee7f47', '#f9b45c'],
@@ -23,6 +49,11 @@ const PALETTES: Record<Palette, { sky: string[]; stops: number[]; hills: [string
     lawn: ['#21503e', '#16392c'],
     tower: '#3b4ea2',
     glow: '#ffc164',
+    glass: WARM_GLASS,
+    panel: '#f5b25c',
+    upper: '#272c6c',
+    street: '#1f2350',
+    lit: true,
   },
   night: {
     sky: ['#0b1450', '#16237a', '#26318f', '#3f3d9a', '#6a4b98'],
@@ -31,8 +62,35 @@ const PALETTES: Record<Palette, { sky: string[]; stops: number[]; hills: [string
     lawn: ['#163a2e', '#0f2a21'],
     tower: '#3a2f7a',
     glow: '#ffb547',
+    glass: WARM_GLASS,
+    panel: '#f5b25c',
+    upper: '#272c6c',
+    street: '#1f2350',
+    lit: true,
+  },
+  // daylight colours; the sky itself comes from --sky-0…4
+  live: {
+    sky: ['var(--sky-0)', 'var(--sky-1)', 'var(--sky-2)', 'var(--sky-3)', 'var(--sky-4)'],
+    // horizon colours sit just above the hills, where they can be seen
+    stops: [0, 0.2, 0.36, 0.5, 0.62],
+    hills: ['#8ea7d0', '#5a8c66'],
+    lawn: ['#5ea862', '#3f8149'],
+    tower: '#5d5fae',
+    glow: '#ffb24d',
+    glass: ['#c6ddf2', '#83a6cb'],
+    panel: '#a9c4e0',
+    upper: '#3f4789',
+    street: '#3b4056',
+    lit: false,
   },
 };
+
+const CLOUDS = [
+  { x: 260, y: 150, s: 1.15 },
+  { x: 1180, y: 105, s: 0.9 },
+  { x: 720, y: 330, s: 0.6 },
+  { x: 1480, y: 260, s: 0.75 },
+];
 
 // small deterministic PRNG so stars and dots render identically on server and client
 function rng(seed: number) {
@@ -89,8 +147,9 @@ interface HouseSceneProps {
 }
 
 export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewBox = '0 0 1600 1000', uid, className, title, layers, fit = 'slice' }: HouseSceneProps) {
-  const show = (layer: SceneLayer) => !layers || layers.includes(layer);
+  const show = (layer: SceneLayer) => (layers ? layers.includes(layer) : layer !== 'village' && layer !== 'lights');
   const p = PALETTES[palette];
+  const live = palette === 'live';
   const id = (name: string) => `${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
 
@@ -105,7 +164,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       <defs>
         <linearGradient id={id('sky')} x1="0" y1="0" x2="0" y2="1">
           {p.sky.map((c, i) => (
-            <stop key={c} offset={p.stops[i]} stopColor={c} />
+            <stop key={i} offset={p.stops[i]} style={{ stopColor: c }} />
           ))}
         </linearGradient>
         <radialGradient id={id('sun')} cx="0.5" cy="0.5" r="0.5">
@@ -117,9 +176,26 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <stop offset="1" stopColor={p.lawn[1]} />
         </linearGradient>
         <linearGradient id={id('glass')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffd27a" />
-          <stop offset="1" stopColor="#f2943c" />
+          <stop offset="0" stopColor={p.glass[0]} />
+          <stop offset="1" stopColor={p.glass[1]} />
         </linearGradient>
+        <linearGradient id={id('warm')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={WARM_GLASS[0]} />
+          <stop offset="1" stopColor={WARM_GLASS[1]} />
+        </linearGradient>
+        {live && (
+          <mask id={id('crescent')}>
+            <circle cx="1270" cy="170" r="46" fill="#fff" />
+            <circle cx="1290" cy="160" r="42" fill="#000" />
+          </mask>
+        )}
+        {live && (
+          <radialGradient id={id('sunlive')} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" style={{ stopColor: 'var(--sun-glow)', stopOpacity: 0.65 }} />
+            <stop offset="0.45" style={{ stopColor: 'var(--sun-glow)', stopOpacity: 0.22 }} />
+            <stop offset="1" style={{ stopColor: 'var(--sun-glow)', stopOpacity: 0 }} />
+          </radialGradient>
+        )}
         <linearGradient id={id('pool')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#6fdbe6" />
           <stop offset="1" stopColor="#2496b3" />
@@ -138,12 +214,38 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       {show('sky') && (
         <g>
       <rect width="1600" height="1000" fill={url('sky')} />
-      <g>
+      <g style={live ? { opacity: 'var(--hs-stars)' } : undefined}>
         {STARS.map((s, i) => (
           <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" opacity={s.o} />
         ))}
       </g>
-      <circle cx="1240" cy="640" r="330" fill={url('sun')} />
+      {live ? (
+        <>
+          {/* moon, high on the right at night */}
+          <g style={{ opacity: 'var(--moon-o)' }}>
+            <circle cx="1270" cy="170" r="120" fill="#cfd8ff" opacity="0.08" />
+            <circle cx="1270" cy="170" r="46" fill="#f4f1e6" mask={url('crescent')} />
+          </g>
+          {/* sun: rises on the left, sets on the right */}
+          <g style={{ transform: 'translate(var(--sun-x), var(--sun-y))', opacity: 'var(--sun-o)' }}>
+            <circle r="300" fill={url('sunlive')} />
+            <circle r="40" style={{ fill: 'var(--sun-core)' }} />
+          </g>
+          {/* clouds: white by day, pink at sunrise and sunset, barely there at night */}
+          <g style={{ opacity: 'var(--hs-clouds)', fill: 'var(--hs-cloud)' }}>
+            {CLOUDS.map((c) => (
+              <g key={c.x} transform={`translate(${c.x} ${c.y}) scale(${c.s})`}>
+                <ellipse cx="0" cy="0" rx="120" ry="26" />
+                <circle cx="-48" cy="-14" r="34" />
+                <circle cx="6" cy="-30" r="44" />
+                <circle cx="58" cy="-12" r="30" />
+              </g>
+            ))}
+          </g>
+        </>
+      ) : (
+        <circle cx="1240" cy="640" r="330" fill={url('sun')} />
+      )}
         </g>
       )}
 
@@ -162,6 +264,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         <path
           d="M0 600 C200 520 380 560 520 500 C680 430 820 520 980 470 C1150 410 1300 500 1600 430 L1600 1000 L0 1000 Z"
           fill={p.hills[0]}
+          style={live ? { fill: `color-mix(in srgb, ${p.hills[0]} 55%, var(--sky-4))` } : undefined}
         />
       )}
       {setting === 'coast' ? (
@@ -182,11 +285,22 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         />
       )}
 
-      <g fill={p.glow} opacity={setting === 'coast' ? 0 : 1}>
-        {VILLAGE.map((v, i) => (
-          <circle key={i} cx={v.x} cy={v.y} r={v.r} opacity={v.o} />
-        ))}
-      </g>
+      {p.lit && (
+        <g fill={p.glow} opacity={setting === 'coast' ? 0 : 1}>
+          {VILLAGE.map((v, i) => (
+            <circle key={i} cx={v.x} cy={v.y} r={v.r} opacity={v.o} />
+          ))}
+        </g>
+      )}
+        </g>
+      )}
+
+      {/* village lights on their own, so the hero can switch them on at dusk */}
+      {show('village') && (
+        <g fill={p.glow}>
+          {VILLAGE.map((v, i) => (
+            <circle key={i} cx={v.x} cy={v.y} r={v.r} opacity={v.o} />
+          ))}
         </g>
       )}
 
@@ -198,8 +312,9 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           textAnchor="middle"
           textLength="1500"
           lengthAdjust="spacing"
-          fill="#f6efe3"
-          style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif', fontWeight: 620, fontStretch: '125%', fontSize: 226 }}
+          fill="#06070c"
+          strokeWidth="2.5"
+          style={{ stroke: 'var(--word-edge, transparent)', fontFamily: 'var(--font-archivo), Archivo, sans-serif', fontWeight: 620, fontStretch: '125%', fontSize: 226 }}
         >
           {wordmark}
         </text>
@@ -228,7 +343,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       {/* tower */}
       <rect x="640" y="372" width="88" height="330" fill={p.tower} />
       <rect x="690" y="372" width="38" height="330" fill="#000" opacity="0.18" />
-      <rect x="660" y="398" width="12" height="104" fill={p.glow} />
+      <rect x="660" y="398" width="12" height="104" fill={p.lit ? p.glow : p.glass[0]} />
 
       {/* main volume */}
       <rect x="560" y="540" width="860" height="162" fill="#ece0c6" />
@@ -241,10 +356,7 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         )}
       </g>
       <rect x="760" y="560" width="470" height="142" fill={url('glass')} />
-      <g fill="#c4692b" opacity="0.55">
-        <rect x="800" y="660" width="120" height="30" rx="6" />
-        <rect x="1080" y="640" width="70" height="50" rx="4" />
-      </g>
+      {p.lit && <Furniture />}
       <g stroke="#1d2350" strokeWidth="6">
         {[838, 916, 994, 1072, 1150].map((x) => (
           <line key={x} x1={x} y1="560" x2={x} y2="702" />
@@ -252,31 +364,28 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
         <line x1="760" y1="592" x2="1230" y2="592" />
       </g>
       <rect x="1268" y="602" width="46" height="100" fill="#9a4b2a" />
-      <circle cx="1306" cy="654" r="3" fill={p.glow} />
+      {p.lit && <circle cx="1306" cy="654" r="3" fill={p.glow} />}
 
       <rect x="560" y="545" width="860" height="14" fill="#000" opacity="0.12" />
       {/* main roof slab with lit underside */}
       <rect x="520" y="522" width="960" height="18" fill="#1b2147" />
-      <rect x="530" y="540" width="940" height="5" fill={p.glow} opacity="0.9" />
+      {p.lit && <rect x="530" y="540" width="940" height="5" fill={p.glow} opacity="0.9" />}
 
       {/* upper volume */}
-      <rect x="820" y="420" width="470" height="102" fill="#272c6c" />
+      <rect x="820" y="420" width="470" height="102" fill={p.upper} />
       <rect x="842" y="438" width="212" height="70" fill={url('glass')} />
-      <rect x="1074" y="438" width="194" height="70" fill="#f5b25c" />
+      <rect x="1074" y="438" width="194" height="70" fill={p.panel} />
       <g stroke="#1d2350" strokeWidth="5">
         <line x1="912" y1="438" x2="912" y2="508" />
         <line x1="982" y1="438" x2="982" y2="508" />
         <line x1="1170" y1="438" x2="1170" y2="508" />
       </g>
       <rect x="790" y="404" width="540" height="16" fill="#1b2147" />
-      <rect x="800" y="420" width="520" height="4" fill={p.glow} opacity="0.85" />
+      {p.lit && <rect x="800" y="420" width="520" height="4" fill={p.glow} opacity="0.85" />}
 
       {/* pool */}
       <path d="M760 752 L1530 752 L1566 808 L724 808 Z" fill={url('pool')} />
-      <g fill={p.glow} opacity="0.45">
-        <path d="M800 760 L1200 760 L1206 770 L796 770 Z" />
-        <path d="M840 782 L1150 782 L1154 788 L836 788 Z" />
-      </g>
+      {p.lit && <PoolGlow fill={p.glow} />}
       <g stroke="#fff" strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round">
         <line x1="1260" y1="772" x2="1330" y2="772" />
         <line x1="1360" y1="790" x2="1450" y2="790" />
@@ -312,14 +421,14 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       ))}
 
       {/* street lamp */}
-      <circle cx="350" cy="560" r="110" fill={url('lamp')} opacity="0.8" />
+      {p.lit && <circle cx="350" cy="560" r="110" fill={url('lamp')} opacity="0.8" />}
       <rect x="345" y="580" width="10" height="310" fill="#121638" />
-      <path d="M330 540 L370 540 L364 582 L336 582 Z" fill="#ffd27a" />
+      <path d="M330 540 L370 540 L364 582 L336 582 Z" fill={p.lit ? '#ffd27a' : '#dfe3ec'} />
       <path d="M326 532 L374 532 L366 540 L334 540 Z" fill="#121638" />
 
       {/* street */}
       <rect x="0" y="886" width="1600" height="16" fill="#d9a96a" opacity="0.65" />
-      <rect x="0" y="902" width="1600" height="98" fill="#1f2350" />
+      <rect x="0" y="902" width="1600" height="98" fill={p.street} />
       <g stroke="#f3e2c0" strokeOpacity="0.4" strokeWidth="5">
         {[80, 380, 680, 980, 1280].map((x) => (
           <line key={x} x1={x} y1="955" x2={x + 160} y2="955" />
@@ -327,6 +436,57 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
       </g>
         </g>
       )}
+
+      {/* ---------- lights: lit windows, lamps and glows, drawn over the darkened house ---------- */}
+      {show('lights') && (
+        <g>
+          <circle cx="350" cy="560" r="110" fill={url('lamp')} opacity="0.8" />
+          <path d="M330 540 L370 540 L364 582 L336 582 Z" fill="#ffd27a" />
+          <rect x="760" y="560" width="470" height="142" fill={url('warm')} />
+          <Furniture />
+          <g stroke="#1d2350" strokeWidth="6">
+            {[838, 916, 994, 1072, 1150].map((x) => (
+              <line key={x} x1={x} y1="560" x2={x} y2="702" />
+            ))}
+            <line x1="760" y1="592" x2="1230" y2="592" />
+          </g>
+          <rect x="842" y="438" width="212" height="70" fill={url('warm')} />
+          <rect x="1074" y="438" width="194" height="70" fill="#f5b25c" />
+          <g stroke="#1d2350" strokeWidth="5">
+            <line x1="912" y1="438" x2="912" y2="508" />
+            <line x1="982" y1="438" x2="982" y2="508" />
+            <line x1="1170" y1="438" x2="1170" y2="508" />
+          </g>
+          <rect x="530" y="540" width="940" height="5" fill={p.glow} opacity="0.9" />
+          <rect x="800" y="420" width="520" height="4" fill={p.glow} opacity="0.85" />
+          <rect x="660" y="398" width="12" height="104" fill={p.glow} />
+          <circle cx="1306" cy="654" r="3" fill={p.glow} />
+          <g fill="#ffcf7a" opacity="0.9">
+            {[0, 2, 3].flatMap((c) =>
+              [1, 3].map((r) => <rect key={`${c}-${r}`} x={584 + c * 32} y={568 + r * 30} width="18" height="12" rx="2" />)
+            )}
+          </g>
+          <PoolGlow fill={p.glow} />
+        </g>
+      )}
     </svg>
+  );
+}
+
+function Furniture() {
+  return (
+    <g fill="#c4692b" opacity="0.55">
+      <rect x="800" y="660" width="120" height="30" rx="6" />
+      <rect x="1080" y="640" width="70" height="50" rx="4" />
+    </g>
+  );
+}
+
+function PoolGlow({ fill }: { fill: string }) {
+  return (
+    <g fill={fill} opacity="0.45">
+      <path d="M800 760 L1200 760 L1206 770 L796 770 Z" />
+      <path d="M840 782 L1150 782 L1154 788 L836 788 Z" />
+    </g>
   );
 }
