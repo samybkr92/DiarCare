@@ -1,7 +1,7 @@
 'use client';
 // components/landing/Services.tsx — on wide screens the section pins and the
 // cards travel sideways as you scroll (see ScrollExperience); a grid on phones
-import Link from 'next/link';
+import { StartLink } from '@/components/landing/AuthLinks';
 import { ArrowRight, ArrowUpRight, Hammer, KeyRound, FileText, Sun, Sparkles, Wrench, Trees, Video } from 'lucide-react';
 import { useCurrencyStore } from '@/lib/store';
 import { formatCurrency } from '@/lib/currency';
@@ -43,9 +43,8 @@ export function Services() {
           {SERVICES.map((s, i) => {
             const Icon = s.icon;
             return (
-              <Link
+              <StartLink
                 key={s.title}
-                href="/auth/register"
                 className="group relative flex flex-col overflow-hidden rounded-[28px] bg-zinc-900 p-7 ring-1 ring-white/[0.06] transition-colors hover:bg-accent-700 md:h-[440px] md:w-[360px] md:shrink-0"
               >
                 <span className="absolute right-6 top-5 font-wide text-6xl text-white/[0.05] tabular-nums transition-colors group-hover:text-white/10">
@@ -64,11 +63,10 @@ export function Services() {
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-              </Link>
+              </StartLink>
             );
           })}
-          <Link
-            href="/auth/register"
+          <StartLink
             className="flex flex-col justify-between rounded-[28px] bg-accent-600 p-7 transition-colors hover:bg-accent-500 md:h-[440px] md:w-[360px] md:shrink-0"
           >
             <p className="font-wide text-3xl leading-tight">UN BESOIN QUI N’EST PAS DANS LA LISTE&nbsp;?</p>
@@ -76,7 +74,7 @@ export function Services() {
               Décrivez-le, on vous répond sous 2 h
               <ArrowRight className="h-4 w-4" />
             </span>
-          </Link>
+          </StartLink>
         </div>
       </div>
 

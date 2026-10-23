@@ -1,155 +1,123 @@
-// app/dashboard/legal/page.tsx — Legal & Paperwork Hub
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { Topbar } from '@/components/dashboard/Topbar';
-import { Card, CardHeader, CardContent } from '@/components/ui/Card';
-import { StatusBadge, Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+// app/dashboard/legal/page.tsx — Papiers: deeds, inheritance, taxes, power of attorney, notary
+import Link from 'next/link';
+import { FileText, Gavel, Landmark, PenLine, Receipt, ScrollText, Users, Video } from 'lucide-react';
+import { getSession } from '@/lib/session';
+import { LEGAL_TYPES, legalLabel } from '@/lib/labels';
 import { formatDate } from '@/lib/utils';
-import { FileText, Lock, Download, Upload, Plus, AlertCircle } from 'lucide-react';
+import { EmptyState, PageHeader, Panel, StatusPill } from '@/components/app/ui';
+import { OpenCaseButton } from '@/components/app/OpenCaseButton';
 
-const CASE_TYPE_LABELS: Record<string, string> = {
-  title_deed: 'Livret Foncier',
-  inheritance: 'Succession',
-  tax: 'Fiscalité Foncière',
-  power_of_attorney: 'Procuration',
-  notary: 'Rendez-vous Notarial',
+const DETAILS: Record<string, { icon: typeof FileText; text: string }> = {
+  title_deed: { icon: ScrollText, text: 'Obtenir ou régulariser le livret foncier et l’acte de propriété.' },
+  inheritance: { icon: Users, text: 'Partage entre héritiers, acte de notoriété, frédha.' },
+  tax: { icon: Receipt, text: 'Taxe foncière, impôts sur les loyers, attestations fiscales.' },
+  power_of_attorney: { icon: PenLine, text: 'Faire agir une personne de confiance pour vous, en toute sécurité.' },
+  notary: { icon: Landmark, text: 'Vente, achat, donation : préparation et suivi chez le notaire.' },
+};
+
+type Case = {
+  id: string;
+  case_type: string;
+  status: string;
+  assigned_notary: string | null;
+  description: string | null;
+  created_at: string;
+  properties: { title: string } | null;
+  legal_documents: { id: string; name: string; file_url: string }[];
 };
 
 export default async function LegalPage() {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/auth/login');
-
-  const { data: legalCases } = await supabase
+  const { supabase, profile } = await getSession();
+  const { data } = await supabase
     .from('legal_cases')
-    .select('*, legal_documents(*), properties(title, wilaya)')
-    .eq('client_id', user.id)
+    .select('id, case_type, status, assigned_notary, description, created_at, properties(title), legal_documents(id, name, file_url)')
+    .eq('client_id', profile.id)
     .order('created_at', { ascending: false });
-
-  const cases = legalCases ?? [];
+  const cases = (data ?? []) as unknown as Case[];
 
   return (
-    <div className="flex flex-col h-full overflow-hidden">
-      <Topbar
-        title="Juridique & Administratif"
-        subtitle="Dossiers légaux et documents sécurisés"
+    <div className="flex flex-col gap-6 lg:gap-8">
+      <PageHeader
+        title="Papiers"
+        subtitle="Actes, succession, impôts, procuration : nous avançons avec des notaires et avocats de confiance, vous suivez tout ici."
+        actions={<OpenCaseButton className="btn-lg shadow-glow" />}
       />
 
-      <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
-        {/* Header actions */}
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-zinc-500">{cases.length} dossier(s) actif(s)</p>
-          <Button variant="secondary" size="sm">
-            <Plus className="w-3.5 h-3.5" /> Ouvrir un dossier
-          </Button>
-        </div>
-
-        {/* Info banner */}
-        <div className="flex items-start gap-3 p-4 border border-zinc-800 bg-zinc-900/50">
-          <Lock className="w-4 h-4 text-gold mt-0.5 shrink-0" />
-          <div>
-            <p className="text-xs font-medium text-white mb-1">Coffre-fort Sécurisé</p>
-            <p className="text-xs text-zinc-500">
-              Tous vos documents (actes, procurations, contrats) sont chiffrés et stockés en Europe.
-              Accès sécurisé 24/7 avec journal d&apos;accès.
-            </p>
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {LEGAL_TYPES.map((t) => {
+          const { icon: Icon, text } = DETAILS[t.value];
+          return (
+            <article key={t.value} className="flex flex-col gap-5 rounded-3xl bg-zinc-900 p-6 ring-1 ring-white/[0.06]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-300">
+                <Icon className="h-6 w-6" />
+              </span>
+              <div className="flex-1">
+                <h2 className="font-wide text-base text-paper">{t.label}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/55">{text}</p>
+              </div>
+              <OpenCaseButton preset={t.value} variant="ghost" className="self-start !px-5 !py-2.5">
+                Ouvrir un dossier
+              </OpenCaseButton>
+            </article>
+          );
+        })}
+        <article className="flex flex-col gap-5 rounded-3xl bg-accent-600/15 p-6 ring-1 ring-accent-500/30">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500/25 text-accent-200">
+            <Gavel className="h-6 w-6" />
+          </span>
+          <div className="flex-1">
+            <h2 className="font-wide text-base text-paper">Vous ne savez pas par où commencer ?</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/65">Expliquez-nous la situation en appel vidéo : 30 minutes, gratuit.</p>
           </div>
-        </div>
+          <Link href="/dashboard/meetings" className="btn-primary self-start !px-5 !py-2.5">
+            <Video className="h-4 w-4" /> Réserver un appel
+          </Link>
+        </article>
+      </section>
 
-        {cases.length === 0 ? (
-          <div className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
-            <FileText className="w-12 h-12 text-zinc-700" />
-            <div>
-              <p className="text-base font-medium text-zinc-300">Aucun dossier juridique</p>
-              <p className="text-sm text-zinc-600 mt-1">Ouvrez un dossier pour commencer les démarches.</p>
-            </div>
-          </div>
+      <Panel title="Mes dossiers" action={<span className="text-sm text-white/50">{cases.length}</span>}>
+        {cases.length > 0 ? (
+          <ul className="flex flex-col divide-y divide-white/[0.06]">
+            {cases.map((c) => (
+              <li key={c.id} className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 lg:flex-row lg:items-start lg:justify-between">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-medium text-paper">{legalLabel(c.case_type)}</p>
+                  <p className="mt-1 text-[13px] text-white/50">
+                    Ouvert le {formatDate(c.created_at)}
+                    {c.properties?.title ? ` · ${c.properties.title}` : ''}
+                    {c.assigned_notary ? ` · Suivi par ${c.assigned_notary}` : ''}
+                  </p>
+                  {c.description && <p className="mt-2 max-w-3xl text-sm text-white/60">{c.description}</p>}
+                  {c.legal_documents?.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {c.legal_documents.map((d) => (
+                        <a
+                          key={d.id}
+                          href={d.file_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-white/75 hover:bg-white/10"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> {d.name}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <StatusPill status={c.status} />
+              </li>
+            ))}
+          </ul>
         ) : (
-          <div className="flex flex-col gap-4">
-            {cases.map((c) => {
-              const docs = (c.legal_documents ?? []) as any[];
-              const prop = (c as any).properties;
-
-              return (
-                <Card key={c.id}>
-                  <CardHeader>
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <Badge variant="outline">{CASE_TYPE_LABELS[c.case_type] ?? c.case_type}</Badge>
-                          <StatusBadge status={c.status} />
-                        </div>
-                        {prop && (
-                          <p className="text-xs text-zinc-600">
-                            {prop.title} — {prop.wilaya}
-                          </p>
-                        )}
-                      </div>
-                      {c.assigned_notary && (
-                        <div className="text-right">
-                          <p className="text-xs text-zinc-500">Notaire assigné</p>
-                          <p className="text-xs font-medium text-white">{c.assigned_notary}</p>
-                        </div>
-                      )}
-                    </div>
-                  </CardHeader>
-
-                  <CardContent className="flex flex-col gap-4">
-                    {c.description && (
-                      <p className="text-sm text-zinc-400">{c.description}</p>
-                    )}
-
-                    {/* Documents */}
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <p className="text-xs text-zinc-500 uppercase tracking-wider">
-                          Documents ({docs.length})
-                        </p>
-                        <button className="text-xs text-zinc-500 hover:text-white flex items-center gap-1.5 transition-colors">
-                          <Upload className="w-3.5 h-3.5" /> Ajouter
-                        </button>
-                      </div>
-
-                      {docs.length === 0 ? (
-                        <div className="border border-dashed border-zinc-800 p-4 text-center">
-                          <p className="text-xs text-zinc-600">Aucun document joint</p>
-                          <button className="text-xs text-zinc-400 hover:text-white mt-1 transition-colors">
-                            Glisser-déposer ou cliquer pour ajouter
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col gap-1.5">
-                          {docs.map((doc: any) => (
-                            <div
-                              key={doc.id}
-                              className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950 border border-zinc-800 hover:border-zinc-700 transition-colors group"
-                            >
-                              <FileText className="w-4 h-4 text-zinc-600 shrink-0" />
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm text-zinc-300 truncate">{doc.name}</p>
-                                <p className="text-xs text-zinc-600">{formatDate(doc.uploaded_at)}</p>
-                              </div>
-                              <button className="opacity-0 group-hover:opacity-100 transition-opacity">
-                                <Download className="w-4 h-4 text-zinc-400 hover:text-white" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Opened date */}
-                    <p className="text-xs text-zinc-700">
-                      Dossier ouvert le {formatDate(c.created_at)}
-                    </p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+          <EmptyState
+            icon={FileText}
+            title="Aucun dossier ouvert"
+            text="Choisissez une démarche ci-dessus. Un juriste vous rappelle sous 48 heures et vous dit exactement quels papiers réunir."
+          >
+            <OpenCaseButton className="btn-lg" />
+          </EmptyState>
         )}
-      </div>
+      </Panel>
     </div>
   );
 }

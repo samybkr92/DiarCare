@@ -1,7 +1,7 @@
 'use client';
 // components/landing/FloatingCTA.tsx — glass pill with a violet glow, floating at the
 // bottom between the hero and the contact section
-import Link from 'next/link';
+import { StartLink } from '@/components/landing/AuthLinks';
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -36,16 +36,15 @@ export function FloatingCTA() {
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-8 opacity-0'
       )}
     >
-      <Link
-        href="/auth/register"
-        className="flex items-center gap-3 whitespace-nowrap rounded-full border border-accent-400/50 bg-zinc-950/90 py-2 pl-2 pr-5 text-sm font-medium text-white transition-colors hover:border-accent-300"
+      <StartLink
+        className="flex items-center gap-3 whitespace-nowrap rounded-full border border-accent-400/50 bg-zinc-950/90 py-2.5 pl-2.5 pr-7 text-base font-medium text-white transition-colors hover:border-accent-300"
         style={{ boxShadow: '0 0 30px rgba(139,124,246,0.35)' }}
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-500">
-          <ArrowRight className="h-4 w-4" />
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-500">
+          <ArrowRight className="h-5 w-5" />
         </span>
-        Demander une estimation
-      </Link>
+        Demander un devis gratuit
+      </StartLink>
     </div>
   );
 }

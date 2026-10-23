@@ -19,12 +19,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    // Create Zoom meeting
-    const zoomMeeting = await createZoomMeeting({
-      topic: title,
-      start_time: scheduled_at,
-      duration: duration_minutes,
-    });
+    // Zoom is optional: without credentials the team adds the link by hand from the admin area
+    let joinUrl: string | null = null;
+    if (process.env.ZOOM_ACCOUNT_ID && process.env.ZOOM_CLIENT_ID && process.env.ZOOM_CLIENT_SECRET) {
+      try {
+        const zoomMeeting = await createZoomMeeting({ topic: title, start_time: scheduled_at, duration: duration_minutes });
+        joinUrl = zoomMeeting.join_url;
+      } catch {
+        joinUrl = null;
+      }
+    }
 
     // Store in DB
     const { data, error } = await supabase
@@ -35,7 +39,7 @@ export async function POST(req: NextRequest) {
         title,
         scheduled_at,
         duration_minutes,
-        meeting_url: zoomMeeting.join_url,
+        meeting_url: joinUrl,
         status: 'scheduled',
       })
       .select()
@@ -43,7 +47,7 @@ export async function POST(req: NextRequest) {
 
     if (error) throw error;
 
-    return NextResponse.json({ meeting: data, zoom: { join_url: zoomMeeting.join_url } });
+    return NextResponse.json({ meeting: data });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }

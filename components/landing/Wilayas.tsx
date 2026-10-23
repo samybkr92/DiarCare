@@ -1,6 +1,6 @@
 // components/landing/Wilayas.tsx — one card per wilaya; on scroll each card pins
 // and the next one slides over it, the previous shrinking back into the stack
-import Link from 'next/link';
+import { StartLink } from '@/components/landing/AuthLinks';
 import { ArrowRight } from 'lucide-react';
 import { AlgerScene, BejaiaScene, KabylieScene } from '@/components/landing/WilayaScenes';
 
@@ -65,10 +65,10 @@ export function Wilayas() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/auth/register" className="btn-primary mt-6">
+                <StartLink className="btn-primary mt-6">
                   Un bien à {w.name.charAt(0) + w.name.slice(1).toLowerCase()} ?
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </StartLink>
               </div>
             </div>
             <div className="grain relative aspect-[4/5] md:aspect-auto">

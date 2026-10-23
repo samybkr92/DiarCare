@@ -1,6 +1,7 @@
 'use client';
 // components/landing/StickyNav.tsx — compact bar that takes over once the hero scrolls away
-import Link from 'next/link';
+import { Logo } from '@/components/brand/Logo';
+import { AccountLink, StartLink } from '@/components/landing/AuthLinks';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -29,9 +30,9 @@ export function StickyNav() {
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       )}
     >
-      <nav className="mx-auto flex max-w-[1600px] items-center justify-between rounded-full bg-zinc-950/95 py-2 pl-6 pr-2 ring-1 ring-white/10">
-        <a href="#" className="font-wide text-lg text-paper">
-          DIARCARE
+      <nav className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 rounded-full bg-zinc-950/95 py-2 pl-3 pr-2 ring-1 ring-white/10 sm:pl-4">
+        <a href="#" aria-label="DiarCare — haut de page">
+          <Logo size={32} />
         </a>
         <div className="hidden items-center gap-7 text-[13px] text-white/65 md:flex">
           {LINKS.map((l) => (
@@ -40,9 +41,10 @@ export function StickyNav() {
             </a>
           ))}
         </div>
-        <Link href="/auth/register" className="btn-primary !px-5 !py-2 !text-[13px]">
-          Estimation
-        </Link>
+        <div className="flex items-center gap-2">
+          <AccountLink className="hidden rounded-full px-4 py-3 text-sm text-white/75 transition-colors hover:text-white sm:inline-flex" />
+          <StartLink className="btn-primary !px-6 !py-3 !text-[15px]">Devis gratuit</StartLink>
+        </div>
       </nav>
     </div>
   );

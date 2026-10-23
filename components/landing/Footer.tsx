@@ -1,5 +1,6 @@
 // components/landing/Footer.tsx
-import Link from 'next/link';
+import { Logo } from '@/components/brand/Logo';
+import { AccountLink } from '@/components/landing/AuthLinks';
 
 const LINKS = [
   { label: 'Services', href: '#services' },
@@ -13,7 +14,7 @@ export function Footer() {
     <footer className="mx-auto max-w-[1600px] px-4 py-10 sm:px-8">
       <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-wide text-3xl">DIARCARE</p>
+          <Logo size={44} />
           <p className="mt-2 max-w-xs text-sm text-white/55">Gestion, rénovation et protection des maisons de la diaspora algérienne.</p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -22,9 +23,7 @@ export function Footer() {
               {l.label}
             </a>
           ))}
-          <Link href="/auth/login" className="text-white/65 transition-colors hover:text-white">
-            Espace client
-          </Link>
+          <AccountLink guestLabel="Espace client" className="text-white/65 transition-colors hover:text-white" />
         </nav>
       </div>
       <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:justify-between">
