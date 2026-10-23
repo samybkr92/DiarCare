@@ -1,5 +1,5 @@
 'use client';
-// components/landing/FloatingCTA.tsx — glass pill with a violet glow, floating at the
+// components/landing/FloatingCTA.tsx — glass pill with a soft glow, floating at the
 // bottom between the hero and the contact section
 import { StartLink } from '@/components/landing/AuthLinks';
 import { useEffect, useState } from 'react';
@@ -38,9 +38,9 @@ export function FloatingCTA() {
     >
       <StartLink
         className="flex items-center gap-3 whitespace-nowrap rounded-full border border-accent-400/50 bg-zinc-950/90 py-2.5 pl-2.5 pr-7 text-base font-medium text-white transition-colors hover:border-accent-300"
-        style={{ boxShadow: '0 0 30px rgba(139,124,246,0.35)' }}
+        style={{ boxShadow: '0 0 30px rgba(255,255,255,0.12)' }}
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-500">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink">
           <ArrowRight className="h-5 w-5" />
         </span>
         Demander un devis gratuit

@@ -33,8 +33,8 @@ type Key = {
   cloud: string;
 };
 
-const NIGHT: Key = { e: -18, sky: ['#010207', '#03050d', '#060a18', '#0b1124', '#121a33'], bright: 0.3, sat: 0.6, warm: 0, lit: 1, stars: 1, clouds: 0.08, cloud: '#1a2140' };
-const NAUTICAL = (e: number): Key => ({ e, sky: ['#02040d', '#071029', '#0f1a45', '#1b2659', '#283163'], bright: 0.34, sat: 0.65, warm: 0, lit: 1, stars: 0.8, clouds: 0.1, cloud: '#232b52' });
+const NIGHT: Key = { e: -18, sky: ['#000000', '#020203', '#050608', '#0a0b0e', '#121418'], bright: 0.3, sat: 0.6, warm: 0, lit: 1, stars: 1, clouds: 0.08, cloud: '#1c1d22' };
+const NAUTICAL = (e: number): Key => ({ e, sky: ['#010103', '#04060d', '#0a0f1e', '#141b2e', '#20283d'], bright: 0.34, sat: 0.65, warm: 0, lit: 1, stars: 0.8, clouds: 0.1, cloud: '#25272e' });
 const MIDDAY: Key = { e: 55, sky: ['#1c6bd4', '#3a88e5', '#67a7ee', '#9cc8f4', '#d0e6f8'], bright: 1.03, sat: 1.06, warm: 0, lit: 0, stars: 0, clouds: 0.9, cloud: '#ffffff' };
 const MORNING_BLUE: Key = { e: 20, sky: ['#2c79d6', '#4c94e5', '#7ab3ef', '#acd1f5', '#dbebf8'], bright: 1, sat: 1.02, warm: 0, lit: 0, stars: 0, clouds: 0.9, cloud: '#ffffff' };
 
@@ -42,8 +42,8 @@ const MORNING: Key[] = [
   { ...NIGHT, e: -90 },
   NIGHT,
   NAUTICAL(-12),
-  { e: -6, sky: ['#0d1849', '#20337a', '#4a4f96', '#8c6e9d', '#d9968a'], bright: 0.44, sat: 0.75, warm: 0.05, lit: 0.95, stars: 0.35, clouds: 0.35, cloud: '#6b5c8f' },
-  { e: -2, sky: ['#1e3a80', '#3f5fa9', '#8a87b8', '#f0a07a', '#ffb46e'], bright: 0.55, sat: 0.85, warm: 0.15, lit: 0.8, stars: 0.08, clouds: 0.6, cloud: '#f2a98e' },
+  { e: -6, sky: ['#0d1849', '#20337a', '#3e5592', '#877e8d', '#d9968a'], bright: 0.44, sat: 0.75, warm: 0.05, lit: 0.95, stars: 0.35, clouds: 0.35, cloud: '#726e7d' },
+  { e: -2, sky: ['#1e3a80', '#3f5fa9', '#8c9cbf', '#f0a07a', '#ffb46e'], bright: 0.55, sat: 0.85, warm: 0.15, lit: 0.8, stars: 0.08, clouds: 0.6, cloud: '#f2a98e' },
   { e: 2, sky: ['#3b6cb8', '#6f97cf', '#e6b49a', '#ff9e5e', '#ffc777'], bright: 0.76, sat: 0.95, warm: 0.28, lit: 0.35, stars: 0, clouds: 0.75, cloud: '#ffd3b8' },
   { e: 8, sky: ['#3f85d4', '#68a3e0', '#a9c7e6', '#f2cfae', '#ffe0b3'], bright: 0.92, sat: 1, warm: 0.12, lit: 0.05, stars: 0, clouds: 0.85, cloud: '#fff1e6' },
   MORNING_BLUE,
@@ -55,10 +55,10 @@ const EVENING: Key[] = [
   { ...NIGHT, e: -90 },
   NIGHT,
   NAUTICAL(-12),
-  { e: -6, sky: ['#0b1340', '#1d2366', '#3b2f78', '#6b3f78', '#a3566e'], bright: 0.44, sat: 0.75, warm: 0.08, lit: 1, stars: 0.4, clouds: 0.35, cloud: '#5a3f6e' },
-  { e: -2, sky: ['#1c2a6b', '#3f3586', '#8e4f8a', '#e3735a', '#f29a5a'], bright: 0.56, sat: 0.85, warm: 0.25, lit: 0.85, stars: 0.1, clouds: 0.6, cloud: '#e98a78' },
-  { e: 2, sky: ['#2f4f9e', '#6b5fa8', '#d77a85', '#ff7f4a', '#ffaa55'], bright: 0.72, sat: 0.95, warm: 0.38, lit: 0.4, stars: 0, clouds: 0.75, cloud: '#ffb59a' },
-  { e: 8, sky: ['#3a7bcc', '#6a96d6', '#c9b6c8', '#f7b48a', '#ffcf94'], bright: 0.9, sat: 1, warm: 0.18, lit: 0.06, stars: 0, clouds: 0.85, cloud: '#ffe6d2' },
+  { e: -6, sky: ['#0b1340', '#1d2366', '#25306b', '#605364', '#a3566e'], bright: 0.44, sat: 0.75, warm: 0.08, lit: 1, stars: 0.4, clouds: 0.35, cloud: '#584f5e' },
+  { e: -2, sky: ['#1c2a6b', '#2d3d80', '#786577', '#e3735a', '#f29a5a'], bright: 0.56, sat: 0.85, warm: 0.25, lit: 0.85, stars: 0.1, clouds: 0.6, cloud: '#e98a78' },
+  { e: 2, sky: ['#2f4f9e', '#5d73a8', '#d77a85', '#ff7f4a', '#ffaa55'], bright: 0.72, sat: 0.95, warm: 0.38, lit: 0.4, stars: 0, clouds: 0.75, cloud: '#ffb59a' },
+  { e: 8, sky: ['#3a7bcc', '#6a96d6', '#cdbcb8', '#f7b48a', '#ffcf94'], bright: 0.9, sat: 1, warm: 0.18, lit: 0.06, stars: 0, clouds: 0.85, cloud: '#ffe6d2' },
   { ...MORNING_BLUE, e: 20 },
   MIDDAY,
   { ...MIDDAY, e: 90 },
@@ -108,12 +108,12 @@ export function skyAt(date: Date) {
 
   // text over the sky: dark by day, light by night; the black wordmark gets a moonlit edge at night
   const day = clamp((e + 1) / 2);
-  vars['--hero-ink'] = mixHex('#f3f1ec', '#0b0e1f', day);
-  vars['--hero-ink-soft'] = mixHex('#c9c6d6', '#2a3050', day);
+  vars['--hero-ink'] = mixHex('#f3f1ec', '#0b0b0b', day);
+  vars['--hero-ink-soft'] = mixHex('#cfcfcf', '#2a2a2a', day);
   vars['--word-edge'] = `rgba(243,241,236,${(0.32 * (1 - day)).toFixed(3)})`;
 
   // street band under the house on phones: the street colour under the same light
-  const street = hexToRgb('#3b4056').map((v) => Math.round(v * mix(a.bright, b.bright, t)));
+  const street = hexToRgb('#47474a').map((v) => Math.round(v * mix(a.bright, b.bright, t)));
   vars['--band'] = `rgb(${street.join(',')})`;
 
   const phase = e < -6 ? 'night' : e < 4 ? (morning ? 'dawn' : 'dusk') : 'day';

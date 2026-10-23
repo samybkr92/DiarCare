@@ -79,13 +79,13 @@ export function AlgerScene({ uid, className }: { uid: string; className?: string
       uid={uid}
       className={className}
       label="Illustration de la Casbah d’Alger et du Maqam Echahid au crépuscule"
-      sky={['#141c63', '#272d86', '#4b3793', '#a24f86', '#e98a6a']}
+      sky={['#33343a', '#4b4c54', '#5b5961', '#736b70', '#e98a6a']}
       stops={[0, 0.3, 0.5, 0.66, 0.78]}
       starSeed={3}
       starMaxY={380}
     >
       {/* sea on the left, under the hill */}
-      <rect x="0" y="560" width="640" height="240" fill="#1d2a73" />
+      <rect x="0" y="560" width="640" height="240" fill="#3e3f46" />
       <rect x="0" y="560" width="640" height="3" fill="#f2b08a" opacity="0.5" />
       <g fill="#f2b08a" opacity="0.35">
         <rect x="40" y="590" width="120" height="3" rx="1.5" />
@@ -96,7 +96,7 @@ export function AlgerScene({ uid, className }: { uid: string; className?: string
       {/* the hill */}
       <path
         d={`M0 800 L0 ${hillY(0)} ${Array.from({ length: 33 }, (_, i) => `L${i * 20} ${hillY(i * 20)}`).join(' ')} L640 800 Z`}
-        fill="#22296b"
+        fill="#3e3e44"
       />
 
       {/* Maqam Echahid: three concrete palm leaves around a flame */}
@@ -115,8 +115,8 @@ export function AlgerScene({ uid, className }: { uid: string; className?: string
           <rect x={h.x} y={h.y} width={h.w} height={h.h} fill="#efe9df" />
           <rect x={h.x + h.w * 0.65} y={h.y} width={h.w * 0.35} height={h.h} fill="#000" opacity="0.13" />
           <rect x={h.x} y={h.y - 3} width={h.w} height="3" fill="#d8d0c2" />
-          <rect x={h.x + 5} y={h.y + 6} width="5" height="7" fill={h.lit[0] ? '#ffc35a' : '#2a3060'} />
-          <rect x={h.x + h.w * 0.45} y={h.y + 8} width="5" height="7" fill={h.lit[1] ? '#ffc35a' : '#2a3060'} />
+          <rect x={h.x + 5} y={h.y + 6} width="5" height="7" fill={h.lit[0] ? '#ffc35a' : '#3d3e42'} />
+          <rect x={h.x + h.w * 0.45} y={h.y + 8} width="5" height="7" fill={h.lit[1] ? '#ffc35a' : '#3d3e42'} />
         </g>
       ))}
 
@@ -151,19 +151,19 @@ export function KabylieScene({ uid, className }: { uid: string; className?: stri
       uid={uid}
       className={className}
       label="Illustration d’un village kabyle sous le Djurdjura au coucher du soleil"
-      sky={['#33307f', '#6e3d8b', '#c9566f', '#ee7f47', '#f9b45c']}
+      sky={['#4d4d54', '#5d5860', '#c9566f', '#ee7f47', '#f9b45c']}
       stops={[0, 0.2, 0.36, 0.48, 0.58]}
       starSeed={9}
       starMaxY={180}
     >
       {/* Djurdjura */}
-      <path d="M0 420 L90 300 L160 350 L260 210 L350 320 L430 250 L520 340 L590 290 L640 320 L640 520 L0 520 Z" fill="#3a3a86" />
-      <g fill="#f3e9f2" opacity="0.8">
+      <path d="M0 420 L90 300 L160 350 L260 210 L350 320 L430 250 L520 340 L590 290 L640 320 L640 520 L0 520 Z" fill="#55555c" />
+      <g fill="#dcdadc" opacity="0.8">
         <path d="M260 210 L228 256 L246 250 L262 266 L278 248 L296 256 Z" />
         <path d="M430 250 L404 286 L420 282 L432 294 L446 280 L458 286 Z" />
         <path d="M90 300 L68 330 L82 326 L92 336 L104 324 L114 330 Z" />
       </g>
-      <path d="M0 470 C120 430 220 470 330 440 C430 414 530 450 640 430 L640 560 L0 560 Z" fill="#2c3172" />
+      <path d="M0 470 C120 430 220 470 330 440 C430 414 530 450 640 430 L640 560 L0 560 Z" fill="#45464c" />
 
       {/* the ridge the village sits on */}
       <path d="M0 800 L0 560 C80 540 70 470 160 456 C260 440 300 450 400 448 C480 446 520 490 640 520 L640 800 Z" fill="#26493b" />
@@ -214,7 +214,7 @@ export function BejaiaScene({ uid, className }: { uid: string; className?: strin
       uid={uid}
       className={className}
       label="Illustration du phare du Cap Carbon à Béjaïa sous la lune"
-      sky={['#0b1450', '#16237a', '#26318f', '#3f3d9a', '#6a4b98']}
+      sky={['#27282d', '#3e3f47', '#4e4f58', '#5f5f67', '#68656c']}
       stops={[0, 0.25, 0.42, 0.54, 0.62]}
       starSeed={6}
       starMaxY={420}
@@ -224,10 +224,10 @@ export function BejaiaScene({ uid, className }: { uid: string; className?: strin
       <circle cx="470" cy="150" r="38" fill="#f6efe3" />
 
       {/* Gouraya in the distance */}
-      <path d="M260 500 C340 400 420 380 500 420 C560 450 600 430 640 410 L640 500 Z" fill="#1c2466" />
+      <path d="M260 500 C340 400 420 380 500 420 C560 450 600 430 640 410 L640 500 Z" fill="#38393f" />
 
       {/* sea */}
-      <rect x="0" y="500" width="640" height="300" fill="#16206a" />
+      <rect x="0" y="500" width="640" height="300" fill="#37383f" />
       <g fill="#f6efe3">
         {[512, 530, 552, 578, 610, 648, 692].map((y, i) => (
           <rect key={y} x={470 - (14 + i * 9)} y={y} width={(14 + i * 9) * 2} height="3" rx="1.5" opacity={0.6 - i * 0.06} />
@@ -239,7 +239,7 @@ export function BejaiaScene({ uid, className }: { uid: string; className?: strin
       <path d="M118 318 L0 270 L0 300 Z" fill="#ffd27a" opacity="0.12" />
 
       {/* the cape */}
-      <path d="M0 800 L0 380 L50 352 L150 360 L210 410 L250 470 L300 520 L330 600 L320 700 L360 800 Z" fill="#1f2d4a" />
+      <path d="M0 800 L0 380 L50 352 L150 360 L210 410 L250 470 L300 520 L330 600 L320 700 L360 800 Z" fill="#2e3032" />
       <path d="M150 360 L210 410 L250 470 L300 520 L330 600 L320 700 L360 800 L300 800 L290 690 L280 590 L230 520 L190 450 Z" fill="#000" opacity="0.2" />
       <path d="M0 380 L50 352 L150 360 L160 372 L60 372 L0 400 Z" fill="#2c4a3d" />
 
@@ -249,15 +249,15 @@ export function BejaiaScene({ uid, className }: { uid: string; className?: strin
       <rect x="74" y="342" width="8" height="10" fill="#ffc35a" />
       <rect x="104" y="270" width="28" height="64" fill="#f6efe3" />
       <rect x="120" y="270" width="12" height="64" fill="#000" opacity="0.1" />
-      <rect x="100" y="262" width="36" height="8" fill="#14183d" />
+      <rect x="100" y="262" width="36" height="8" fill="#232427" />
       <rect x="108" y="244" width="20" height="18" fill="#ffd27a" />
-      <path d="M104 244 L132 244 L118 232 Z" fill="#14183d" />
+      <path d="M104 244 L132 244 L118 232 Z" fill="#232427" />
       <circle cx="118" cy="253" r="26" fill="#ffd27a" opacity="0.25" />
 
       {/* fishing boat with its lamp */}
       <g transform="translate(420 600)">
-        <path d="M0 0 L70 0 L60 14 L8 14 Z" fill="#0f1440" />
-        <rect x="30" y="-28" width="3" height="28" fill="#0f1440" />
+        <path d="M0 0 L70 0 L60 14 L8 14 Z" fill="#222327" />
+        <rect x="30" y="-28" width="3" height="28" fill="#222327" />
         <circle cx="31" cy="-30" r="4" fill="#ffd27a" />
         <rect x="16" y="20" width="40" height="2" fill="#ffd27a" opacity="0.4" />
       </g>

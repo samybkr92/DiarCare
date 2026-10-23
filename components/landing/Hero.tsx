@@ -17,7 +17,7 @@ const TABS = [
   { href: '#services', label: 'Papiers', icon: FileText },
 ];
 
-const glass = 'bg-[#0b0e1f]/55 ring-1 ring-white/15';
+const glass = 'bg-black/55 ring-1 ring-white/15';
 // daylight drawing, darkened and warmed by the hour
 const lightStyle: CSSProperties = { filter: 'brightness(var(--hs-bright)) saturate(var(--hs-sat)) sepia(var(--hs-warm))' };
 const litStyle: CSSProperties = { opacity: 'var(--hs-lit)' };
@@ -107,9 +107,9 @@ export function Hero({ heure }: { heure?: string }) {
             >
               <UserRound className="h-4 w-4" />
             </AccountLink>
-            <StartLink className="hidden h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent-100 lg:inline-flex">
+            <StartLink className="hidden h-12 items-center gap-3 rounded-full bg-white pl-5 pr-1.5 text-[14px] font-semibold text-ink transition-colors hover:bg-accent-200 lg:inline-flex">
               Devis gratuit
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-600 text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </StartLink>

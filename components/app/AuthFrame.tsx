@@ -2,13 +2,13 @@
 import Link from 'next/link';
 import { ArrowLeft, Camera, Clock, ShieldCheck } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
-import { HouseScene } from '@/components/landing/HouseScene';
+import { LiveScene } from '@/components/landing/LiveScene';
 
 export function AuthFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-zinc-950">
       <aside className="relative hidden w-[46%] overflow-hidden lg:block">
-        <HouseScene uid="auth" palette="night" viewBox="420 120 900 880" className="absolute inset-0" />
+        <LiveScene uid="auth" viewBox="420 120 900 880" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
         <div className="relative z-10 flex h-full flex-col justify-between p-12">
           <Link href="/" aria-label="DiarCare — accueil">
@@ -36,7 +36,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
 
       <main className="flex flex-1 flex-col">
         <div className="relative h-40 overflow-hidden sm:h-52 lg:hidden">
-          <HouseScene uid="auth-m" palette="night" viewBox="300 300 1100 600" className="absolute inset-0" />
+          <LiveScene uid="auth-m" viewBox="300 300 1100 600" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-zinc-950" />
           <Link href="/" aria-label="DiarCare — accueil" className="absolute left-5 top-5">
             <Logo size={30} />
