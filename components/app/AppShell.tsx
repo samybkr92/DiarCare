@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-  Building2, Camera, ChevronsLeft, ChevronsRight, FileText, Hammer, Home, Inbox,
+  Building2, Camera, ChevronsLeft, ChevronsRight, FileText, Globe, Hammer, Home, Inbox,
   KeyRound, LayoutGrid, LogOut, MoreHorizontal, Plus, Settings, Users, Video, Wallet, Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -179,6 +179,17 @@ export function AppShell({
             </div>
           )}
           <Link
+            href="/?site=1"
+            title={collapsed ? 'Voir le site' : undefined}
+            className={cn(
+              'flex items-center gap-3 rounded-xl py-2.5 text-[15px] text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white',
+              collapsed ? 'justify-center' : 'px-3'
+            )}
+          >
+            <Globe className="h-5 w-5 shrink-0" />
+            {!collapsed && 'Voir le site'}
+          </Link>
+          <Link
             href={settingsHref}
             title={collapsed ? 'Paramètres' : undefined}
             aria-current={isActive(pathname, settingsHref) ? 'page' : undefined}
@@ -323,6 +334,10 @@ export function AppShell({
             <Link href={settingsHref} className="flex flex-col gap-3 rounded-2xl bg-zinc-950 p-4 ring-1 ring-white/[0.06]">
               <Settings className="h-5 w-5 text-accent-300" />
               <span className="text-[15px] text-paper">Paramètres</span>
+            </Link>
+            <Link href="/?site=1" className="col-span-2 flex items-center gap-3 rounded-2xl bg-zinc-950 p-4 ring-1 ring-white/[0.06]">
+              <Globe className="h-5 w-5 text-accent-300" />
+              <span className="text-[15px] text-paper">Voir le site</span>
             </Link>
           </div>
           <div className="flex items-center justify-between rounded-2xl bg-zinc-950 p-4 ring-1 ring-white/[0.06]">
