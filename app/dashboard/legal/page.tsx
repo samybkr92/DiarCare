@@ -39,7 +39,7 @@ export default async function LegalPage() {
     <div className="flex flex-col gap-6 lg:gap-8">
       <PageHeader
         title="Papiers"
-        subtitle="Actes, succession, impôts, procuration : nous avançons avec des notaires et avocats de confiance, vous suivez tout ici."
+        subtitle="Actes, succession, impôts, procuration : nous suivons vos démarches sur place, vous suivez tout ici."
         actions={<OpenCaseButton className="btn-lg shadow-glow" />}
       />
 
@@ -67,7 +67,7 @@ export default async function LegalPage() {
           </span>
           <div className="flex-1">
             <h2 className="font-wide text-base text-paper">Vous ne savez pas par où commencer ?</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-white/65">Expliquez-nous la situation en appel vidéo : 30 minutes, gratuit.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/65">Expliquez-nous la situation lors d’un appel vidéo.</p>
           </div>
           <Link href="/dashboard/meetings" className="btn-primary self-start !px-5 !py-2.5">
             <Video className="h-4 w-4" /> Réserver un appel
@@ -112,7 +112,7 @@ export default async function LegalPage() {
           <EmptyState
             icon={FileText}
             title="Aucun dossier ouvert"
-            text="Choisissez une démarche ci-dessus. Un juriste vous rappelle sous 48 heures et vous dit exactement quels papiers réunir."
+            text="Choisissez une démarche ci-dessus. Nous vous recontactons pour vous dire quels papiers réunir."
           >
             <OpenCaseButton className="btn-lg" />
           </EmptyState>

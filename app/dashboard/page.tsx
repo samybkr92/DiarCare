@@ -81,7 +81,7 @@ export default async function HomePage() {
           </div>
           <ul className="grid gap-3 text-sm text-white/65 sm:grid-cols-3">
             {[
-              { icon: Clock, text: 'Réponse sous 2 heures' },
+              { icon: Clock, text: 'Devis gratuit, sans engagement' },
               { icon: Camera, text: 'Photos à chaque passage' },
               { icon: ShieldCheck, text: 'Vous payez à la validation' },
             ].map(({ icon: Icon, text }) => (
@@ -138,7 +138,7 @@ export default async function HomePage() {
             <EmptyState
               icon={Inbox}
               title="Aucune demande pour l’instant"
-              text="Une visite, un ménage, un devis de travaux ? Décrivez votre besoin, l’équipe vous répond sous 2 heures."
+              text="Une visite, un ménage, un devis de travaux ? Décrivez votre besoin, l’équipe vous envoie un devis gratuit."
             >
               <RequestButton className="btn-lg">Demander un devis gratuit</RequestButton>
             </EmptyState>
@@ -152,8 +152,8 @@ export default async function HomePage() {
                 Une question sur un devis, une photo ou un papier ? Écrivez-nous ou parlons-en en vidéo.
               </p>
               <ul className="flex flex-col gap-2 text-sm text-white/65">
-                <li className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-accent-300" /> Réponse sous 2 heures</li>
-                <li className="flex items-center gap-2.5"><CalendarClock className="h-4 w-4 text-accent-300" /> Appel vidéo de 30 minutes, gratuit</li>
+                <li className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-accent-300" /> Devis gratuit, sans engagement</li>
+                <li className="flex items-center gap-2.5"><CalendarClock className="h-4 w-4 text-accent-300" /> Appel vidéo sur rendez-vous</li>
               </ul>
               <div className="mt-auto flex flex-col gap-2">
                 <Link href="/dashboard/meetings" className="btn-primary w-full !py-3.5">Réserver un appel</Link>

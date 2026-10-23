@@ -15,6 +15,9 @@
     border-color: rgba(255, 255, 255, 0.08);
   }
 
+  /* nothing may push the page wider than the screen (phones would zoom out to fit it) */
+  html, body { overflow-x: clip; }
+
   /* Lenis smooth scroll */
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }

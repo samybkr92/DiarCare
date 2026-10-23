@@ -56,7 +56,7 @@ export default async function MeetingsPage() {
     <div className="flex flex-col gap-6 lg:gap-8">
       <PageHeader
         title="Rendez-vous"
-        subtitle="Un appel vidéo avec l’équipe pour un projet, un souci ou simplement faire le point. 30 minutes, gratuit."
+        subtitle="Un appel vidéo avec l’équipe pour un projet, un souci ou simplement faire le point."
         actions={<BookCallButton className="btn-lg shadow-glow" />}
       />
 
