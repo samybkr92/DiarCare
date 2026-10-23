@@ -15,7 +15,7 @@ import { LandingAuth } from '@/components/landing/AuthLinks';
 import { createClient } from '@/lib/supabase/server';
 import { homeForUser } from '@/lib/auth';
 
-export default async function LandingPage() {
+export default async function LandingPage({ searchParams }: { searchParams: { heure?: string } }) {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const home = user ? await homeForUser(supabase, user.id) : null;
@@ -26,7 +26,7 @@ export default async function LandingPage() {
       <ScrollExperience />
       <StickyNav />
       <main>
-        <Hero />
+        <Hero heure={searchParams.heure} />
         <Intro />
         <Marquee />
         <Services />
