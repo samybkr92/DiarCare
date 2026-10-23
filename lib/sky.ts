@@ -122,8 +122,8 @@ export function skyFor({ elevation: e, hourAngle }: SunState) {
   vars['--sun-x'] = `${Math.round(800 + clamp(hourAngle / 105, -1, 1) * 640)}px`;
   vars['--sun-y'] = `${Math.round(585 - (clamp(e, -10, 75) / 75) * 500)}px`;
   vars['--sun-o'] = clamp((e + 3) / 4).toFixed(3);
-  vars['--sun-glow'] = mixHex('#ff8a3d', '#fff2c2', low);
-  vars['--sun-core'] = mixHex('#ffc777', '#fffbea', low);
+  vars['--sun-glow'] = mixHex('#ff8a3d', '#ffd23f', low);
+  vars['--sun-core'] = mixHex('#ffc777', '#ffd60a', low);
   vars['--moon-o'] = clamp((-e - 4) / 6).toFixed(3);
   vars['--sun-rays'] = clamp((e - 12) / 20).toFixed(3);
   // on narrow screens a high sun drops a little, below the text under the wordmark
