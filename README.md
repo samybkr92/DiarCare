@@ -89,3 +89,34 @@ Accédez ensuite à [http://localhost:3000](http://localhost:3000).
 ### Système de Permission & Sécurité (PostgreSQL RLS)
 * **Clients :** Ne voient que leurs propres propriétés, chantiers, dossiers juridiques et factures.
 * **Admins :** Accès de supervision sur l'ensemble des 3 wilayas, dispatch des artisans partenaires et autorisations financières.
+
+## Identité visuelle
+
+La landing page et l'application partagent un seul système, défini dans
+`app/globals.css` et `tailwind.config.ts` :
+
+| Rôle | Valeur |
+| --- | --- |
+| Fond | `#050505` (noir) |
+| Texte | `#f4efea` (`bone`) |
+| Crimson | `#9E0B0F` / `#DC2626` |
+| Bronze | `#D4AF37` |
+| Titres | Instrument Serif (`font-display`), romain et italique |
+| Texte / UI | Manrope (`font-sans`) |
+
+Classes partagées : `.btn-primary` (bouton crimson à halo), `.btn-glass` (bouton
+verre à bord rouge lumineux), `.glass-card`, `.media-frame`, `.arch` (masque en
+arche), `.section-label`, `.heading-lg`.
+
+### Images
+
+Toutes les images de la landing sont déclarées dans `lib/media.ts` et servies
+depuis `public/media/` en WebP :
+
+- `house-*` : les trois photographies de référence fournies par le client ;
+- `hero-*` et `chapter-*`, ainsi que `house-stairs` : générées avec Higgsfield
+  (Nano Banana Pro, 2K) en utilisant ces photographies comme références.
+
+Pour ajouter une vidéo Higgsfield au hero, déposer le fichier dans
+`public/media/hero.mp4` et renseigner `HERO_VIDEO` dans `lib/media.ts` ;
+l'image du hero reste utilisée comme poster.

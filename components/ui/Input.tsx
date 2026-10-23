@@ -20,7 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           className={cn(
-            'w-full bg-zinc-900 border border-zinc-800 text-zinc-100',
+            'w-full bg-zinc-900 border border-crimson-900/30 text-zinc-100',
             'placeholder:text-zinc-600 px-4 py-2.5 text-sm',
             'focus:border-zinc-600 focus:outline-none transition-colors',
             error && 'border-red-900',
@@ -51,7 +51,7 @@ export function Select({ label, error, options, className, ...props }: SelectPro
       )}
       <select
         className={cn(
-          'w-full bg-zinc-900 border border-zinc-800 text-zinc-100',
+          'w-full bg-zinc-900 border border-crimson-900/30 text-zinc-100',
           'px-4 py-2.5 text-sm focus:border-zinc-600 focus:outline-none transition-colors',
           error && 'border-red-900',
           className
