@@ -11,9 +11,17 @@ import { Contact } from '@/components/landing/Contact';
 import { Footer } from '@/components/landing/Footer';
 import { FloatingCTA } from '@/components/landing/FloatingCTA';
 import { ScrollExperience } from '@/components/motion/ScrollExperience';
+import { LandingAuth } from '@/components/landing/AuthLinks';
+import { createClient } from '@/lib/supabase/server';
+import { homeForUser } from '@/lib/auth';
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const home = user ? await homeForUser(supabase, user.id) : null;
+
   return (
+    <LandingAuth home={home}>
     <div className="min-h-screen bg-zinc-950 text-paper">
       <ScrollExperience />
       <StickyNav />
@@ -30,5 +38,6 @@ export default function LandingPage() {
       <Footer />
       <FloatingCTA />
     </div>
+    </LandingAuth>
   );
 }

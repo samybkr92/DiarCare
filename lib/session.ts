@@ -1,0 +1,39 @@
+// lib/session.ts — the signed-in person, read once per request by the app layouts and pages
+import { cache } from 'react';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+
+export type Profile = {
+  id: string;
+  email: string;
+  role: 'client' | 'admin' | 'partner';
+  full_name: string;
+  phone: string | null;
+  country_residence: string;
+};
+
+export const getSession = cache(async () => {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/auth/login');
+
+  const { data } = await supabase
+    .from('users')
+    .select('id, email, role, full_name, phone, country_residence')
+    .eq('id', user.id)
+    .single();
+
+  const profile: Profile = data ?? {
+    id: user.id,
+    email: user.email ?? '',
+    role: 'client',
+    full_name: (user.user_metadata?.full_name as string) || (user.email ?? '').split('@')[0],
+    phone: null,
+    country_residence: 'France',
+  };
+  return { supabase, user, profile };
+});
+
+export function firstName(profile: Profile) {
+  return profile.full_name.trim().split(/\s+/)[0] || 'vous';
+}

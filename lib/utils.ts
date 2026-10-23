@@ -1,19 +1,28 @@
 // lib/utils.ts — Shared utility functions
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// pages render on the server (UTC); clients mostly live in France, so dates are shown in Paris time
+const TZ = 'Europe/Paris';
+const dayFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ });
+const timeFmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+
 export function formatDate(date: string | Date): string {
-  return format(new Date(date), 'dd MMM yyyy', { locale: fr });
+  return dayFmt.format(new Date(date));
+}
+
+export function formatTime(date: string | Date): string {
+  return timeFmt.format(new Date(date));
 }
 
 export function formatDatetime(date: string | Date): string {
-  return format(new Date(date), "dd MMM yyyy 'à' HH:mm", { locale: fr });
+  return `${formatDate(date)} à ${formatTime(date)}`;
 }
 
 export function timeAgo(date: string | Date): string {

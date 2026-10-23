@@ -1,217 +1,119 @@
-// app/admin/ledger/page.tsx — Escrow & Financial Ledger
-import { createClient } from '@/lib/supabase/server';
-import { Topbar } from '@/components/dashboard/Topbar';
-import { Card, CardHeader, CardContent } from '@/components/ui/Card';
-import { StatCard } from '@/components/ui/StatCard';
-import { Badge, StatusBadge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+// app/admin/ledger/page.tsx — Paiements: money signed, paid and still to collect
+import { Banknote, Hammer, Receipt, ShieldCheck, Wallet } from 'lucide-react';
+import { getSession } from '@/lib/session';
+import { categoryLabel } from '@/lib/labels';
 import { formatDate } from '@/lib/utils';
-import { formatEur, formatDzd, eurToDzd } from '@/lib/currency';
-import { formatRipNumber } from '@/lib/payments';
-import {
-  DollarSign, ArrowUpRight, ArrowDownLeft, ShieldCheck,
-  Building, CheckCircle2, Clock, FileCheck
-} from 'lucide-react';
+import { EmptyState, PageHeader, Panel, StatTile, StatusPill } from '@/components/app/ui';
+import { Money } from '@/components/app/Money';
 
-interface LedgerEntry {
+type Reno = {
   id: string;
-  propertyTitle: string;
-  clientName: string;
-  artisanName: string;
-  milestoneTitle: string;
-  amountEur: number;
-  paymentMethod: 'BaridiMob' | 'CCP' | 'Virement';
-  ripOrCcp: string;
-  status: 'held_in_escrow' | 'client_approved' | 'payout_settled';
-  approvedAt?: string;
-}
-
-const MOCK_LEDGER: LedgerEntry[] = [
-  {
-    id: 'LED-001',
-    propertyTitle: 'Villa Hydra — Alger',
-    clientName: 'Karim Mansouri',
-    artisanName: 'Entreprise Travaux Nord',
-    milestoneTitle: 'Achèvement Gros Œuvre & Dalle',
-    amountEur: 4200,
-    paymentMethod: 'BaridiMob',
-    ripOrCcp: '00799999001234567899',
-    status: 'client_approved',
-    approvedAt: '2025-10-10',
-  },
-  {
-    id: 'LED-002',
-    propertyTitle: 'Appartement Centre — Tizi Ouzou',
-    clientName: 'Nadia Ammour',
-    artisanName: 'Mourad Ait-Salem',
-    milestoneTitle: 'Réseau Électrique Encastré',
-    amountEur: 1850,
-    paymentMethod: 'CCP',
-    ripOrCcp: 'CCP 1482930 Clé 45',
-    status: 'payout_settled',
-    approvedAt: '2025-10-04',
-  },
-  {
-    id: 'LED-003',
-    propertyTitle: 'Villa Mer — Béjaïa',
-    clientName: 'Samir Brahimi',
-    artisanName: 'Youcef Bouzid Sanitaire',
-    milestoneTitle: 'Installation Climatisation Gainable',
-    amountEur: 3100,
-    paymentMethod: 'BaridiMob',
-    ripOrCcp: '00788888009876543211',
-    status: 'held_in_escrow',
-  },
-  {
-    id: 'LED-004',
-    propertyTitle: 'Maison Traditionnelle — Tizi Ouzou',
-    clientName: 'Lyes Cherifi',
-    artisanName: 'Entreprise Travaux Nord',
-    milestoneTitle: 'Démolition & Évacuation Gravats',
-    amountEur: 950,
-    paymentMethod: 'BaridiMob',
-    ripOrCcp: '00799999001234567899',
-    status: 'payout_settled',
-    approvedAt: '2025-09-28',
-  },
-];
+  title: string;
+  total_budget_eur: number;
+  spent_eur: number;
+  escrow_status: string;
+  properties: { title: string; owner: { full_name: string } | null } | null;
+};
+type Booking = {
+  id: string;
+  service_category: string;
+  status: string;
+  cost_eur: number;
+  scheduled_date: string;
+  client: { full_name: string } | null;
+};
 
 export default async function LedgerPage() {
-  const totalHeld = MOCK_LEDGER.filter((l) => l.status === 'held_in_escrow').reduce(
-    (acc, l) => acc + l.amountEur,
-    0
-  );
-  const totalToSettle = MOCK_LEDGER.filter((l) => l.status === 'client_approved').reduce(
-    (acc, l) => acc + l.amountEur,
-    0
-  );
-  const totalSettled = MOCK_LEDGER.filter((l) => l.status === 'payout_settled').reduce(
-    (acc, l) => acc + l.amountEur,
-    0
-  );
+  const { supabase } = await getSession();
+  const [{ data: renos }, { data: bookings }] = await Promise.all([
+    supabase
+      .from('renovations')
+      .select('id, title, total_budget_eur, spent_eur, escrow_status, properties(title, owner:users!properties_owner_id_fkey(full_name))')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('service_bookings')
+      .select('id, service_category, status, cost_eur, scheduled_date, client:users!service_bookings_client_id_fkey(full_name)')
+      .gt('cost_eur', 0)
+      .neq('status', 'cancelled')
+      .order('scheduled_date', { ascending: false })
+      .limit(50),
+  ]);
+  const works = (renos ?? []) as unknown as Reno[];
+  const services = (bookings ?? []) as unknown as Booking[];
+
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + Number(b || 0), 0);
+  const signed = sum(works.map((w) => w.total_budget_eur));
+  const paid = sum(works.map((w) => w.spent_eur));
+  const toValidate = works.filter((w) => w.escrow_status === 'pending_approval').length;
+  const billed = sum(services.filter((s) => s.status === 'completed').map((s) => s.cost_eur));
+  const toCollect = sum(services.filter((s) => s.status !== 'completed').map((s) => s.cost_eur));
 
   return (
-    <div className="flex flex-col h-full overflow-hidden">
-      <Topbar
-        title="Grand Livre & DiarEscrow™"
-        subtitle="Gestion des fonds séquestres, déblocages et virements artisans (Dinar / Euro)"
-      />
+    <div className="flex flex-col gap-6 lg:gap-8">
+      <PageHeader title="Paiements" subtitle="Les montants des chantiers et des services, payés ou à encaisser." />
 
-      <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
-        {/* KPI Balance Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-zinc-800">
-          <StatCard
-            label="Séquestre Bloqué (Escrow Actif)"
-            value={formatEur(totalHeld)}
-            subValue={`≈ ${formatDzd(eurToDzd(totalHeld))}`}
-            icon={ShieldCheck}
-          />
-          <StatCard
-            label="Validé par Client (À Décaisser)"
-            value={formatEur(totalToSettle)}
-            subValue={`≈ ${formatDzd(eurToDzd(totalToSettle))}`}
-            icon={ArrowUpRight}
-            accent
-          />
-          <StatCard
-            label="Règlements Artisans Décaissés"
-            value={formatEur(totalSettled)}
-            subValue={`≈ ${formatDzd(eurToDzd(totalSettled))}`}
-            icon={CheckCircle2}
-          />
-        </div>
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatTile label="Travaux signés" value={<Money eur={signed} />} icon={Hammer} />
+        <StatTile label="Déjà versé aux artisans" value={<Money eur={paid} />} icon={Wallet} hint={signed ? `${Math.round((paid / signed) * 100)} %` : undefined} />
+        <StatTile label="Services réalisés" value={<Money eur={billed} />} icon={Receipt} />
+        <StatTile label="Services à encaisser" value={<Money eur={toCollect} />} icon={Banknote} />
+      </section>
 
-        {/* Ledger Table */}
-        <Card>
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-sm font-semibold text-white">Registre des Déblocages de Chantier</h2>
-              <p className="text-xs text-zinc-500">
-                Paiements libérés dès que le client valide la preuve visuelle sur son tableau de bord.
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="secondary" size="sm">
-                <FileCheck className="w-3.5 h-3.5" /> Exporter relevé comptable
-              </Button>
-            </div>
-          </CardHeader>
+      <section className="grid gap-6 xl:grid-cols-2">
+        <Panel title="Chantiers" action={toValidate > 0 && <span className="inline-flex items-center gap-1.5 text-sm text-amber-200"><ShieldCheck className="h-4 w-4" /> {toValidate} à valider</span>}>
+          {works.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {works.map((w) => {
+                const pct = Number(w.total_budget_eur) ? Math.min(100, (Number(w.spent_eur) / Number(w.total_budget_eur)) * 100) : 0;
+                return (
+                  <li key={w.id} className="rounded-2xl bg-zinc-950/60 p-4 ring-1 ring-white/[0.05]">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="text-[15px] font-medium text-paper">{w.title}</p>
+                        <p className="mt-0.5 text-[13px] text-white/50">
+                          {w.properties?.title} · {w.properties?.owner?.full_name ?? 'Client'}
+                        </p>
+                      </div>
+                      <StatusPill status={w.escrow_status} />
+                    </div>
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+                      <div className="h-full rounded-full bg-accent-500" style={{ width: `${pct}%` }} />
+                    </div>
+                    <p className="mt-2 text-[13px] text-white/55">
+                      <Money eur={w.spent_eur} className="text-paper" /> versés sur <Money eur={w.total_budget_eur} />
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <EmptyState icon={Hammer} title="Aucun chantier" text="Les budgets des chantiers créés dans « Travaux & photos » s’affichent ici." />
+          )}
+        </Panel>
 
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-zinc-950 text-zinc-500 uppercase tracking-wider border-b border-zinc-800 font-mono">
-                  <tr>
-                    <th className="px-5 py-3.5">Réf & Propriété</th>
-                    <th className="px-5 py-3.5">Client & Jalon</th>
-                    <th className="px-5 py-3.5">Artisan Bénéficiaire</th>
-                    <th className="px-5 py-3.5">Montant (€ / DZD)</th>
-                    <th className="px-5 py-3.5">Statut Escrow</th>
-                    <th className="px-5 py-3.5 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-800">
-                  {MOCK_LEDGER.map((entry) => (
-                    <tr key={entry.id} className="hover:bg-zinc-800/30 transition-colors">
-                      <td className="px-5 py-4">
-                        <span className="font-mono text-zinc-500 text-[11px] block">{entry.id}</span>
-                        <span className="font-medium text-white block mt-0.5">{entry.propertyTitle}</span>
-                      </td>
-
-                      <td className="px-5 py-4">
-                        <span className="text-zinc-300 font-medium block">{entry.clientName}</span>
-                        <span className="text-zinc-500 block text-[11px]">{entry.milestoneTitle}</span>
-                      </td>
-
-                      <td className="px-5 py-4">
-                        <span className="text-white block font-medium">{entry.artisanName}</span>
-                        <span className="text-zinc-500 font-mono text-[10px] block mt-0.5">
-                          {entry.paymentMethod}: {entry.paymentMethod === 'BaridiMob' ? formatRipNumber(entry.ripOrCcp) : entry.ripOrCcp}
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-4 whitespace-nowrap">
-                        <span className="text-sm font-semibold text-white block">{formatEur(entry.amountEur)}</span>
-                        <span className="text-xs text-gold font-mono block">
-                          {formatDzd(eurToDzd(entry.amountEur))}
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-4">
-                        {entry.status === 'held_in_escrow' && (
-                          <Badge variant="outline">Séquestré (En attente fin)</Badge>
-                        )}
-                        {entry.status === 'client_approved' && (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold border border-gold/40 px-2 py-0.5 bg-gold/5">
-                            <Clock className="w-3 h-3" /> Validé Client
-                          </span>
-                        )}
-                        {entry.status === 'payout_settled' && (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 border border-emerald-800/60 px-2 py-0.5 bg-emerald-950/20">
-                            <CheckCircle2 className="w-3 h-3" /> Virement Effectué
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="px-5 py-4 text-right">
-                        {entry.status === 'client_approved' ? (
-                          <Button variant="gold" size="sm">
-                            Exécuter virement
-                          </Button>
-                        ) : (
-                          <Button variant="ghost" size="sm" className="text-zinc-500">
-                            Reçu
-                          </Button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+        <Panel title="Services chiffrés">
+          {services.length > 0 ? (
+            <ul className="flex flex-col divide-y divide-white/[0.06]">
+              {services.map((s) => (
+                <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">
+                  <div>
+                    <p className="text-[15px] text-paper">{categoryLabel(s.service_category)}</p>
+                    <p className="mt-0.5 text-[13px] text-white/50">
+                      {s.client?.full_name ?? 'Client'} · {formatDate(s.scheduled_date)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Money eur={s.cost_eur} className="text-[15px] font-medium text-paper" />
+                    <StatusPill status={s.status} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState icon={Receipt} title="Aucun service chiffré" text="Dès qu’un prix est saisi dans « Demandes », le montant apparaît ici." />
+          )}
+        </Panel>
+      </section>
     </div>
   );
 }

@@ -1,159 +1,148 @@
-// app/dashboard/real-estate/page.tsx — Real Estate Brokerage Hub
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { Topbar } from '@/components/dashboard/Topbar';
-import { Card, CardHeader, CardContent } from '@/components/ui/Card';
-import { StatusBadge, Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+// app/dashboard/real-estate/page.tsx — Location & vente: we find tenants or buyers and handle everything on site
+import { Check, KeyRound, Megaphone, Tag } from 'lucide-react';
+import { getSession } from '@/lib/session';
 import { formatDate } from '@/lib/utils';
-import { formatEur } from '@/lib/currency';
-import { Home, TrendingUp, Users, Plus, MapPin, Calendar } from 'lucide-react';
+import { EmptyState, PageHeader, Panel } from '@/components/app/ui';
+import { RequestButton } from '@/components/app/RequestButton';
+import { RequestList, type RequestRow } from '@/components/app/RequestList';
+import { Money } from '@/components/app/Money';
+import { HouseScene } from '@/components/landing/HouseScene';
+
+type Listing = {
+  id: string;
+  listing_type: 'sale' | 'rent';
+  asking_price_eur: number | null;
+  monthly_rent_eur: number | null;
+  is_active: boolean;
+  tenant_name: string | null;
+  lease_end: string | null;
+  properties: { title: string; owner_id: string };
+};
+
+const OFFERS = [
+  {
+    preset: 'rental_management',
+    icon: KeyRound,
+    title: 'Louer mon bien',
+    cta: 'Mettre en location',
+    scene: { palette: 'night' as const, setting: 'city' as const },
+    points: ['Locataires sérieux, dossiers vérifiés', 'Contrat, état des lieux et remise des clés', 'Loyers encaissés et reversés chaque mois', 'Petites réparations gérées sur place'],
+  },
+  {
+    preset: 'sale_support',
+    icon: Tag,
+    title: 'Vendre mon bien',
+    cta: 'Mettre en vente',
+    scene: { palette: 'sunset' as const, setting: 'coast' as const },
+    points: ['Avis de prix gratuit, basé sur le quartier', 'Photos et annonces sur les bons sites', 'Visites faites par l’équipe', 'Accompagnement jusqu’au notaire'],
+  },
+];
 
 export default async function RealEstatePage() {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/auth/login');
-
-  const { data: listings } = await supabase
-    .from('real_estate_listings')
-    .select('*, properties(title, wilaya, address, thumbnail_url)')
-    .order('created_at', { ascending: false });
-
-  const allListings = listings ?? [];
-  const forSale = allListings.filter(l => l.listing_type === 'sale');
-  const forRent = allListings.filter(l => l.listing_type === 'rent');
-  const totalRentIncome = forRent
-    .filter(l => l.tenant_name)
-    .reduce((sum, l) => sum + (l.monthly_rent_eur ?? 0), 0);
+  const { supabase, profile } = await getSession();
+  const [{ data: listings }, { data: reqs }] = await Promise.all([
+    supabase
+      .from('real_estate_listings')
+      .select('id, listing_type, asking_price_eur, monthly_rent_eur, is_active, tenant_name, lease_end, properties!inner(title, owner_id)')
+      .eq('properties.owner_id', profile.id)
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('service_bookings')
+      .select('id, service_category, scheduled_date, status, cost_eur, notes, properties(title)')
+      .eq('client_id', profile.id)
+      .in('service_category', ['rental_management', 'sale_support'])
+      .order('created_at', { ascending: false }),
+  ]);
+  const ads = (listings ?? []) as unknown as Listing[];
+  const rows = (reqs ?? []) as unknown as RequestRow[];
 
   return (
-    <div className="flex flex-col h-full overflow-hidden">
-      <Topbar
-        title="Immobilier & Brokerage"
-        subtitle="Location, vente et gestion locative"
-      />
+    <div className="flex flex-col gap-6 lg:gap-8">
+      <PageHeader title="Location & vente" subtitle="Louez ou vendez votre bien sans vous déplacer : l’équipe s’occupe de tout sur place." />
 
-      <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
-        {/* KPIs */}
-        <div className="grid grid-cols-3 gap-px bg-zinc-800">
-          <div className="bg-zinc-900 p-4 text-center">
-            <Home className="w-5 h-5 text-zinc-500 mx-auto mb-2" />
-            <p className="text-xl font-semibold text-white">{forSale.length}</p>
-            <p className="text-xs text-zinc-500">En Vente</p>
-          </div>
-          <div className="bg-zinc-900 p-4 text-center">
-            <Users className="w-5 h-5 text-zinc-500 mx-auto mb-2" />
-            <p className="text-xl font-semibold text-white">{forRent.length}</p>
-            <p className="text-xs text-zinc-500">En Location</p>
-          </div>
-          <div className="bg-zinc-900 p-4 text-center">
-            <TrendingUp className="w-5 h-5 text-gold mx-auto mb-2" />
-            <p className="text-xl font-semibold text-gold">
-              {totalRentIncome > 0 ? formatEur(totalRentIncome) : '—'}
-            </p>
-            <p className="text-xs text-zinc-500">Revenus/mois</p>
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-2">
-          <Button variant="secondary" size="sm">
-            <Plus className="w-3.5 h-3.5" /> Mettre en vente
-          </Button>
-          <Button variant="secondary" size="sm">
-            <Plus className="w-3.5 h-3.5" /> Mettre en location
-          </Button>
-        </div>
-
-        {/* Listings */}
-        {allListings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
-            <Home className="w-12 h-12 text-zinc-700" />
-            <div>
-              <p className="text-base font-medium text-zinc-300">Aucun bien en transaction</p>
-              <p className="text-sm text-zinc-600 mt-1">
-                Mettez un bien en location ou en vente pour démarrer.
-              </p>
+      <section className="grid gap-6 lg:grid-cols-2">
+        {OFFERS.map((o) => (
+          <article key={o.preset} className="flex flex-col overflow-hidden rounded-[2rem] bg-zinc-900 ring-1 ring-white/[0.06]">
+            <div className="relative h-44 sm:h-52">
+              <HouseScene uid={`offer-${o.preset}`} palette={o.scene.palette} setting={o.scene.setting} viewBox="250 250 1150 650" />
             </div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-4">
-            {allListings.map((listing) => {
-              const prop = (listing as any).properties;
-              const isRent = listing.listing_type === 'rent';
-              const hasActiveTenant = isRent && listing.tenant_name;
+            <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-500/15 text-accent-300">
+                  <o.icon className="h-5 w-5" />
+                </span>
+                <h2 className="font-wide text-xl text-paper">{o.title}</h2>
+              </div>
+              <ul className="grid flex-1 gap-2.5 sm:grid-cols-2">
+                {o.points.map((pt) => (
+                  <li key={pt} className="flex gap-2.5 text-sm text-white/65">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <RequestButton preset={o.preset} className="btn-lg w-full sm:w-auto sm:self-start">
+                {o.cta}
+              </RequestButton>
+            </div>
+          </article>
+        ))}
+      </section>
 
-              return (
-                <Card key={listing.id}>
-                  <CardContent className="py-5">
-                    <div className="flex items-start gap-4">
-                      {/* Thumbnail */}
-                      <div className="w-20 h-16 bg-zinc-800 border border-zinc-700 shrink-0 overflow-hidden">
-                        {prop?.thumbnail_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={prop.thumbnail_url} alt={prop.title} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <Home className="w-5 h-5 text-zinc-600" />
-                          </div>
-                        )}
-                      </div>
+      <section className="grid gap-6 xl:grid-cols-2">
+        <Panel title="Mes annonces">
+          {ads.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {ads.map((a) => (
+                <li key={a.id} className="flex flex-col gap-2 rounded-2xl bg-zinc-950/60 p-4 ring-1 ring-white/[0.05] sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-[15px] font-medium text-paper">{a.properties.title}</p>
+                    <p className="mt-1 text-[13px] text-white/50">
+                      {a.listing_type === 'rent' ? 'En location' : 'En vente'}
+                      {a.tenant_name ? ` · Locataire : ${a.tenant_name}` : ''}
+                      {a.lease_end ? ` · Bail jusqu’au ${formatDate(a.lease_end)}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[15px] font-medium text-paper">
+                      {a.listing_type === 'rent' ? (
+                        <>
+                          <Money eur={a.monthly_rent_eur} /> <span className="text-sm text-white/50">/ mois</span>
+                        </>
+                      ) : (
+                        <Money eur={a.asking_price_eur} />
+                      )}
+                    </span>
+                    <span className={a.is_active ? 'rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs text-emerald-200' : 'rounded-full bg-white/[0.07] px-2.5 py-1 text-xs text-white/60'}>
+                      {a.is_active ? 'Active' : 'Terminée'}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState icon={Megaphone} title="Aucune annonce en ligne" text="Quand votre bien est mis en location ou en vente, l’annonce, le prix et le locataire apparaissent ici.">
+              <RequestButton preset="rental_management" variant="ghost">Mettre en location</RequestButton>
+            </EmptyState>
+          )}
+        </Panel>
 
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2 mb-2">
-                          <div>
-                            <p className="text-sm font-medium text-white">{prop?.title}</p>
-                            <p className="text-xs text-zinc-600 flex items-center gap-1">
-                              <MapPin className="w-3 h-3" /> {prop?.wilaya}
-                            </p>
-                          </div>
-                          <div className="flex gap-2 shrink-0">
-                            <Badge variant={isRent ? 'outline' : 'gold'}>
-                              {isRent ? 'Location' : 'Vente'}
-                            </Badge>
-                            <Badge variant={listing.is_active ? 'default' : 'outline'}>
-                              {listing.is_active ? 'Actif' : 'Inactif'}
-                            </Badge>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
-                          {!isRent && listing.asking_price_eur && (
-                            <span className="text-zinc-400">
-                              Prix demandé :{' '}
-                              <span className="text-white font-medium">{formatEur(listing.asking_price_eur)}</span>
-                            </span>
-                          )}
-                          {isRent && listing.monthly_rent_eur && (
-                            <span className="text-zinc-400">
-                              Loyer : <span className="text-gold font-medium">{formatEur(listing.monthly_rent_eur)}/mois</span>
-                            </span>
-                          )}
-                          {hasActiveTenant && (
-                            <span className="text-zinc-400">
-                              Locataire : <span className="text-white">{listing.tenant_name}</span>
-                            </span>
-                          )}
-                          {listing.lease_start && listing.lease_end && (
-                            <span className="text-zinc-600 flex items-center gap-1">
-                              <Calendar className="w-3 h-3" />
-                              {formatDate(listing.lease_start)} → {formatDate(listing.lease_end)}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <Button variant="ghost" size="sm" className="shrink-0">
-                        Gérer
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        )}
-      </div>
+        <Panel title="Mes demandes">
+          {rows.length > 0 ? (
+            <>
+              <RequestList rows={rows} cancellable />
+              <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                <RequestButton preset="rental_management" variant="ghost" className="!px-5 !py-2.5">Louer un autre bien</RequestButton>
+                <RequestButton preset="sale_support" variant="ghost" className="!px-5 !py-2.5">Vendre un bien</RequestButton>
+              </div>
+            </>
+          ) : (
+            <EmptyState icon={KeyRound} title="Pas encore de demande" text="Choisissez « Mettre en location » ou « Mettre en vente » : un conseiller vous rappelle pour fixer le bon prix.">
+              <RequestButton preset="sale_support" variant="ghost">Mettre en vente</RequestButton>
+            </EmptyState>
+          )}
+        </Panel>
+      </section>
     </div>
   );
 }
