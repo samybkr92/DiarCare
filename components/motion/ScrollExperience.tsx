@@ -11,9 +11,11 @@ export function ScrollExperience() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     // smooth scroll, kept in step with ScrollTrigger
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    // lerp: how much of the remaining distance is covered each frame; higher feels tighter
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -37,12 +39,12 @@ export function ScrollExperience() {
       // ---- hero: pin the scene and pull its layers apart
       mm.add('(min-width: 640px)', () => {
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: '+=110%', scrub: 0.6, pin: true },
+          scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 },
         });
         tl.to('[data-layer="sky"]', { yPercent: -4, ease: 'none' }, 0)
           .to('[data-layer="hills"]', { yPercent: -9, ease: 'none' }, 0)
-          .to('[data-layer="word"]', { yPercent: -22, scale: 1.08, ease: 'none' }, 0)
-          .to('[data-layer="house"]', { scale: 1.14, yPercent: 3, ease: 'none' }, 0)
+          .to('[data-layer="word"]', { yPercent: -22, scale: 1.05, ease: 'none' }, 0)
+          .to('[data-layer="house"]', { scale: 1.08, yPercent: 2, ease: 'none' }, 0)
           .to('[data-hero-copy]', { opacity: 0, y: -30, ease: 'none' }, 0)
           .to('[data-float]', { y: (i) => [-160, -240, -120][i] ?? -160, opacity: 0, ease: 'none', stagger: 0.04 }, 0);
       });
@@ -86,7 +88,8 @@ export function ScrollExperience() {
             start: 'top top',
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 0.6,
+            scrub: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
@@ -103,12 +106,9 @@ export function ScrollExperience() {
         cards.forEach((card, i) => {
           const next = cards[i + 1];
           if (!next) return;
-          gsap.to(card, {
-            scale: 0.93,
-            filter: 'brightness(0.55)',
-            ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
-          });
+          const trigger = { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true };
+          gsap.to(card, { scale: 0.93, ease: 'none', scrollTrigger: trigger });
+          gsap.to(card.querySelector('[data-stack-shade]'), { opacity: 0.45, ease: 'none', scrollTrigger: trigger });
         });
       });
 

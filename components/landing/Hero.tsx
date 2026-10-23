@@ -28,7 +28,7 @@ export function Hero() {
   return (
     <section data-hero className="relative px-3 pt-3 sm:px-4 sm:pt-4">
       <h1 className="sr-only">DiarCare, la gestion de votre maison en Algérie depuis la France</h1>
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-night text-white ring-1 ring-white/[0.06]">
+      <div className="grain relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-night text-white ring-1 ring-white/[0.06]">
         <div className="relative aspect-[3/4] sm:aspect-[16/11] lg:aspect-[16/10]">
           {/* phones: one flat scene with a tighter crop */}
           <HouseScene uid="hero-sm" viewBox="460 120 680 907" className="absolute inset-0 sm:hidden" />
@@ -56,7 +56,7 @@ export function Hero() {
               return (
                 <div key={n.title} data-float className={`absolute ${n.pos}`}>
                   <div
-                    className="animate-float flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 py-2.5 pl-2.5 pr-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md"
+                    className="animate-float flex items-center gap-3 rounded-2xl border border-white/15 bg-[#232a7a]/90 py-2.5 pl-2.5 pr-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]"
                     style={{ animationDelay: n.delay }}
                   >
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-500/90">
@@ -140,7 +140,7 @@ export function Hero() {
                   className={
                     i === 0
                       ? 'rounded-full bg-white px-4 py-2 text-[13px] font-medium text-ink'
-                      : 'rounded-full bg-black/30 px-4 py-2 text-[13px] text-white backdrop-blur-md transition-colors hover:bg-black/50'
+                      : 'rounded-full bg-[#141a52]/80 px-4 py-2 text-[13px] text-white transition-colors hover:bg-[#141a52]'
                   }
                 >
                   {tab.label}

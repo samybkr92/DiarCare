@@ -35,7 +35,7 @@ export function Contact() {
               </div>
             </div>
           </div>
-          <div className="relative min-h-[320px] overflow-hidden lg:min-h-[560px]">
+          <div className="grain relative min-h-[320px] overflow-hidden lg:min-h-[560px]">
             <div data-parallax className="absolute -inset-y-[12%] inset-x-0 will-change-transform">
               <HouseScene uid="contact" palette="night" setting="coast" viewBox="300 160 1150 840" className="absolute inset-0" />
             </div>

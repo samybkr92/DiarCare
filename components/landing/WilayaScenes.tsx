@@ -1,6 +1,6 @@
 // components/landing/WilayaScenes.tsx — one illustrated place per wilaya:
 // the Casbah of Alger, a Kabyle village under the Djurdjura, Cap Carbon at Béjaïa.
-// Same flat, grainy style as HouseScene; each drawn in a 640×800 frame.
+// Same flat style as HouseScene; each drawn in a 640×800 frame.
 import { cn } from '@/lib/utils';
 
 function rng(seed: number) {
@@ -42,17 +42,12 @@ function Frame({ uid, sky, stops, starSeed, starMaxY, label, className, children
           <circle cx="2" cy="2" r="1.2" fill="#fff" opacity="0.25" />
           <circle cx="6" cy="6" r="1" fill="#000" opacity="0.18" />
         </pattern>
-        <filter id={`${uid}-grain`} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
       </defs>
       <rect width="640" height="800" fill={`url(#${uid}-sky)`} />
       {stars(starSeed, 70, starMaxY).map((s, i) => (
         <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" opacity={s.o} />
       ))}
       {children}
-      <rect width="640" height="800" filter={`url(#${uid}-grain)`} opacity="0.13" style={{ mixBlendMode: 'overlay' }} />
     </svg>
   );
 }

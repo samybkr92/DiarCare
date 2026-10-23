@@ -47,7 +47,7 @@ export function Wilayas() {
           <article
             key={w.name}
             data-stack-card
-            className="grid overflow-hidden rounded-[28px] md:sticky bg-zinc-900 ring-1 ring-white/[0.08] md:h-[72vh] md:min-h-[520px] md:grid-cols-2"
+            className="relative grid overflow-hidden rounded-[28px] bg-zinc-900 ring-1 ring-white/[0.08] md:sticky md:h-[72vh] md:min-h-[520px] md:grid-cols-2 md:will-change-transform"
             style={{ top: `${96 + i * 22}px` }}
           >
             <div className="flex flex-col justify-between gap-8 p-7 sm:p-10">
@@ -71,9 +71,10 @@ export function Wilayas() {
                 </Link>
               </div>
             </div>
-            <div className="relative aspect-[4/5] md:aspect-auto">
+            <div className="grain relative aspect-[4/5] md:aspect-auto">
               <w.Scene uid={`wilaya-${i}`} className="absolute inset-0" />
             </div>
+            <div data-stack-shade className="pointer-events-none absolute inset-0 bg-black opacity-0" />
           </article>
         ))}
       </div>

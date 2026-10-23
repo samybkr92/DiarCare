@@ -130,10 +130,6 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <circle cx="2" cy="2" r="1.4" fill="#fff" opacity="0.28" />
           <circle cx="6.5" cy="6.5" r="1.1" fill="#000" opacity="0.18" />
         </pattern>
-        <filter id={id('grain')} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
       </defs>
 
       {/* ---------- backdrop ---------- */}
@@ -327,9 +323,6 @@ export function HouseScene({ palette = 'dusk', setting = 'city', wordmark, viewB
           <line key={x} x1={x} y1="955" x2={x + 160} y2="955" />
         ))}
       </g>
-
-      {/* painterly grain over everything */}
-      <rect width="1600" height="1000" filter={url('grain')} opacity="0.13" style={{ mixBlendMode: 'overlay' }} />
         </g>
       )}
     </svg>
