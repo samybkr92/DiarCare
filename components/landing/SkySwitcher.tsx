@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Clock, Moon, Sun, Sunrise, Sunset, type LucideIcon } from 'lucide-react';
 import { useSkyStore } from '@/lib/store';
+import { useAccountHome } from '@/components/landing/AuthLinks';
 import { algiersClock, momentFor, skyAt, type SkyMode, type SkyPhase } from '@/lib/sky';
 import { cn } from '@/lib/utils';
 
@@ -22,6 +23,8 @@ export function SkySwitcher({ initialClock, initialPhase, className }: { initial
   const [clock, setClock] = useState(initialClock);
   const [phase, setPhase] = useState(initialPhase);
   const root = useRef<HTMLDivElement>(null);
+  // signed in, the phone top bar also holds the dashboard button: keep this one to its icon
+  const compact = Boolean(useAccountHome());
 
   // the clock label in real-time mode
   useEffect(() => {
@@ -62,7 +65,7 @@ export function SkySwitcher({ initialClock, initialPhase, className }: { initial
         className={cn('inline-flex items-center gap-2', className)}
       >
         <Icon className="h-4 w-4 text-accent-200" />
-        <span className="tabular-nums">{mode === 'auto' ? `Alger · ${clock}` : chosen.label}</span>
+        <span className={cn('tabular-nums', compact && 'hidden sm:inline')}>{mode === 'auto' ? `Alger · ${clock}` : chosen.label}</span>
         <ChevronDown className={cn('h-3.5 w-3.5 text-white/60 transition-transform', open && 'rotate-180')} />
       </button>
       {open && (
