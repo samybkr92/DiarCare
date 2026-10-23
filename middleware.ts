@@ -1,6 +1,7 @@
 // middleware.ts — Supabase auth session refresh on every request
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import { homeFor } from '@/lib/auth';
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: request.headers } });
@@ -39,9 +40,9 @@ export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const skipsToSpace = pathname === '/auth/login' || pathname === '/auth/register' || (pathname === '/' && !searchParams.has('site'));
   if (user && skipsToSpace) {
-    const { data } = await supabase.from('users').select('role').eq('id', user.id).single();
+    const { data } = await supabase.from('users').select('role, email').eq('id', user.id).single();
     const target = request.nextUrl.clone();
-    target.pathname = data?.role === 'admin' ? '/admin' : '/dashboard';
+    target.pathname = homeFor(data?.role, data?.email);
     target.search = '';
     const redirect = NextResponse.redirect(target);
     response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
