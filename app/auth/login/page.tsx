@@ -2,11 +2,13 @@
 // app/auth/login/page.tsx
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { MEDIA } from '@/lib/media';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -50,18 +52,14 @@ export default function LoginPage() {
     <div className="min-h-screen bg-zinc-950 flex">
       {/* Left decorative panel */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-zinc-900">
-        <div className="absolute inset-0"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 1px 1px, #27272a 1px, transparent 0)',
-            backgroundSize: '32px 32px',
-          }}
-        />
+        <Image src={MEDIA.roses.src} alt={MEDIA.roses.alt} fill priority sizes="50vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/50" />
         <div className="relative z-10 flex flex-col justify-between p-12">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-white flex items-center justify-center">
-              <span className="text-black text-xs font-black">DC</span>
+            <div className="w-8 h-8 rounded-full bg-crimson-700 shadow-glow flex items-center justify-center">
+              <span className="text-white text-sm font-display leading-none">D</span>
             </div>
-            <span className="font-semibold text-white">DiarCare</span>
+            <span className="font-display text-bone text-2xl leading-none">DiarCare</span>
           </Link>
           <div>
             <blockquote className="text-2xl font-light text-zinc-300 leading-relaxed max-w-sm">
@@ -85,7 +83,7 @@ export default function LoginPage() {
             <ArrowLeft className="w-3.5 h-3.5" /> Retour à l&apos;accueil
           </Link>
 
-          <h1 className="text-2xl font-semibold text-white mb-1">Connexion</h1>
+          <h1 className="font-display text-5xl leading-none text-bone mb-3">Connexion</h1>
           <p className="text-sm text-zinc-500 mb-8">
             Pas encore de compte ?{' '}
             <Link href="/auth/register" className="text-white hover:text-gold transition-colors">
@@ -134,7 +132,7 @@ export default function LoginPage() {
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-zinc-800" />
+              <div className="w-full border-t border-crimson-900/30" />
             </div>
             <div className="relative flex justify-center text-xs text-zinc-600 bg-zinc-950 px-3">ou</div>
           </div>

@@ -10,7 +10,7 @@ export function StatusBadge({ status, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1',
+        'inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full',
         'border border-current/20',
         getStatusColor(status),
         className
@@ -32,10 +32,10 @@ export function Badge({ children, variant = 'default', className }: LabelBadgePr
   return (
     <span
       className={cn(
-        'inline-flex items-center text-xs font-medium px-2.5 py-1',
-        variant === 'default' && 'bg-zinc-800 text-zinc-300',
+        'inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full',
+        variant === 'default' && 'bg-crimson-950/60 text-crimson-200 border border-crimson-900/50',
         variant === 'gold' && 'bg-gold/10 text-gold border border-gold/30',
-        variant === 'outline' && 'border border-zinc-700 text-zinc-400',
+        variant === 'outline' && 'border border-crimson-900/40 text-zinc-400',
         className
       )}
     >
