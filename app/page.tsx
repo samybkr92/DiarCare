@@ -11,7 +11,7 @@ import { Footer } from '@/components/landing/Footer';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-zinc-950 text-paper">
       <StickyNav />
       <main>
         <Hero />

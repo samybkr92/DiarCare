@@ -99,9 +99,9 @@ La landing page et l'application partagent un seul système, défini dans
 | --- | --- |
 | Police | Archivo (variable), une seule famille |
 | Titres | `.font-wide` : Archivo étiré à 125 %, graisse 600 |
-| Fond de la landing | `paper` `#f3f1ec`, texte `ink` `#151a24` |
-| Nuit (cartes, app) | `night` `#1b2160` et la gamme `zinc` bleu nuit |
-| Accent | `accent` orange coucher de soleil `#ef7f3a` |
+| Fond | `zinc-950` `#0b0e1f`, cartes `zinc-900`, texte `paper` `#f3f1ec` |
+| Nuit (hero, étapes) | `night` `#1b2160` |
+| Accent | `accent` violet `#8b7cf6` (boutons : `accent-600`) |
 
 ### Illustrations
 
@@ -109,3 +109,7 @@ Les maisons sont dessinées en SVG dans `components/landing/HouseScene.tsx` :
 une villa moderne au crépuscule, en trois palettes (`dusk`, `sunset`, `night`)
 et trois décors (`city`, `mountain`, `coast`). Le mot DIARCARE du hero est tracé
 entre le ciel et la maison, pour que le bâtiment passe devant les lettres.
+
+`components/landing/WilayaScenes.tsx` dessine un lieu par wilaya : la Casbah et
+le Maqam Echahid pour Alger, un village kabyle sous le Djurdjura pour Tizi Ouzou,
+le phare du Cap Carbon pour Béjaïa.

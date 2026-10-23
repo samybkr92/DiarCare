@@ -8,10 +8,10 @@ export function Contact() {
   return (
     <section id="contact" className="px-3 pb-3 sm:px-4 sm:pb-4">
       <Reveal>
-        <div className="mx-auto grid max-w-[1600px] overflow-hidden rounded-[28px] bg-night text-white lg:grid-cols-2">
+        <div className="mx-auto grid max-w-[1600px] overflow-hidden rounded-[28px] bg-zinc-900 text-white ring-1 ring-white/[0.06] lg:grid-cols-2">
           <div className="flex flex-col justify-between gap-10 p-7 sm:p-12">
             <div>
-              <p className="eyebrow text-accent-400">Contact</p>
+              <p className="eyebrow text-accent-300">Contact</p>
               <h2 className="font-wide mt-3 text-[clamp(2rem,4vw,3.6rem)] leading-[0.95]">
                 <span className="whitespace-nowrap">CONFIEZ-NOUS</span>
                 <br />

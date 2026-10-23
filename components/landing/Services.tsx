@@ -26,11 +26,11 @@ export function Services() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-accent-600">Services</p>
+            <p className="eyebrow text-accent-300">Services</p>
             <h2 className="font-wide mt-3 text-[clamp(2rem,4.5vw,3.75rem)] leading-none">TOUT, SUR PLACE.</h2>
           </div>
           <div className="flex items-center gap-4">
-            <p className="hidden max-w-xs text-sm text-ink/60 md:block">
+            <p className="hidden max-w-xs text-sm text-white/55 md:block">
               Intervention ponctuelle ou suivi à l’année. Devis ferme sous deux heures ouvrées.
             </p>
             <CurrencySwitch />
@@ -45,18 +45,18 @@ export function Services() {
             <Reveal key={s.title} delay={(i % 4) * 60}>
               <Link
                 href="/auth/register"
-                className="group flex h-full flex-col rounded-3xl bg-white p-6 transition-colors hover:bg-ink hover:text-paper"
+                className="group flex h-full flex-col rounded-3xl bg-zinc-900 p-6 ring-1 ring-white/[0.06] transition-colors hover:bg-accent-700"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-ink transition-colors group-hover:bg-white/10 group-hover:text-paper">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.06] text-accent-300 transition-colors group-hover:bg-white/15 group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 transition-colors group-hover:border-white/20 group-hover:bg-accent-500">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:border-white/30 group-hover:bg-white group-hover:text-ink">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
                 <h3 className="font-wide mt-8 text-xl">{s.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/60 group-hover:text-paper/70">{s.desc}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-white/55 group-hover:text-white/80">{s.desc}</p>
                 <p className="mt-6 text-sm font-medium tabular-nums">
                   {s.fromEur === 0 ? 'Offert' : `dès ${formatCurrency(s.fromEur, currency)}`}
                 </p>
