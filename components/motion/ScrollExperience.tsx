@@ -72,11 +72,13 @@ export function ScrollExperience() {
         );
       });
 
-      // ---- services: pin and travel sideways (every screen size)
-      mm.add('all', () => {
+      // ---- services: pin and travel sideways (every screen size); on phones and tablets the
+      // scroll comes to rest with a card in the middle of the screen
+      mm.add({ wide: '(min-width: 1024px)', narrow: '(max-width: 1023.98px)' }, (c) => {
         const track = document.querySelector<HTMLElement>('[data-hscroll-track]');
         if (!track) return;
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+        const steps = track.children.length - 1;
         gsap.to(track, {
           x: () => -distance(),
           ease: 'none',
@@ -88,6 +90,7 @@ export function ScrollExperience() {
             scrub: SCRUB,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            snap: c.conditions?.narrow && steps > 0 ? { snapTo: 1 / steps, inertia: false, duration: { min: 0.2, max: 0.5 }, delay: 0.08, ease: 'power1.inOut' } : undefined,
           },
         });
         gsap.to('[data-hscroll-progress]', {
@@ -120,12 +123,13 @@ export function ScrollExperience() {
         ease: 'none',
         scrollTrigger: { trigger: '[data-process]', start: 'top 70%', end: 'bottom 70%', scrub: SCRUB },
       });
-      gsap.from('[data-step]', {
-        opacity: 0.25,
-        y: 30,
-        stagger: 0.25,
-        ease: 'none',
-        scrollTrigger: { trigger: '[data-process]', start: 'top 70%', end: 'bottom 70%', scrub: SCRUB },
+      // (only the words fade, not their dark backing, so the line never shows through the text)
+      const steps = gsap.utils.toArray<HTMLElement>('[data-step]');
+      const stepsTl = gsap.timeline({ scrollTrigger: { trigger: '[data-process]', start: 'top 70%', end: 'bottom 70%', scrub: SCRUB } });
+      steps.forEach((step, i) => {
+        stepsTl
+          .from(step, { y: 30, duration: 0.5, ease: 'none' }, i * 0.25)
+          .from(step.querySelectorAll('[data-step-fade]'), { opacity: 0.25, duration: 0.5, ease: 'none' }, i * 0.25);
       });
 
       // ---- blocks that rise into place
