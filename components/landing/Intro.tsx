@@ -10,8 +10,8 @@ const FIGURES = [
 
 export function Intro() {
   return (
-    <section data-intro className="relative mx-auto max-w-[1600px] overflow-x-clip px-5 pb-10 pt-20 sm:px-8 sm:pt-28">
-      <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[620px] glow-accent opacity-40" />
+    <section data-intro className="relative mx-auto max-w-[1600px] overflow-hidden px-5 pb-10 pt-20 sm:px-8 sm:pt-28">
+      <div className="pointer-events-none absolute left-0 top-10 h-[420px] w-full glow-accent opacity-40 sm:-left-40 sm:w-[620px]" />
       <p className="relative mx-auto max-w-5xl text-center font-wide text-[clamp(1.6rem,3.6vw,3.25rem)] leading-[1.1] lg:mx-0 lg:text-left">
         {SENTENCE.split(' ').map((word, i) => (
           <span key={i} data-word className="inline-block">

@@ -1,5 +1,5 @@
 // components/landing/Process.tsx — how a project runs; a line draws through the steps on scroll
-// (across the page on computers, down the left side on phones and tablets)
+// (across the page on computers, down the middle on phones and tablets)
 const STEPS = [
   { title: 'Votre demande', desc: 'Vous décrivez votre besoin en ligne, nous vous envoyons un devis.' },
   { title: 'Visite sur place', desc: 'Nous passons voir le bien et précisons le devis si besoin.' },
@@ -23,18 +23,18 @@ export function Process() {
             <div data-process-line className="h-px w-full origin-left scale-x-0 bg-gradient-to-r from-accent-400 to-accent-200" />
           </div>
           {/* phones and tablets: vertical line */}
-          <div className="absolute bottom-8 left-[27px] top-8 w-px bg-white/10 lg:hidden">
+          <div className="absolute bottom-8 left-1/2 top-8 w-px -translate-x-1/2 bg-white/10 lg:hidden">
             <div data-process-vline className="h-full w-px origin-top scale-y-0 bg-gradient-to-b from-accent-400 to-accent-200" />
           </div>
           <ol className="flex flex-col gap-8 lg:grid lg:grid-cols-4 lg:gap-6">
             {STEPS.map((step, i) => (
-              <li key={step.title} data-step className="relative flex gap-5 lg:block lg:pr-6">
+              <li key={step.title} data-step className="relative flex flex-col items-center gap-3 text-center lg:block lg:pr-6 lg:text-left">
                 <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-night font-wide text-lg tabular-nums ring-1 ring-accent-400/60">
-                  {String(i + 1).padStart(2, '0')}
+                  <span data-step-fade>{String(i + 1).padStart(2, '0')}</span>
                 </span>
-                <div className="pt-2 lg:pt-0">
-                  <h3 className="font-wide text-xl lg:mt-6">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">{step.desc}</p>
+                <div className="relative max-w-sm bg-night px-3 py-1 lg:max-w-none lg:bg-transparent lg:p-0">
+                  <h3 data-step-fade className="font-wide text-xl lg:mt-6">{step.title}</h3>
+                  <p data-step-fade className="mt-2 text-sm leading-relaxed text-white/60">{step.desc}</p>
                 </div>
               </li>
             ))}
