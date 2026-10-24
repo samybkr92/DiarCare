@@ -131,6 +131,18 @@
     background-size: 128px 128px;
   }
 
+  /* services track: on phones and tablets the side padding centres each card on the screen,
+     so the cards come to rest in the middle (ScrollExperience snaps to them) */
+  .hscroll-track {
+    padding-inline: max(1.25rem, calc((100vw - min(78vw, 360px)) / 2));
+  }
+  @media (min-width: 640px) {
+    .hscroll-track { padding-inline: max(2rem, calc((100vw - 380px) / 2)); }
+  }
+  @media (min-width: 1024px) {
+    .hscroll-track { padding-inline: 2rem; }
+  }
+
   /* the sun in the sky scenes (lib/sky.ts sets its position) */
   .sky-sun {
     transform: translate(var(--sun-x), var(--sun-y));
