@@ -13,11 +13,11 @@ import { FloatingCTA } from '@/components/landing/FloatingCTA';
 import { ScrollExperience } from '@/components/motion/ScrollExperience';
 import { LandingAuth } from '@/components/landing/AuthLinks';
 import { createClient } from '@/lib/supabase/server';
-import { homeForUser } from '@/lib/auth';
+import { homeForUser, safeGetUser } from '@/lib/auth';
 
 export default async function LandingPage({ searchParams }: { searchParams: { heure?: string } }) {
   const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await safeGetUser(supabase);
   const home = user ? await homeForUser(supabase, user.id) : null;
 
   return (

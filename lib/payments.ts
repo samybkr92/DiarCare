@@ -77,6 +77,56 @@ export async function createEscrowDeposit(req: PaymentIntentRequest) {
   };
 }
 
+export interface CheckoutSessionRequest extends PaymentIntentRequest {
+  successUrl: string;
+  cancelUrl: string;
+  customerEmail?: string;
+}
+
+/**
+ * Creates a Stripe Checkout Session for funding a DiarEscrow™ milestone.
+ */
+export async function createEscrowCheckoutSession(req: CheckoutSessionRequest) {
+  const stripeSecret = process.env.STRIPE_SECRET_KEY;
+  if (!stripeSecret) {
+    throw new Error('STRIPE_SECRET_KEY is not configured');
+  }
+
+  const params = new URLSearchParams({
+    mode: 'payment',
+    success_url: req.successUrl,
+    cancel_url: req.cancelUrl,
+    'line_items[0][price_data][currency]': 'eur',
+    'line_items[0][price_data][unit_amount]': Math.round(req.amountEur * 100).toString(),
+    'line_items[0][price_data][product_data][name]': `DiarEscrow™ — ${req.milestoneTitle}`,
+    'line_items[0][quantity]': '1',
+    'metadata[renovation_id]': req.renovationId,
+    'metadata[client_id]': req.clientId,
+    'metadata[milestone]': req.milestoneTitle,
+  });
+  if (req.customerEmail) params.set('customer_email', req.customerEmail);
+
+  const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${stripeSecret}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: params,
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(`Stripe error: ${errorData.error?.message || 'Checkout session creation failed'}`);
+  }
+
+  const data = await response.json();
+  return {
+    sessionId: data.id as string,
+    url: data.url as string,
+  };
+}
+
 /**
  * Generates an automated payout dispatch for local Algerian partners via BaridiMob RIP or CCP
  */
