@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isAdminAccount } from '@/lib/admins';
+import { safeGetUser } from '@/lib/auth';
 
 export type Profile = {
   id: string;
@@ -15,7 +16,7 @@ export type Profile = {
 
 export const getSession = cache(async () => {
   const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await safeGetUser(supabase);
   if (!user) redirect('/auth/login');
 
   const { data } = await supabase
